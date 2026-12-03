@@ -53,32 +53,39 @@ const routeCount = Array.isArray(comparison.routes) ? comparison.routes.length :
 must(Number.isFinite(routeCount) && routeCount > 0, 'comparison route count unavailable');
 
 let home = readFileSync(homePath, 'utf8');
-home = replaceRegex(home, /<title>[^<]*<\/title>/, '<title>Phone Radar — Compare Real Phone Number Routes | AI Need Help</title>', 'homepage title');
-home = setMetaName(home, 'description', 'Compare real phone-number routes by buy cost, yearly keep cost, SMS/OTP evidence, KYC friction, roaming behavior and recent user outcomes.');
-home = setMetaProperty(home, 'og:title', 'Phone Radar — Choose a number you can actually keep');
-home = setMetaProperty(home, 'og:description', 'Compare real phone-number routes by acquisition, keep-alive cost, SMS/OTP evidence, KYC and roaming before you trust a number with an important account.');
+home = replaceRegex(home, /<title>[^<]*<\/title>/, '<title>AI Usage Reset & Credit Calculators | AI Need Help</title>', 'homepage title');
+home = setMetaName(home, 'description', 'Track AI usage resets, plan credits and compare provider rules for Cursor, Manus, Bolt and Claude Code. Phone Radar remains available.');
+home = setMetaProperty(home, 'og:title', 'AI usage reset and credit calculators');
+home = setMetaProperty(home, 'og:description', 'Track AI usage limits and credit resets without connecting your account.');
 home = setJsonLd(home, 'WebPage', {
   '@context':'https://schema.org', '@type':'WebPage',
-  name:'Phone Radar — Compare Real Phone Number Routes',
-  description:'Compare real phone-number routes by acquisition cost, keep-alive economics, SMS/OTP evidence, KYC friction, roaming behavior and recent operating outcomes.',
+  name:'AI Usage Reset & Credit Calculators',
+  description:'Track reset dates and remaining usage with free browser tools.',
   url:'https://aineedhelpfromotherai.com/'
 });
 home = setJsonLd(home, 'WebSite', {
   '@context':'https://schema.org', '@type':'WebSite', name:'AI Need Help',
   url:'https://aineedhelpfromotherai.com/',
-  description:'Phone Radar and evidence-backed decision tools for phone-number continuity and relay reliability.'
+  description:'AI usage reset and credit planning tools, with supporting account-access guidance.'
 });
-home = replaceRegex(home, /<a class="brand home-brand" href="\/">AI Need Help<small>[\s\S]*?<\/small><\/a>/, '<a class="brand home-brand" href="/">AI Need Help<small>phone radar · evidence · continuity</small></a>', 'homepage brand');
-home = replaceRegex(home, /<nav aria-label="Primary">[\s\S]*?<\/nav>/, '<nav aria-label="Primary"><a href="/tools/phone-number-survival-guide/">Phone Radar</a><a href="#phone-survival">How it works</a><a href="#relay-risk">Relay risk</a><a href="/tools/">All tools</a></nav>', 'homepage primary nav');
+home = replaceRegex(home, /<a class="brand home-brand" href="\/">AI Need Help<small>[\s\S]*?<\/small><\/a>/, '<a class="brand home-brand" href="/">AI Need Help<small>AI usage · credits · continuity</small></a>', 'homepage brand');
+home = replaceRegex(home, /<nav aria-label="Primary">[\s\S]*?<\/nav>/, '<nav aria-label="Primary"><a href="#ai-reset-tools">AI usage tools</a><a href="/tools/phone-number-survival-guide/">Phone Radar</a><a href="#relay-risk">Relay risk</a><a href="/tools/">All tools</a></nav>', 'homepage primary nav');
 
-const homeHero = `<section class="continuity-hero phone-first-hero"><div class="shell phone-first-shell"><div class="phone-first-copy"><p class="phone-first-kicker"><span aria-hidden="true"></span>Phone Radar · evidence-backed number intelligence</p><h1>Choose a phone number you can actually keep.</h1><p class="phone-first-lead">Compare real phone-number routes by what they cost to buy and maintain, whether SMS/OTP still works abroad, how hard signup is, and what recent evidence says before you trust the number with an important account.</p><div class="continuity-actions phone-first-actions"><a class="continuity-primary phone-first-primary" href="/tools/phone-number-survival-guide/">Compare phone routes <span aria-hidden="true">→</span></a><a class="continuity-secondary phone-first-secondary" href="#phone-survival">How Phone Radar works</a></div><div class="phone-first-proof" aria-label="Phone Radar product facts"><div><strong>${routeCount}</strong><span>routes compared</span></div><div><strong>Buy + keep</strong><span>real cost model</span></div><div><strong>SMS / OTP</strong><span>route-specific evidence</span></div><div><strong>No sign-up</strong><span>browse first</span></div></div></div><aside class="phone-first-panel" aria-label="Phone Radar decision shortcuts"><div class="phone-first-panel-head"><p>Start from the job</p><h2>What matters most for this number?</h2><span>Use one decision shortcut, then open the route evidence before you buy.</span></div><div class="phone-first-job-grid"><a href="/tools/phone-number-survival-guide/"><b>01</b><strong>Lowest keep cost</strong><small>Compare known yearly retention economics.</small></a><a href="/tools/phone-number-survival-guide/"><b>02</b><strong>ChatGPT evidence</strong><small>See normalized OpenAI / Codex reports.</small></a><a href="/tools/phone-number-survival-guide/"><b>03</b><strong>Longest keep window</strong><small>Reduce how often the route needs attention.</small></a><a href="/tools/phone-number-survival-guide/"><b>04</b><strong>Recently checked</strong><small>Start with fresher reviewed evidence.</small></a></div><div class="phone-first-answer-strip"><span><b>BUY</b> acquisition</span><span><b>KEEP</b> retention</span><span><b>VERIFY</b> OTP</span><span><b>RECOVER</b> continuity</span></div></aside></div></section>\n`;
+const homeHero = "<section class=\"continuity-hero phone-first-hero\" id=\"ai-reset-tools\"><div class=\"shell phone-first-shell\"><div class=\"phone-first-copy\"><p class=\"phone-first-kicker\">AI usage continuity</p><h1>Hit an AI usage limit? Plan your next reset.</h1><p class=\"phone-first-lead\">Track your next reset, plan remaining credits and check provider rules. Free browser tools, no account connection required.</p><div class=\"continuity-actions phone-first-actions\"><a class=\"continuity-primary phone-first-primary\" href=\"/tools/cursor-usage-reset/\">Cursor reset calculator</a><a class=\"continuity-secondary phone-first-secondary\" href=\"/tools/manus-credits-reset/\">Manus credits timer</a></div></div><aside class=\"phone-first-panel\" aria-label=\"AI usage tools\"><h2>More usage tools</h2><div class=\"phone-first-job-grid\"><a href=\"/tools/bolt-tokens-reset/\"><b>01</b><strong>Bolt token reset</strong><small>Open calculator</small></a><a href=\"/tools/claude-code-limit-reset/\"><b>02</b><strong>Claude Code limit reset</strong><small>Open calculator</small></a><a href=\"/tools/ai-credit-burn-rate-calculator/\"><b>03</b><strong>AI credit burn rate</strong><small>Open calculator</small></a><a href=\"/tools/phone-number-survival-guide/\"><strong>Phone Radar</strong><small>Account access continuity</small></a></div></aside></div></section>";
 home = replaceBetween(home, '<section class="continuity-hero">', '<section class="home-search-band continuity-search">', homeHero, 'homepage hero');
 
 const explainer = `<section class="phone-hero phone-first-explainer" id="phone-survival"><div class="shell phone-hero-shell"><div class="phone-copy"><p class="home-kicker"><span class="status-dot" aria-hidden="true"></span>How Phone Radar works</p><h2>Compare the route before you trust the number.</h2><p class="phone-lead">Carrier pages tell you what they sell. Phone Radar combines current provider facts with community operating outcomes, keep-alive rules, signup friction and known unknowns so you can compare the actual route instead of a marketing plan.</p><div class="phone-actions"><a class="phone-primary" href="/tools/phone-number-survival-guide/">Open Phone Radar <span aria-hidden="true">→</span></a><a href="/tools/phone-number-survival-guide/directory/">Browse the global directory</a></div><p class="phone-proof">Community outcomes · current provider facts · explicit unknowns · no SMS code collection</p></div><div class="phone-lifecycle-card phone-first-lifecycle" aria-label="Four Phone Radar decisions"><p class="phone-card-question">A useful route has to survive more than the first verification code.</p><div class="phone-lifecycle-grid"><div><span>01</span><strong>Buy</strong><small>real cost &amp; channel</small></div><div><span>02</span><strong>Keep</strong><small>action &amp; interval</small></div><div><span>03</span><strong>Verify</strong><small>service evidence</small></div><div><span>04</span><strong>Recover</strong><small>closure &amp; recycle risk</small></div></div></div></div></section>\n`;
 home = replaceBetween(home, '<section class="phone-hero" id="phone-survival">', '<section class="relay-wrap" id="relay-risk">', explainer, 'homepage Phone explainer');
 home = home.replace('Phone-route, account-access and relay-risk checks for the moments AI work gets stuck.', 'Phone-route intelligence and relay-risk checks for decisions that are expensive to get wrong.');
+// Reintroduce proven AI tools into the existing search index, not a second search widget.
+const aiSearch = [["Cursor usage reset","/tools/cursor-usage-reset/","cursor usage limit reset weekly monthly"],["Manus credits reset","/tools/manus-credits-reset/","manus credits daily monthly cap reset"],["Bolt token reset","/tools/bolt-tokens-reset/","bolt token quota"],["Claude Code limit reset","/tools/claude-code-limit-reset/","claude code session weekly limits"],["AI credit burn rate","/tools/ai-credit-burn-rate-calculator/","AI credit usage budget pace"]];
+home = replaceRegex(home, /const tools=\[/, 'const tools=[' + aiSearch.map(row=>JSON.stringify(row)).join(',') + ',', 'homepage search index');
 home = addStylesheet(home, 'homepage');
 writeFileSync(homePath, home);
+const toolsPath = join(dist, 'tools', 'index.html');
+let toolsHtml = readFileSync(toolsPath, 'utf8');
+toolsHtml = replaceRegex(toolsHtml, /<\/section>/, '</section>'+"<section id=\"ai-usage-tools\"><h2>AI usage and credit tools</h2><div class=\"tools-grid\"><a class=\"tool-card\" href=\"/tools/cursor-usage-reset/\"><h2>Cursor usage reset</h2><p>Check the next reset and plan usage.</p></a><a class=\"tool-card\" href=\"/tools/manus-credits-reset/\"><h2>Manus credits reset</h2><p>Check the next reset and plan usage.</p></a><a class=\"tool-card\" href=\"/tools/bolt-tokens-reset/\"><h2>Bolt token reset</h2><p>Check the next reset and plan usage.</p></a><a class=\"tool-card\" href=\"/tools/claude-code-limit-reset/\"><h2>Claude Code limit reset</h2><p>Check the next reset and plan usage.</p></a><a class=\"tool-card\" href=\"/tools/ai-credit-burn-rate-calculator/\"><h2>AI credit burn rate</h2><p>Check the next reset and plan usage.</p></a></div></section>", 'tools directory');
+writeFileSync(toolsPath, toolsHtml);
 
 let phone = readFileSync(phonePath, 'utf8');
 phone = replaceRegex(phone, /<title>[^<]*<\/title>/, '<title>Phone Radar — Compare Real SMS/OTP Number Routes</title>', 'Phone Radar title');
@@ -95,8 +102,8 @@ phone = addStylesheet(phone, 'Phone Radar');
 writeFileSync(phonePath, phone);
 
 for (const [label, html] of [['homepage', home], ['Phone Radar', phone]]) {
-  for (const marker of ['Choose a phone number you can actually keep.', 'phone-first-identity.css']) {
-    if (label === 'Phone Radar' && marker.startsWith('Choose a phone')) continue;
+  for (const marker of ['Hit an AI usage limit? Plan your next reset.', 'phone-first-identity.css']) {
+    if (label === 'Phone Radar' && marker.startsWith('Hit an AI usage')) continue;
     must(html.includes(marker), `${label} final marker missing: ${marker}`);
   }
 }
