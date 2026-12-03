@@ -15,9 +15,9 @@ mustReplace('<title>Cursor Usage Reset Calculator – Free Online Tool</title>',
 mustReplace('<meta name="description" content="Track when Cursor monthly included usage resets, save the next billing-cycle reset locally, and calculate a safe remaining usage pace.">', '<meta name="description" content="Cursor usage resets monthly with your billing cycle, not daily. Find your exact reset date in Cursor, then track the countdown and pace remaining usage.">', 'meta description');
 
 const cursorStyle = `<style>
-.cursor-tool-hero{padding:38px 0 20px}.cursor-tool-hero h1{font-size:clamp(2rem,4vw,3.4rem);max-width:760px}.cursor-actions{align-items:center}.cursor-actions button{margin-top:0}.cursor-actions .cursor-secondary{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.cursor-quick-answer{margin-top:28px}
+.cursor-tool-hero{padding:22px 0 14px}.cursor-tool-hero h1{font-size:clamp(1.5rem,2.6vw,1.875rem);max-width:760px}.cursor-actions{align-items:center}.cursor-actions button{margin-top:0}.cursor-actions .cursor-secondary{background:var(--panel);color:var(--ink);border:1px solid var(--line)}.cursor-quick-answer{margin-top:28px}
 html[data-theme="dark"] .cursor-actions .cursor-secondary{background:var(--panel);color:var(--ink);border-color:var(--line)}
-@media(max-width:760px){.cursor-tool-hero{padding:28px 0 18px}.cursor-tool-hero h1{font-size:2rem}.cursor-actions button{flex:1 1 100%}}
+@media(max-width:760px){.cursor-tool-hero{padding:28px 0 18px}.cursor-tool-hero h1{font-size:1.5rem}.cursor-actions button{flex:1 1 100%}}
 </style>`;
 mustReplace('<link rel="stylesheet" href="/site.css">', '<link rel="stylesheet" href="/site.css">'+cursorStyle, 'Cursor layout style');
 
