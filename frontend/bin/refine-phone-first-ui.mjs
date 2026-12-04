@@ -15,8 +15,13 @@ function setMeta(html,kind,name,value){
  return html.replace('</head>','<meta '+attr+'="'+name+'" content="'+value+'"></head>');
 }
 function setJsonLd(html,type,value){
- const re=new RegExp('<script type="application/ld\\\\+json">\\\\{(?=[^<]*"@type":"'+type+'")[^<]*\\\\}<\\\\/script>');
- return replaceRegex(html,re,'<script type="application/ld+json">'+JSON.stringify(value)+'</script>',type+' JSON-LD');
+ const marker='"@type":"'+type+'"';
+ const pos=html.indexOf(marker);
+ must(pos>=0,type+' JSON-LD marker missing');
+ const start=html.lastIndexOf('<script type="application/ld+json">',pos);
+ const end=html.indexOf('</script>',pos);
+ must(start>=0&&end>pos,type+' JSON-LD block missing');
+ return html.slice(0,start)+'<script type="application/ld+json">'+JSON.stringify(value)+'</script>'+html.slice(end+9);
 }
 function addStylesheet(html,label){
  if(html.includes(stylesheet))return html;
