@@ -61,6 +61,18 @@ jobs:
       - name: Build and audit public Phone Survival release
         run: node frontend/bin/build.mjs && node scripts/test-phone-number-public-release.mjs && node scripts/test-home-hero-balance.mjs && node scripts/test-indexing-contract.mjs
 
+      - name: Real browser utility workspace regression
+        if: github.event_name == 'pull_request'
+        run: node scripts/test-utility-browser-ui.mjs
+
+      - name: Save UI screenshot evidence
+        if: always() && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: utility-ui-evidence
+          path: artifacts/utility-ui/
+          retention-days: 3
+
       - name: Audit TikTok Direct Post UX and public data disclosures
         run: node scripts/test-tiktok-content-posting.mjs && node scripts/test-tiktok-public-surface.mjs
 
