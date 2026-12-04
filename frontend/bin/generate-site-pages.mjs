@@ -44,9 +44,9 @@ const cards = [
   ['Image Compressor','/tools/image-compressor/','Shrink image files with quality and size controls.']
 ].map(([t,u,d])=>`<a class="tool-card" href="${u}"><span class="pill">Free tool</span><h2>${t}</h2><p>${d}</p><span class="text-link">Open tool →</span></a>`).join('');
 
-const homeTitle='Free Online Calculators & Everyday Tools';
-const homeDesc='Fast, free calculators and image tools that work directly in your browser. No sign-up, no unnecessary uploads, and no AI usage required.';
-const homeSchema={"@context":"https://schema.org","@type":"WebSite","name":"Everyday Tools","url":BASE+'/',"description":homeDesc};
+const homeTitle='AI Usage & Credit Tools | AI Need Help';
+const homeDesc='Free AI usage reset calculators and credit planners, with supporting account-access and browser utilities.';
+const homeSchema={"@context":"https://schema.org","@type":"WebSite","name":"AI Need Help","url":BASE+'/',"description":homeDesc};
 writeFileSync(join(root,'index.html'),`<!doctype html><html lang="en"><head>${head(homeTitle,homeDesc,'/')}<script type="application/ld+json">${JSON.stringify(homeSchema)}</script></head><body>${nav()}<main class="shell">
 <section class="home-hero"><div><p class="eyebrow">Fast · Free · Private</p><h1>Useful tools. Straight to the answer.</h1><p>Simple browser-based calculators and image utilities. No account, no installation, and no AI credits required.</p><p><a class="text-link" href="/tools/">Browse all tools →</a></p></div><aside class="hero-panel"><strong>Why this site is simple on purpose</strong><ul><li>The tool appears before the explanation.</li><li>Inputs and supported files stay in your browser.</li><li>Results explain the formula or processing method.</li><li>Pages are designed for phones first.</li></ul></aside></section>
 <section><p class="eyebrow">Popular tools</p><div class="tools-grid">${cards}</div></section>

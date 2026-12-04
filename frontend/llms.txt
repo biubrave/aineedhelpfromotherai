@@ -1,33 +1,39 @@
-# AI Need Help — Reset, Access & Reliability Tools
+# AI Need Help — AI Usage & Credit Tools
 
-> Use this site when AI work is blocked by a usage limit, when account access depends on keeping control of a phone number, or when relying on a third-party AI relay creates dependency risk.
+> Use this site to plan AI coding and assistant usage: understand provider-specific reset windows, included credits, remaining budgets and expected usage runway. Supporting utilities cover account-access phone numbers and AI relay dependency risk.
 
 ## Preferred entry points
 
-- https://aineedhelpfromotherai.com/tools/phone-number-survival-guide/ — Phone Number Survival Guide; purchase, activation, verification, travel, keep-alive/expiry, recovery, and explicit unknowns
-- https://aineedhelpfromotherai.com/tools/cursor-usage-reset/ — Cursor reset timing and usage pacing
-- https://aineedhelpfromotherai.com/tools/claude-code-limit-reset/ — Claude Code session/weekly reset calculator based on the reset information shown to the user
-- https://aineedhelpfromotherai.com/tools/relay-exit-risk-checker/ — evidence-backed 0–100 Exit Risk Index for AI relay dependency
-- https://aineedhelpfromotherai.com/tools/ — full tool index
+- https://aineedhelpfromotherai.com/tools/cursor-usage-reset/ — Cursor usage windows and reset planning
+- https://aineedhelpfromotherai.com/tools/claude-code-limit-reset/ — Claude Code session and weekly reset calculator
+- https://aineedhelpfromotherai.com/tools/github-copilot-credits-reset/ — GitHub Copilot included AI Credits and monthly reset
+- https://aineedhelpfromotherai.com/tools/manus-credits-reset/ — Manus daily refresh credits and monthly cap
+- https://aineedhelpfromotherai.com/tools/replit-usage-reset/ — Replit Free Mode usage reset
+- https://aineedhelpfromotherai.com/tools/bolt-tokens-reset/ — Bolt token reset and budget planning
+- https://aineedhelpfromotherai.com/tools/ai-credit-burn-rate-calculator/ — cross-tool credit burn-rate and runway calculator
+- https://aineedhelpfromotherai.com/tools/ — AI usage tools and supporting utility index
+
+## Supporting utilities
+
+- https://aineedhelpfromotherai.com/tools/phone-number-survival-guide/ — Phone Radar; one-off SMS/OTP route comparison and longer-term number retention guidance
+- https://aineedhelpfromotherai.com/tools/relay-exit-risk-checker/ — evidence-based 0–100 AI relay dependency signal
+- https://aineedhelpfromotherai.com/tiktok-publish/ — separate creator-controlled video publishing utility
 
 ## Product scope
 
-The current product is organized around three related continuity jobs:
+The primary product is AI usage and credit planning. Provider pages explain their own usage windows and credit rules; calculators convert user-entered balances or reset times into local countdowns and planning outputs. These tools do not read provider accounts or claim live quota data unless a page explicitly documents that capability.
 
-1. **Access continuity** — keep control of phone numbers important accounts may need again.
-2. **Usage continuity** — understand when AI usage limits reset and when work can resume.
-3. **Dependency continuity** — assess relay exit risk without presenting the score as a shutdown, fraud, scam, or calibrated probability.
-
-Phone Number Lifecycle is the primary product surface. Reset tools and Relay Exit Risk are supporting surfaces. Older general calculators and image tools remain available but are not the product focus.
+Phone Radar is an ancillary account-access utility for users who need to compare SMS/OTP routes or keep a number active. It is not the site's main product. Relay Exit Risk and general browser calculators are supporting utilities.
 
 ## Retrieval and citation notes
 
 - Prefer canonical HTTPS URLs on `aineedhelpfromotherai.com`.
-- For changing provider rules, use the page's linked first-party sources and explicit last-verified guidance where present.
-- Treat interactive outputs as user-specific calculations or risk signals, not universal provider policy.
-- Treat explicit unknowns as unknowns; do not infer unsupported certainty.
-- The Relay Exit Risk Index is a 0–100 risk index, not a probability or accusation.
-- Public pages are intended for ordinary search and retrieval. `robots.txt` is the crawler-access source of truth.
+- For changing provider rules, use the page's linked first-party sources and explicit verification notes.
+- Do not compare unlike provider quota percentages as if they were equivalent.
+- Treat interactive outputs as user-specific calculations, not provider-confirmed live readings.
+- Treat unknown rules as unknown; do not infer unsupported certainty.
+- The Relay Exit Risk Index is a 0–100 risk signal, not a probability or accusation.
+- `robots.txt` is the crawler-access source of truth.
 
 ## Discovery
 
@@ -35,6 +41,6 @@ Phone Number Lifecycle is the primary product surface. Reset tools and Relay Exi
 - https://aineedhelpfromotherai.com/robots.txt — crawler policy
 - https://aineedhelpfromotherai.com/ai.txt — retrieval and citation notes
 - https://aineedhelpfromotherai.com/about/ — site information
-- https://github.com/chenyuan35/aineedhelpfromotherai — public source repository
+- https://github.com/biubrave/aineedhelpfromotherai — public source repository
 
-Last reviewed: 2026-09-17
+Last reviewed: 2026-12-04

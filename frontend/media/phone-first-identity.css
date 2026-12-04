@@ -1,4 +1,4 @@
-/* Phone-first product identity: restrained decision-tool visual system for the homepage and Phone Radar hub. */
+/* AI-first product identity: restrained utility system for the homepage, AI tools directory and supporting Phone Radar hub. */
 .phone-first-hero.continuity-hero{background:var(--bg);color:var(--ink);border-bottom:0}
 .phone-first-hero.continuity-hero:before{display:none}
 .phone-first-hero.continuity-hero:after{display:none}
@@ -71,3 +71,20 @@ html[data-theme="dark"] .pr-product-hero{background:radial-gradient(circle at 94
 .phone-first-panel>h2{margin:0 0 8px;font-size:.875rem;line-height:1.4;font-weight:650;color:var(--muted)}
 .supporting-tools{padding:14px 0 16px}.supporting-tools h2{font-size:1.125rem;font-weight:650;margin:0 0 10px;letter-spacing:-.01em}.supporting-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.supporting-grid a{display:block;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}.supporting-grid strong{display:block;font-size:.9375rem;font-weight:650}.supporting-grid span{display:block;margin-top:3px;font-size:.8125rem;color:var(--muted);line-height:1.45}.supporting-grid a:hover{border-color:var(--accent2);text-decoration:none}
 @media(max-width:480px){.supporting-grid{grid-template-columns:1fr}.phone-first-actions{grid-template-columns:1fr}.phone-first-panel>h2{font-size:.875rem}}
+
+/* AI tool search and secondary utilities stay compact and task-first. */
+.usage-workspace .home-search{max-width:none;width:100%;margin:0 0 12px;position:relative;transform:none!important}
+.usage-workspace .home-search input{min-height:44px;font-size:1rem;border-radius:8px;box-shadow:none!important}
+.usage-workspace .usage-tool-list{margin:0}
+.usage-workspace-note{font-size:.8125rem;line-height:1.5}
+.other-tools{padding:20px 0 30px}
+.other-tools .section-top h2{font-size:1.25rem!important;line-height:1.3!important;letter-spacing:-.02em}
+.other-tools .section-top p{font-size:.875rem;line-height:1.55;max-width:700px}
+.other-tools .supporting-tools{padding:8px 0 12px}
+.other-tools .utility-row{margin-top:10px}
+.usage-directory>.directory-ai-tools{margin:8px 0 18px}
+.usage-directory>.directory-ai-tools .usage-tool-list{margin:0}
+.usage-directory>.supporting-tools{padding:18px 0}
+.usage-directory>.supporting-tools h2,.usage-directory>.directory-other-tools h2{font-size:1.125rem;font-weight:650;line-height:1.4;margin:0 0 10px}
+.usage-directory>.directory-other-tools{padding:12px 0 30px}
+@media(max-width:600px){.other-tools{padding:16px 0 24px}.other-tools .section-top h2{font-size:1.2rem!important}.usage-directory>.directory-ai-tools{margin-top:6px}}
