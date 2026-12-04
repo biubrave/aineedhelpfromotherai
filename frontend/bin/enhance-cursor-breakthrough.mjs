@@ -97,6 +97,11 @@ mustReplace(
   '<details><summary>Does Cursor usage reset daily?</summary><p>No. The X Subscription uses a weekly pool; legacy Cursor plans use monthly pools. Check the reset shown for your subscription.</p></details><details><summary>Does the X Subscription reset at midnight?</summary><p>No shared midnight applies. The weekly window is account-specific and rolling; Cursor support says the Usage page shows the reset date in your local timezone, and the reset can occur later that day. Do not assume midnight if your account does not show an exact time.</p></details><details><summary>Are third-party models included in the X Subscription pool?</summary><p>No. On eligible tiers, third-party models are billed separately at API list price from prepaid credit. The weekly included pool is for Cursor models shared with Grok.</p></details>',
   'plan-family FAQs'
 );
+mustReplace(
+  '<details><summary>What happens if I hit a Cursor spend limit?</summary><p>Cursor says usage can stop when a configured spend limit is reached. Usage resumes when the affected limit resets, or earlier if an authorized user changes the limit or usage settings.</p></details>',
+  '<details><summary>What happens if I hit a Cursor usage or spend limit?</summary><p>On legacy Cursor plans, on-demand spend limits can stop additional usage until the monthly pool resets or an authorized user changes the setting. On The X Subscription, exhausting the weekly included pool means waiting for the account-specific reset or using prepaid top-ups. Third-party models on eligible X tiers are billed separately from prepaid credit.</p></details>',
+  'plan-family spend guidance'
+);
 html = html.replace('</main>', '<section class="content-section"><h2>More AI usage tools</h2><p><a href="/tools/manus-credits-reset/">Manus credits reset</a> · <a href="/tools/ai-credit-burn-rate-calculator/">AI credit burn rate</a></p></section></main>');
 
 writeFileSync(page, html);
