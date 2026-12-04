@@ -6,9 +6,7 @@
 
 - https://aineedhelpfromotherai.com/tools/cursor-usage-reset/ — Cursor usage windows and reset planning
 - https://aineedhelpfromotherai.com/tools/claude-code-limit-reset/ — Claude Code session and weekly reset calculator
-- https://aineedhelpfromotherai.com/tools/github-copilot-credits-reset/ — GitHub Copilot included AI Credits and monthly reset
 - https://aineedhelpfromotherai.com/tools/manus-credits-reset/ — Manus daily refresh credits and monthly cap
-- https://aineedhelpfromotherai.com/tools/replit-usage-reset/ — Replit Free Mode usage reset
 - https://aineedhelpfromotherai.com/tools/bolt-tokens-reset/ — Bolt token reset and budget planning
 - https://aineedhelpfromotherai.com/tools/ai-credit-burn-rate-calculator/ — cross-tool credit burn-rate and runway calculator
 - https://aineedhelpfromotherai.com/tools/ — AI usage tools and supporting utility index
@@ -21,7 +19,7 @@
 
 ## Product scope
 
-The primary product is AI usage and credit planning. Provider pages explain their own usage windows and credit rules; calculators convert user-entered balances or reset times into local countdowns and planning outputs. These tools do not read provider accounts or claim live quota data unless a page explicitly documents that capability.
+The primary product is five proven AI usage and credit-planning tools: Cursor, Manus, Bolt, Claude Code and AI credit burn rate. GitHub Copilot and Replit pages remain direct-URL only. Provider pages explain their own usage windows and credit rules; calculators convert user-entered balances or reset times into local countdowns and planning outputs. These tools do not read provider accounts or claim live quota data unless a page explicitly documents that capability.
 
 Phone Radar is an ancillary account-access utility for users who need to compare SMS/OTP routes or keep a number active. It is not the site's main product. Relay Exit Risk and general browser calculators are supporting utilities.
 
