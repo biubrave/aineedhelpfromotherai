@@ -51,7 +51,7 @@ const tools = [
 <section class="calculator-card calculator-wide reset-panel">
   <div class="countdown-box"><div class="countdown-label">Next Manus daily refresh</div><div class="countdown-big" id="manusCountdown">—</div><div id="manusExact" class="result-details"></div></div>
   <div class="metric-grid"><div class="metric"><span>Reset rule</span><strong>00:00 UTC daily</strong></div><div class="metric"><span>Your local reset time</span><strong id="manusLocal">—</strong></div><div class="metric"><span>Daily grant</span><strong>300 credits</strong></div><div class="metric"><span>Free monthly cap</span><strong>1,500 credits</strong></div></div>
-  <div class="input-row"><label>Daily credits left<input id="manusLeft" type="number" min="0" max="300" step="1" value="300"></label><label>Planned use before reset<input id="manusPlan" type="number" min="0" step="1" value="0"></label></div>
+  <div class="input-row"><label>Daily credits left<input id="manusLeft" type="number" min="0" max="300" step="1" placeholder="300"></label><label>Planned use before reset<input id="manusPlan" type="number" min="0" step="1" value="0"></label></div>
   <div class="quick-row"><button type="button" id="manusCalc">Update plan</button><button type="button" id="manusCalendar">Add reset to calendar</button></div>
   <div class="result" id="manusOut" aria-live="polite">300 credits available before the next reset.</div><div class="result-details" id="manusDetails"></div>
 </section>`,
