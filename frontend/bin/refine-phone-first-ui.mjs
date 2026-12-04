@@ -83,7 +83,7 @@ directory=setMeta(directory,'name','description','AI usage reset calculators and
 directory=setMeta(directory,'property','og:title','AI Usage & Credit Tools');
 directory=setMeta(directory,'property','og:description','Provider-specific reset guidance and credit planning calculators for AI tools.');
 directory=setJsonLd(directory,'CollectionPage',{'@context':'https://schema.org','@type':'CollectionPage','name':'AI Usage & Credit Tools','description':'Provider-specific AI usage reset calculators and credit planning tools.','url':'https://aineedhelpfromotherai.com/tools/'});
-directory=directory.replace('<a class="brand" href="/">AI Need Help</a>','<a class="brand" href="/">AI Need Help</a>').replace('<strong>AI Need Help</strong>','<strong>AI Need Help</strong>');
+directory=directory.replaceAll('Everyday Tools','AI Need Help');
 directory=replaceRegex(directory,/<nav aria-label="Primary">[\s\S]*?<\/nav>/,'<nav aria-label="Primary"><a href="/#ai-reset-tools">AI usage tools</a><a href="/tools/">All tools</a><a href="#other-tools">Other utilities</a></nav>','directory navigation');
 directory=directory.replace('<a href="/tools/">Calculators</a>','<a href="/tools/">All tools</a>');
 directory=addStylesheet(directory,'tools directory');
