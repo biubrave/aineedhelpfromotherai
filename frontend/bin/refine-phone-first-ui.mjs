@@ -83,7 +83,7 @@ directory=setMeta(directory,'name','description','AI usage reset calculators and
 directory=setMeta(directory,'property','og:title','AI Usage & Credit Tools');
 directory=setMeta(directory,'property','og:description','Provider-specific reset guidance and credit planning calculators for AI tools.');
 directory=setJsonLd(directory,'CollectionPage',{'@context':'https://schema.org','@type':'CollectionPage','name':'AI Usage & Credit Tools','description':'Provider-specific AI usage reset calculators and credit planning tools.','url':'https://aineedhelpfromotherai.com/tools/'});
-directory=directory.replace('<a class="brand" href="/">Everyday Tools</a>','<a class="brand" href="/">AI Need Help</a>').replace('<strong>Everyday Tools</strong>','<strong>AI Need Help</strong>');
+directory=directory.replace('<a class="brand" href="/">AI Need Help</a>','<a class="brand" href="/">AI Need Help</a>').replace('<strong>AI Need Help</strong>','<strong>AI Need Help</strong>');
 directory=directory.replace('<a href="/tools/">Calculators</a>','<a href="/tools/">All tools</a>');
 directory=addStylesheet(directory,'tools directory');
 must((directory.match(/class="usage-tool-row"/g)||[]).length===aiTools.length,'directory AI tool count mismatch');
@@ -94,8 +94,8 @@ phone=replaceRegex(phone,/<title>[^<]*<\/title>/,'<title>Phone Radar — Compare
 phone=setMeta(phone,'name','description','Compare real phone-number routes by acquisition cost, yearly keep cost, SMS/OTP evidence, KYC friction, roaming behavior, continuity incidents and recent verification.');
 phone=setMeta(phone,'property','og:title','Phone Radar — Find a real phone route that still works later');
 phone=setMeta(phone,'property','og:description','Compare what a real number costs to buy and keep, whether it receives SMS/OTP abroad, signup friction and recent evidence before you rely on it.');
-phone=phone.replace('<a class="brand" href="/">Everyday Tools</a>','<a class="brand" href="/">AI Need Help</a>');
-phone=phone.replace('<footer class="site-footer"><div class="shell footer-grid"><div><strong>Everyday Tools</strong><p>Fast decision tools for real user problems.</p></div>','<footer class="site-footer"><div class="shell footer-grid"><div><strong>AI Need Help</strong><p>Supporting route intelligence for phone-number access and continuity.</p></div>');
+phone=phone.replace('<a class="brand" href="/">AI Need Help</a>','<a class="brand" href="/">AI Need Help</a>');
+phone=phone.replace('<footer class="site-footer"><div class="shell footer-grid"><div><strong>AI Need Help</strong><p>Fast decision tools for real user problems.</p></div>','<footer class="site-footer"><div class="shell footer-grid"><div><strong>AI Need Help</strong><p>Supporting route intelligence for phone-number access and continuity.</p></div>');
 const phoneHero='<section class="pr-hero pr-product-hero"><div class="pr-product-copy"><p class="pr-product-kicker"><span aria-hidden="true"></span>Phone Radar · supporting account-access utility</p><h1>Find a real phone route that still works later.</h1><p>Compare what it costs to buy and keep a number, whether it receives SMS/OTP abroad, how hard signup is, and what recent evidence says before you rely on it.</p><div class="pr-product-proof"><span>'+routeCount+' routes compared</span><span>Keep-alive economics</span><span>Service-specific evidence</span><span>Explicit unknowns</span></div></div><aside class="pr-product-answers" aria-label="What Phone Radar answers"><p>What Phone Radar answers</p><dl><div><dt>Buy</dt><dd>Real acquisition cost and channel</dd></div><div><dt>Keep</dt><dd>Exact action, interval and yearly cost</dd></div><div><dt>Verify</dt><dd>Observed SMS / OTP service evidence</dd></div><div><dt>Recover</dt><dd>Closure, grace and number loss</dd></div></dl></aside></section>\\n\\n';
 const a=phone.indexOf('<section class="pr-hero">'),b=phone.indexOf('<p class="pr-prompt">',a);
 must(a>=0&&b>a,'Phone Radar hero boundaries missing');
