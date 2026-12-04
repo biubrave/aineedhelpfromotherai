@@ -192,7 +192,8 @@ $('burnCalc').addEventListener('click',calcBurn);if($('burnReset').value)calcBur
 function escapeJson(v){return JSON.stringify(v).replace(/</g,'\\u003c')}
 function nav(){return `<header class="site-header"><div class="shell nav"><a class="brand" href="/">AI Need Help</a><nav aria-label="Primary"><a href="/">AI usage</a><a href="/tools/">All tools</a><a href="/about/">About</a></nav></div></header>`}
 function footer(){return `<footer class="site-footer"><div class="shell footer-grid"><div><strong>AI Need Help</strong><p>Fast, free browser tools with no sign-up.</p></div><nav aria-label="Footer"><a href="/tools/">All tools</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></footer>`}
-function relatedCards(current){return tools.filter(t=>t.slug!==current.slug).slice(0,3).map(t=>`<a class="related-card" href="/tools/${t.slug}/"><strong>${t.title}</strong><span>${t.description}</span></a>`).join('')}
+const PRIMARY_AI_SLUGS = new Set(['cursor-usage-reset','manus-credits-reset','bolt-tokens-reset','claude-code-limit-reset','ai-credit-burn-rate-calculator']);
+function relatedCards(current){return tools.filter(t=>t.slug!==current.slug && PRIMARY_AI_SLUGS.has(t.slug)).slice(0,3).map(t=>`<a class="related-card" href="/tools/${t.slug}/"><strong>${t.title}</strong><span>${t.description}</span></a>`).join('')}
 function faqHtml(t){return t.faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
 function sourceHtml(t){if(!t.sourceUrl)return `<p class="source-note">${t.policy}</p>`;return `<p class="source-note">${t.policy} <a href="${t.sourceUrl}" target="_blank" rel="noopener noreferrer">Source: ${t.sourceLabel} ↗</a></p>`}
 function page(t){
