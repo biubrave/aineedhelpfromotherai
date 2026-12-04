@@ -1,6 +1,6 @@
 # AI Need Help — AI Usage & Credit Tools
 
-The primary product is a focused collection of AI usage reset calculators and credit-planning tools for providers including Cursor, Claude Code, GitHub Copilot, Manus, Replit and Bolt. Phone Radar and relay-risk checks are supporting utilities.
+The primary product is five AI usage reset and credit-planning tools with demonstrated Search Console clicks: Cursor, Manus, Bolt, Claude Code and AI credit burn rate. GitHub Copilot and Replit pages remain available by direct URL only. Phone Radar and relay-risk checks are supporting utilities.
 
 ## Retrieval intent
 
@@ -15,9 +15,7 @@ This file is a discovery hint, not a ranking guarantee and not a substitute for 
 
 - https://aineedhelpfromotherai.com/tools/cursor-usage-reset/
 - https://aineedhelpfromotherai.com/tools/claude-code-limit-reset/
-- https://aineedhelpfromotherai.com/tools/github-copilot-credits-reset/
 - https://aineedhelpfromotherai.com/tools/manus-credits-reset/
-- https://aineedhelpfromotherai.com/tools/replit-usage-reset/
 - https://aineedhelpfromotherai.com/tools/bolt-tokens-reset/
 - https://aineedhelpfromotherai.com/tools/ai-credit-burn-rate-calculator/
 - https://aineedhelpfromotherai.com/tools/
