@@ -38,7 +38,10 @@ assert.equal(tools.querySelectorAll('.usage-tool-list .usage-tool-row').length,5
 assert(tools.querySelector('.supporting-tools a[href="/tools/phone-number-survival-guide/"]'));
 assert(!tools.querySelector('.usage-tool-list a[href="/tools/phone-number-survival-guide/"]'));
 assert(sitemap.includes('https://aineedhelpfromotherai.com/tools/phone-number-survival-guide/'),'Phone Radar canonical URL must remain in sitemap');
-assert.match(cursor,/newer X Subscription documents weekly included-usage limits/);
+assert.match(cursor,/one weekly Cursor-model pool shared with Grok/);
+assert.match(cursor,/two monthly pools: Cursor Models and Other Models/);
+assert.match(cursor,/weekly window is account-specific and rolling/);
+assert.match(cursor,/prepaid credit/);
 assert.match(cursor,/Cursor models &amp; pricing/);
 assert.match(cursor,/next reset window/);
 assert.doesNotMatch(cursor,/next billing cycle/);
