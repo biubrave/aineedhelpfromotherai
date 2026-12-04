@@ -100,4 +100,4 @@ for(const [label,html] of [['homepage',home],['tools directory',directory],['Pho
 }
 must(phone.includes('Find a real phone route that still works later.'),'Phone Radar hero missing');
 must(phone.includes('id="route-search"')&&phone.includes('data-family="long-term"'),'Phone Radar finder interactions missing');
-console.log('AI-first UI refined: 7 provider/credit tools first; Phone Radar and other utilities secondary; '+routeCount+' Phone Radar routes preserved.');
+console.log('AI-first UI refined: 5 proven provider/credit tools first; Phone Radar and other utilities secondary; '+routeCount+' Phone Radar routes preserved.');
