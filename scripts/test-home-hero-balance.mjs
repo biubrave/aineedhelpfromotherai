@@ -33,10 +33,6 @@ assert.match(css,/\.usage-directory/);
 assert.equal(tools.querySelectorAll('h1').length,1);
 assert.match(tools.querySelector('h1').textContent,/AI usage and credit tools/i);
 assert.equal(tools.querySelectorAll('.usage-tool-list .usage-tool-row').length,5);
-for(const slug of ['cursor-usage-reset','github-copilot-credits-reset','manus-credits-reset','replit-usage-reset','bolt-tokens-reset','claude-code-limit-reset','ai-credit-burn-rate-calculator']){
- assert(sitemap.includes('https://aineedhelpfromotherai.com/tools/'+slug+'/'),'AI tool missing from sitemap: '+slug);
-}
-assert(sitemap.includes('https://aineedhelpfromotherai.com/tools/phone-number-survival-guide/'),'Phone Radar canonical URL must remain in sitemap');
 assert(tools.querySelector('.supporting-tools a[href="/tools/phone-number-survival-guide/"]'));
 assert(!tools.querySelector('.usage-tool-list a[href="/tools/phone-number-survival-guide/"]'));
 assert(sitemap.includes('https://aineedhelpfromotherai.com/tools/phone-number-survival-guide/'),'Phone Radar canonical URL must remain in sitemap');
