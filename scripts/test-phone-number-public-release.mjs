@@ -70,7 +70,7 @@ assert.match(page, /source_path:'\/tools\/phone-number-survival-guide\/'/);
 assert.doesNotMatch(page, /Register an app or service/);
 assert.doesNotMatch(page, /Travel or move abroad/);
 assert.doesNotMatch(page, /Evidence rule:/);
-assert.match(home, /Hit an AI usage limit\? Plan your next reset\./);
+assert.match(home, /AI usage and reset tools/);
 assert.match(home, /Account access and reliability/);
 assert.match(home, /phone-first-identity\.css/);
 assert.doesNotMatch(home, /AI stopped\? Start here\./);

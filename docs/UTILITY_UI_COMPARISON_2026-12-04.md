@@ -1,0 +1,5 @@
+# Utility UI comparison and acceptance — 2026-12-04
+
+Public reference pages inspected: https://myquota.ai/ (interactive simulated dashboard, provider limits and reset times), https://usageatlas.com/ (capacity, activity and cost), https://calctimer.com/en/ (search result describes direct categorized utilities; direct page unavailable). MyQuota and UsageAtlas are installed applications, not equivalent to our no-login browser tools. No fabricated live account data.
+
+Prior compact version passed Eval Gate and Vercel READY but visual review was not completed. Current revision prioritizes search, a list of five proven tools and specific task descriptions; secondary Phone Radar/Relay services retained without a marketing hero. Tool page width and controls use site.css. Chromium checks seven URLs at 375×812 and 1440×900, title size, overflow, tool entry, Cursor/Manus inputs and results; screenshots and metrics retained. Real visual review still required. No production merge until evidence and approval.
