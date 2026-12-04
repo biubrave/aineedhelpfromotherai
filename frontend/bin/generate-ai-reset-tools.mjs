@@ -31,7 +31,7 @@ function downloadIcs(title,start,description){
   const end=new Date(start.getTime()+15*60*1000);
   const stamp=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   const safe=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Everyday Tools//Reset Tracker//EN','BEGIN:VEVENT','UID:'+Date.now()+'@aineedhelpfromotherai.com','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'DTEND:'+stamp(end),'SUMMARY:'+safe(title),'DESCRIPTION:'+safe(description||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AI Need Help//Reset Tracker//EN','BEGIN:VEVENT','UID:'+Date.now()+'@aineedhelpfromotherai.com','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'DTEND:'+stamp(end),'SUMMARY:'+safe(title),'DESCRIPTION:'+safe(description||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   const a=document.createElement('a');a.href=url;a.download=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
@@ -190,8 +190,8 @@ $('burnCalc').addEventListener('click',calcBurn);if($('burnReset').value)calcBur
 ];
 
 function escapeJson(v){return JSON.stringify(v).replace(/</g,'\\u003c')}
-function nav(){return `<header class="site-header"><div class="shell nav"><a class="brand" href="/">Everyday Tools</a><nav aria-label="Primary"><a href="/tools/">Tools</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>`}
-function footer(){return `<footer class="site-footer"><div class="shell footer-grid"><div><strong>Everyday Tools</strong><p>Fast, free browser tools with no sign-up.</p></div><nav aria-label="Footer"><a href="/tools/">All tools</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></footer>`}
+function nav(){return `<header class="site-header"><div class="shell nav"><a class="brand" href="/">AI Need Help</a><nav aria-label="Primary"><a href="/">AI usage</a><a href="/tools/">All tools</a><a href="/about/">About</a></nav></div></header>`}
+function footer(){return `<footer class="site-footer"><div class="shell footer-grid"><div><strong>AI Need Help</strong><p>Fast, free browser tools with no sign-up.</p></div><nav aria-label="Footer"><a href="/tools/">All tools</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></footer>`}
 function relatedCards(current){return tools.filter(t=>t.slug!==current.slug).slice(0,3).map(t=>`<a class="related-card" href="/tools/${t.slug}/"><strong>${t.title}</strong><span>${t.description}</span></a>`).join('')}
 function faqHtml(t){return t.faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
 function sourceHtml(t){if(!t.sourceUrl)return `<p class="source-note">${t.policy}</p>`;return `<p class="source-note">${t.policy} <a href="${t.sourceUrl}" target="_blank" rel="noopener noreferrer">Source: ${t.sourceLabel} ↗</a></p>`}
