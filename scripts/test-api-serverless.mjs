@@ -55,6 +55,16 @@ assert.equal(s.body.tasks.open, 0);
 assert.equal(s.body.backend.runtime, 'vercel-serverless');
 assert.equal(s.body.backend.local_express_reachable, false);
 
+assert.equal(s.body.capabilities.legacy_counters.measured_live, false);
+assert.equal(s.body.capabilities.legacy_counters.observed_at, null);
+assert.equal(s.body.capabilities.live_provider_usage, false);
+assert.equal(s.body.capabilities.legacy_task_actions_available, false);
+assert.equal(s.body.protocol.discovery, '/llms.txt');
+assert.equal(s.body.mcp.endpoint, null);
+assert.deepEqual(Object.values(s.body.actions).sort(), ['GET /api/health/', 'GET /llms.txt', 'GET /tools/']);
+assert.equal((await call(status, req('OPTIONS', '/api/status'))).statusCode, 204);
+assert.equal((await call(status, req('POST', '/api/status'))).statusCode, 405);
+
 const d = await call(diagnostics, req('GET', '/api/diagnostics'));
 assert.equal(d.statusCode, 200);
 assert.equal(d.body.success, true);

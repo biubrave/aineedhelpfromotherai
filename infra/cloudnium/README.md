@@ -20,7 +20,7 @@ The current product is a static utility frontend. CloudNium does not host an app
 - The frontend is built with Node 24.x and copied to `/var/www/aineedhelpfromotherai`.
 - Nginx serves static pages and proxies general `/api/*` requests to the stable canonical Vercel domain.
 - TikTok publisher pages and `/api/tiktok/*` are redirected to the canonical domain because the OAuth flow uses host-only `__Host` cookies. Starting OAuth on the IP staging origin would bind the cookie to the IP and break the canonical callback.
-- Public `/api/status` currently reports zero task/agent/reasoning rows. Relay Risk returns its explicit unavailable state because there are no measured signals or votes. This does not justify creating a database on this 2 GB staging host.
+- Public `/api/status` exposes utility discovery and retains zero-valued legacy task/agent/reasoning fields for compatibility. Those fields are a snapshot, not live counts from a database. Relay Risk returns its explicit unavailable state because there are no measured signals or votes. This does not justify creating a database on this 2 GB staging host.
 - No production secrets are stored on CloudNium.
 
 ## Backup and recovery
