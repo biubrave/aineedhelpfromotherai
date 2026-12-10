@@ -4,15 +4,15 @@ Last updated: 2026-12-11
 
 ## 2026-12-11 CURRENT — CloudNium website staging / A1 closed / A2 config-as-code
 
-**Website host:** CloudNium NY-1 only. Debian 12, Nginx active/enabled, static site deployed from GitHub main `a07d145`. IP staging `http://23.94.147.90/` is HTTP 200 and noindex. Production apex/www and DNS remain on Vercel. Nginx proxies general APIs to the stable canonical hostname and redirects TikTok publisher/API paths to the canonical domain to preserve host-only OAuth cookies.
+**Website host:** CloudNium NY-1 only. Debian 12, Nginx active/enabled, static site deployed from GitHub main `4c7b7dd`; deployed SHA marker matches. IP staging `http://23.94.147.90/` is HTTP 200 and noindex. Production apex/www and DNS remain on Vercel. Nginx proxies general APIs to the stable canonical hostname and redirects TikTok publisher/API paths to the canonical domain to preserve host-only OAuth cookies.
 
-**A1 COMPLETE:** PR #514 merged as `a07d1455883d463c9e836fb8820183891ea8b4db`; production deployment `dpl_C38WnpWJQzifX9NyzpAqr8MVYGoK` READY. Apex TikTok status 200/configured; auth 302/canonical callback; health/status/Relay Risk endpoints return their expected current shapes. No TikTok login, upload or publish action was performed.
+**A1 COMPLETE:** PR #514 merged as `a07d1455883d463c9e836fb8820183891ea8b4db`; latest production deployment `dpl_CpDx8RD8fTVSsA9BWYCkV1BMoVTe` READY on main `4c7b7dd`; A1 route fix remains live. Apex TikTok status 200/configured; auth 302/canonical callback; health/status/Relay Risk endpoints return their expected current shapes. No TikTok login, upload or publish action was performed.
 
-**A2 DECISION:** no application database is needed on CloudNium for the current static site. Vercel serverless APIs own the public API surface; status data is empty and Relay Risk has no measured signals/votes. No unique business data exists on CloudNium. GitHub main is the off-host source of truth; version-controlled Nginx and deploy files are being added on branch `infra/cloudnium-reproducible-staging-20261211`. No backup timer or second website VPS is required. Revisit only if a real stateful product requirement appears.
+**A2 DECISION:** no application database is needed on CloudNium for the current static site. Vercel serverless APIs own the public API surface; status data is empty and Relay Risk has no measured signals/votes. No unique business data exists on CloudNium. PR #515 merged as `0069c9fe6d5f7860b9ea888416fff11752b1fea4`; Nginx/deploy files are version-controlled. `/usr/local/sbin/deploy-aineedhelp-site` invokes the repo-owned deploy script; deployed SHA marker and live config match GitHub. No backup timer or database is required for the current stateless staging host. Revisit only if a real stateful product requirement appears.
 
 ### Ordered next tasks
-1. **Complete CloudNium config-as-code PR:** review/merge the current branch after applicable checks; install the repository-owned deploy script wrapper and verify the deployed SHA and staging smoke checks.
-2. **PR #513 remains approval-gated:** AI-first redesign is still Open/Draft; do not merge or promote to production without the user's explicit approval.
+1. **PR #513 approval gate:** AI-first homepage/tool hierarchy remains Open/Draft; do not merge or promote to production without the user's explicit approval.
+2. **Growth:** use settled first-party GSC/analytics data to improve existing high-intent pages and revenue; no thin-page expansion or unsupported product claims.
 3. **Growth:** use settled first-party GSC/analytics data to improve existing high-intent pages and revenue; no thin-page expansion or unsupported product claims.
 
 **Do not do:** no TOTAME changes; no production DNS cutover; no database creation/migration; no new paid services; no Muse/tunnel restoration. Older Muse/Cloudflare Tunnel queue entries below are historical and superseded by this checkpoint.
