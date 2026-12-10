@@ -125,7 +125,7 @@ a.pr-guide-link{background:var(--ink)!important;color:var(--bg)!important;border
     .pr-task-research-card .pr-task-pill{font-weight:850}
     .pr-task-incident{font-size:.71rem;line-height:1.45}
     .pr-task-incident a{color:var(--accent2);text-decoration:underline}
-    .pr-task-finder[hidden],.pr-task-research[hidden]{display:none}
+    .pr-task-finder[hidden],.pr-task-finder [hidden]{display:none}
     @media(max-width:720px){.pr-task-form{grid-template-columns:repeat(2,minmax(0,1fr))}.pr-task-finder{padding:11px}.pr-task-results{grid-template-columns:1fr}}
     @media(max-width:345px){.pr-task-form{grid-template-columns:1fr}}
   </style>
@@ -173,6 +173,15 @@ a.pr-guide-link{background:var(--ink)!important;color:var(--bg)!important;border
         <label for="pr-task-keep">Maximum known yearly keep cost<select id="pr-task-keep"><option value="any">No budget limit</option><option value="10">CNY 10</option><option value="25">CNY 25</option><option value="100">CNY 100</option><option value="300">CNY 300</option></select></label>
       </div>
     </details>
+    <section id="pr-existing" aria-labelledby="pr-existing-title" hidden>
+      <h3 id="pr-existing-title">I already have a UK number</h3>
+      <div class="pr-task-form">
+        <label for="pr-existing-goal">What do you want to do?<select id="pr-existing-goal"><option value="stay">Stay with my provider</option><option value="port">Move this number to another UK provider</option></select></label>
+        <label for="pr-existing-line" id="pr-existing-line-label">Current UK line<select id="pr-existing-line"><option value="">Choose your provider</option><option value="giffgaff">giffgaff</option><option value="lebara">Lebara UK</option><option value="other">Another provider / not sure</option></select></label>
+        <label for="pr-existing-status" id="pr-existing-status-label">What happened most recently?<select id="pr-existing-status"><option value="">Choose recent activity</option><option value="inbound">I only received texts or codes</option><option value="outbound">I sent an ordinary SMS on this SIM</option><option value="stopped">My line has stopped working</option></select></label>
+      </div>
+      <div class="pr-task-card" id="pr-existing-answer" role="status"></div>
+    </section>
     <p class="pr-task-summary" id="pr-task-summary" aria-live="polite">Checking verified number options…</p>
     <div class="pr-task-results" id="pr-task-results" aria-live="polite"></div>
     <details class="pr-task-research" id="pr-task-research" hidden>
@@ -480,6 +489,7 @@ function bindTaskControls(){
   const markets=[...new Set((canonicalIndex?.routes||[]).filter(r=>r.family==='long-term').map(r=>r.marketName).filter(Boolean))].sort();
   origin.innerHTML='<option value="any">Any number origin</option>'+markets.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
   for(const id of taskSelectIds)taskGet(id).addEventListener('change',renderTaskFinder);
+  for(const id of ['pr-existing-goal','pr-existing-line','pr-existing-status'])taskGet(id).addEventListener('change',renderTaskFinder);
   taskGet('pr-task-saved').addEventListener('click',()=>{state.showSaved=!state.showSaved;renderTaskFinder()});
   taskGet('pr-task-clear').addEventListener('click',()=>{state.saved.clear();state.showSaved=false;persistTaskSaved();renderTaskFinder()});
   for(const id of ['pr-task-results','pr-task-research-results'])taskGet(id).addEventListener('click',event=>{
@@ -509,6 +519,41 @@ function taskRouteCard(r,opts,research){
   return `<article class="pr-task-card${research?' pr-task-research-card':''}" ${attr}="${esc(r.id)}"><span class="pr-task-pill">${label}</span><h3>${esc(r.displayName||r.brandName||r.id)}</h3><p>${esc(r.marketName||'Unknown market')} · ${esc(r.numberClass)} · ${esc(r.form||'Form unknown')}</p><div class="pr-task-metrics"><div><small>Start</small><strong>${esc(taskMoney(r,'acquisitionCostOriginal','acquisitionCostCny'))}</strong></div><div><small>Keep / year</small><strong>${esc(taskMoney(r,'keepYearCostOriginal','keepYearCostCny'))}</strong></div></div><p>${location==='unspecified'?'Remote activation not checked':`First activation and receipt of SMS from ${location} are UNVERIFIED`}; Identity check: ${kyc}; passport: ${passport}; foreign payment: unverified.</p><p>${taskOperationProof(r,opts.service)}</p><p>Continuity risk signals in canonical data: ${r.decisionFacts?.continuityRiskSignalCount||0} · route checked ${esc(r.lastVerifiedAt||'unknown')}</p>${incident}${activationNotice}<div class="pr-task-actions"><button type="button" data-task-open="${esc(r.id)}">Inspect sources / feasibility</button><button type="button" data-task-save="${esc(r.id)}" aria-pressed="${state.saved.has(r.id)}">${state.saved.has(r.id)?'Saved':'Save for later'}</button></div></article>`;
 }
 
+// Already-active UK lines only; never feed maintenance or switching advice into acquisition rankings.
+const existingPolicies={
+  giffgaff:{
+    source:'https://help.giffgaff.com/en/articles/242797-understanding-why-your-number-has-been-deactivated',
+    name:'giffgaff inactivity policy',
+    overview:'Choose the last thing the line did. Sending a standard SMS is different from receiving one; either can look like activity in your inbox.',
+    inbound:'Receiving a code is not one of giffgaff’s qualifying actions. Before six months have passed since your last qualifying use, send a standard SMS to another non-free number, use mobile data, or buy airtime credit or a plan.',
+    outbound:'A successfully sent SMS to an ordinary, non-free number is qualifying use. Count six months from that activity, not from the last code that arrived. Free service numbers do not count.',
+    stopped:'First check with giffgaff whether the line was actually deactivated. If it was disconnected for inactivity less than 30 days ago, ask its agents for a PAC immediately to try moving the number. That is not reactivation of the old SIM.'
+  },
+  lebara:{
+    source:'https://www.lebara.co.uk/en/help/new-members/my-sim-card-not-working.html',
+    name:'Lebara UK inactivity and expiry policy',
+    overview:'Choose the last thing the line did. A temporary service pause and final expiry are different, even if both look like a SIM that stopped working.',
+    inbound:'Incoming texts are not one of the uses Lebara lists. Make a call, send an SMS or use mobile data before 90 days pass without one of those actions. Check roaming charges first.',
+    outbound:'Sending an ordinary SMS is one of Lebara’s listed uses. The first inactivity threshold is 90 days without a call, outgoing SMS or mobile data; it is not the final expiry date.',
+    stopped:'Check your balance and usage history first. If inactivity paused service after 90 days, Lebara says to add credit or buy a plan to resume. The SIM expires after a further 365 days with no usage, top-up or plan purchase. Do not assume a failed text means the number is already lost.'
+  }
+};
+function renderExistingLine(){
+  const port=taskGet('pr-existing-goal').value==='port', key=taskGet('pr-existing-line').value;
+  const policy=Object.hasOwn(existingPolicies,key)?existingPolicies[key]:null;
+  taskGet('pr-existing-line-label').hidden=port;
+  taskGet('pr-existing-status-label').hidden=port||!policy;
+  const target=taskGet('pr-existing-answer');
+  if(port){
+    target.innerHTML='<strong>Move your number, not just the SIM.</strong><p>For an active UK mobile number, ask your current provider for a PAC. For one line you can text PAC to 65075; if the short code does not work abroad, ask through your account or your provider. Give the PAC to your new provider within 30 days. Ask first whether it accepts your number and can activate the service where you are.</p><a href="https://www.ofcom.org.uk/phones-and-broadband/switching-provider/switching-mobile-phone-provider">Ofcom: switching and keeping a UK number</a>';
+  }else if(policy){
+    const status=taskGet('pr-existing-status').value;
+    target.innerHTML='<strong>'+esc(policy.name)+'</strong><p>'+esc(policy[status]||policy.overview)+'</p><a href="'+esc(policy.source)+'">Read the provider’s rule</a>';
+  }else{
+    target.textContent=key==='other'?'No checked rule here for your provider. Ask what resets inactivity on your plan and what happens after suspension. Receiving a code is not proof that your next inactivity deadline moved.':'Choose the provider of the SIM you already use. A new SIM offer cannot tell you whether the old line is safe.';
+  }
+}
+
 function renderTaskFinder(){
   const panel=taskGet('pr-task-finder');panel.hidden=state.family!=='long-term';if(panel.hidden)return;
   const opts=taskOptions(),candidates=taskCandidates(opts),remote=taskIsRemote(opts);
@@ -517,8 +562,25 @@ function renderTaskFinder(){
   const research=taskGet('pr-task-research'),researchOut=taskGet('pr-task-research-results');
   taskGet('pr-task-saved').textContent=`Saved (${state.saved.size})`;
   taskGet('pr-task-saved').setAttribute('aria-pressed',String(state.showSaved));
-  if(opts.job==='keep'){
-    summary.textContent='No verified matches for keeping or porting an existing number. New-SIM acquisition is not evidence of port-in eligibility or bank SMS.';
+  const existing=opts.job==='keep';
+  taskGet('pr-task-advanced').hidden=existing;
+  taskGet('pr-task-saved').parentElement.hidden=existing;
+  panel.querySelector('.pr-task-note').hidden=existing;
+  taskGet('pr-existing').hidden=!(existing&&opts.market==='United Kingdom');
+  if(existing){
+    const oldDetail=taskGet('pr-task-detail');
+    oldDetail.hidden=true;
+    if(oldDetail.dataset.route)delete oldDetail.dataset.route;
+    out.innerHTML='';research.hidden=true;researchOut.innerHTML='';
+    if(opts.market==='United Kingdom'){
+      renderExistingLine();
+      summary.textContent='This checks an existing UK line, not eligibility for a new SIM. It does not verify bank codes or roaming at your location.';
+    }else if(opts.market==='any'){
+      summary.textContent='Choose the country that issued your existing number above. UK lines have a keep-or-switch guide; a new SIM will not by itself preserve an old number.';
+    }else{
+      summary.textContent='No verified matches for keeping or transferring an existing number from '+opts.market+'. Ask your current provider about inactivity and number transfer before cancelling. We do not apply UK rules to that line.';
+    }
+    return;
   }else if(opts.service==='bank'){
     summary.textContent='No verified matches for bank-specific SMS. A reported generic OTP result cannot prove a specific bank, number range or delivery abroad.';
   }else if(remote){
