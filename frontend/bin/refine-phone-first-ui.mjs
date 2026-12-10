@@ -45,7 +45,8 @@ home=setJsonLd(home,'WebPage',{'@context':'https://schema.org','@type':'WebPage'
 home=setJsonLd(home,'WebSite',{'@context':'https://schema.org','@type':'WebSite','name':'AI Need Help','url':'https://aineedhelpfromotherai.com/','description':'AI usage reset and credit planning tools, with supporting account-access and reliability utilities.'});
 home=home.replace('<small>AI usage · credits · continuity</small>','<small>AI usage · credits · tools</small>');
 home=replaceRegex(home,/<nav aria-label="Primary">[\s\S]*?<\/nav>/,'<nav aria-label="Primary"><a href="#ai-reset-tools">AI usage tools</a><a href="/tools/">All tools</a><a href="#other-tools">Other utilities</a></nav>','homepage navigation');
-home=replaceRegex(home,/<div class="usage-tool-list"[^>]*>[\s\S]*?<\/div>/,listMarkup,'homepage AI tool list');
+// Homepage owns its reader-facing questions; the shared index still owns route membership.
+for(const tool of aiTools) must(home.includes('class="usage-tool-row" href="/tools/'+tool.slug+'/"'),'homepage missing '+tool.slug);
 home=replaceRegex(home,/const tools=\[[\s\S]*?\];const input=document\.getElementById\('tool-search'\);/,'const tools='+JSON.stringify(searchTools)+";const input=document.getElementById('tool-search');",'homepage search index');
 // Keep the established shortcut URLs under supporting tools, not in the AI hero.
 const phoneShortcutEntries=[['cheap-keep','Lowest keep cost'],['chatgpt','ChatGPT evidence'],['long-window','Longest keep window'],['fresh','Recently checked']];
