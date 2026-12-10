@@ -81,7 +81,7 @@ assert.match(home, /Phone Radar · evidence-backed number intelligence/);
 assert.match(home, /phone-first-identity\.css/);
 assert.doesNotMatch(home, /AI stopped\? Start here\./);
 assert.equal((home.match(/\/tools\/phone-number-survival-guide\//g)||[]).length >= 1, true);
-assert.equal((tools.match(/\/tools\/phone-number-survival-guide\//g)||[]).length, 1);
+assert.equal(new JSDOM(tools).window.document.querySelectorAll('a[href="'+url+'"]').length, 1, 'tools directory contains one actual Phone Radar link');
 assert.equal((sitemap.match(new RegExp(`<loc>${canonical.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}<\/loc>`,'g'))||[]).length, 1);
 assert.doesNotMatch(sitemap, /phone-number-lifecycle-mvp/);
 
@@ -145,8 +145,8 @@ const waitFor = async (fn, message, timeout = 3000) => {
   }
   throw new Error(`Timed out: ${message}`);
 };
-const createPhoneDOM = (pageUrl = canonical) => new JSDOM(page, {
-  url: pageUrl,
+const createPhoneDOM = (pageUrl = canonical, referrer) => new JSDOM(page, {
+  url: pageUrl, ...(referrer ? { referrer } : {}),
   runScripts: 'dangerously',
   pretendToBeVisual: true,
   beforeParse(window) {
@@ -199,6 +199,59 @@ for (const [kind, heading] of [
   } finally {
     shortcutDom.window.close();
   }
+}
+
+// Offline only: no external resources are loaded; all events are captured in local arrays.
+const homeUrl = new URL('/', canonical).href;
+const homeSim = new JSDOM(home, { url: homeUrl, runScripts:'outside-only' });
+try {
+  const w=homeSim.window, calls=[];
+  w.gtag=(type,name,data)=>{if(type==='event')calls.push({name,data})};
+  w.document.addEventListener('click', e=>e.preventDefault());
+  w.eval(w.document.querySelector('#site-behavior-analytics').textContent);
+  for(const a of w.document.querySelectorAll('.phone-first-job-grid a')) a.click();
+  const starts=calls.filter(c=>c.name==='home_job_select');
+  assert.deepEqual(starts.map(x=>x.data.shortcut),['cheap-keep','chatgpt','long-window','fresh']);
+  assert(starts.every(x=>x.data.placement==='home_decision'&&x.data.job==='access'));
+} finally { homeSim.window.close(); }
+for(const [kind,referrer,expected] of [
+  ['cheap-keep',homeUrl,'home_referral'],['chatgpt','https://outside.example/','deep_link'],
+  ['fresh',undefined,'panel']
+]) {
+  const simulation=createPhoneDOM(canonical+(expected==='panel'?'':'#decision/'+kind),referrer);
+  try {
+    const w=simulation.window, calls=[];
+    w.gtag=(type,name,data)=>{if(type==='event')calls.push({name,data})};
+    w.eval(shortcutScript);
+    if(expected==='panel')w.document.querySelector('[data-decision="'+kind+'"]').click();
+    const by=name=>calls.filter(c=>c.name===name);
+    await waitFor(()=>by('phone_decision_shortcut').length,'non-empty comparison is rendered');
+    const compare=by('phone_decision_shortcut');
+    assert.equal(compare.length,1);assert.equal(compare[0].data.shortcut,kind);assert.equal(compare[0].data.entry,expected);
+    const btn=w.document.querySelector('[data-decision-route]'),id=btn.dataset.decisionRoute;
+    const originalFetch=w.fetch;let release;
+    w.fetch=async input=>{if(String(input).includes('phone-route-data/'))await new Promise(r=>{release=r});return originalFetch(input)};
+    btn.click();btn.click();
+    assert.equal(by('phone_decision_route_open').length,0,'double-click before data is read is not a view');
+    release();
+    await waitFor(()=>by('phone_decision_route_open').length,'evidence successfully displayed');
+    assert.equal(by('phone_decision_route_open').length,1);
+    assert.equal(by('phone_canonical_detail_open').length,1,'the general detail total contains this same view');
+    assert.equal(w.document.querySelector('#directory-guide-panel').dataset.route,id);
+    assert.deepEqual({...by('phone_decision_route_open')[0].data},{source_path:url,shortcut:kind,entry:expected,route:id});
+    if(expected!=='home_referral')continue; // Other entry types can legitimately have a single qualifying route.
+    const other=w.document.querySelectorAll('[data-decision-route]')[1];
+    assert(other,'the keep-cost fixture has a second independent route for failure/cancellation');
+    w.fetch=async()=>({ok:false});other.click();
+    await waitFor(()=>w.document.querySelector('#directory-guide-panel .pr-error'),'failed detail reports error');
+    assert.equal(by('phone_decision_route_open').length,1,'failed detail is never recorded as a view');
+    let finish;
+    w.fetch=async input=>{await new Promise(r=>{finish=r});return originalFetch(input)};
+    other.click();w.document.querySelector('.pr-decisions-clear').click();finish();
+    await waitFor(()=>!other.disabled,'cancelled load is settled');
+    assert.equal(by('phone_decision_route_open').length,1,'a cleared comparison cannot claim a late response');
+    assert(w.document.querySelector('#directory-guide-panel').hidden,'cancelled detail does not leave a loading spinner');
+  } finally {simulation.window.close()}
 }
 
 // Task-first finder: fail-closed S4 task validation against canonical data.

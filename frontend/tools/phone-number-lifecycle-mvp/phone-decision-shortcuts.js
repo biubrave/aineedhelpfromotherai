@@ -18,7 +18,7 @@
 
   const results=panel.querySelector('#pr-decision-results');
   const clear=panel.querySelector('.pr-decisions-clear');
-  let active='';
+  let active='', entry='panel';
   let generation=0;
 
   const waitFor=(test,timeout=6000)=>new Promise((resolve,reject)=>{
@@ -51,6 +51,8 @@
     if(!rows.length){results.innerHTML=`<div class="pr-empty"><strong>${esc(title)}</strong><p>No route currently meets this shortcut.</p></div>`;results.hidden=false;return;}
     results.innerHTML=`<div class="pr-decision-result-head"><div><strong>${esc(title)}</strong><span>${esc(note)}</span></div><span>${rows.length} routes</span></div><div class="pr-decision-grid">${rows.map(r=>baseCard(r,extraById.get(r.id)||'')).join('')}</div>`;
     results.hidden=false;
+    // One successful non-empty comparison. A click, failed fetch or superseded view is not a result.
+    trackPhone('phone_decision_shortcut',{shortcut:active,entry});
   }
 
   async function applyShortcut(kind, request){
@@ -59,7 +61,6 @@
     clear.hidden=false;
     results.hidden=false;
     results.innerHTML='<p class="pr-loading">Building this decision view…</p>';
-    trackPhone('phone_decision_shortcut',{shortcut:kind});
     await waitFor(()=>typeof canonicalIndex!=='undefined'&&canonicalIndex);
     if(request!==generation)return;
 
@@ -89,7 +90,9 @@
     }
   }
 
-  function selectShortcut(kind){
+  function selectShortcut(kind,source='panel'){
+    if(!shortcuts.some(([id])=>id===kind))return;
+    entry=source;
     const request=++generation;
     applyShortcut(kind,request).catch(err=>{
       if(request!==generation)return;
@@ -100,7 +103,9 @@
 
   const incoming=location.hash.match(/^#decision\/([a-z-]+)$/)?.[1];
   if(shortcuts.some(([kind])=>kind===incoming)){
-    selectShortcut(incoming);
+    let origin='deep_link';
+    try{const from=new URL(document.referrer);if(from.origin===location.origin&&from.pathname==='/')origin='home_referral'}catch{}
+    selectShortcut(incoming,origin);
     panel.querySelector('#pr-decisions-title').focus();
   }
 
@@ -108,7 +113,15 @@
     const btn=ev.target.closest('[data-decision]');
     if(btn){selectShortcut(btn.dataset.decision);return;}
     const route=ev.target.closest('[data-decision-route]');
-    if(route){trackPhone('phone_decision_route_open',{shortcut:active,route:route.dataset.decisionRoute});openIndexedRoute(route.dataset.decisionRoute);return;}
+    if(route && active){
+      const id=route.dataset.decisionRoute, shortcut=active, origin=entry, request=generation;
+      if(route.disabled)return;
+      route.disabled=true;
+      openIndexedRoute(id,'shortcut',()=>request===generation)
+        .then(shown=>{if(shown)trackPhone('phone_decision_route_open',{shortcut,entry:origin,route:id})})
+        .finally(()=>{route.disabled=false});
+      return;
+    }
     if(ev.target.closest('.pr-decisions-clear')){
       active='';
       ++generation;
