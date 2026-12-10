@@ -317,6 +317,29 @@ for(const scenario of cases){
 }
 assert.equal(passedTasks,10,'ten S3-derived scenarios must produce safe, deterministic S4 answers');
 
+// Existing-line help is regional guidance, never a new route, bank OTP endorsement or offer.
+taskReset(); taskFilter('job','keep');
+const holder=taskDoc.getElementById('pr-existing'), answer=taskDoc.getElementById('pr-existing-answer');
+const holderSelect=(key,value)=>{
+  const el=taskDoc.getElementById('pr-existing-'+key);el.value=value;
+  assert.equal(el.value,value);el.dispatchEvent(new dom.window.Event('change',{bubbles:true}));
+};
+assert(holder.hidden,'no UK rule applies to an unspecified country');
+taskFilter('market','United Kingdom'); assert(!holder.hidden);
+assert.equal(taskList().length,0,'never promote a new line for existing-number maintenance');
+holderSelect('line','giffgaff');holderSelect('status','inbound');
+assert.match(answer.textContent,/not one of giffgaff’s qualifying actions/);
+assert.match(answer.querySelector('a').href,/help\.giffgaff\.com/);
+holderSelect('status','stopped');assert.match(answer.textContent,/less than 30 days/);
+holderSelect('line','lebara');assert.match(answer.textContent,/90 days.+further 365 days/);
+holderSelect('goal','port');assert.match(answer.textContent,/PAC to 65075/);
+assert.match(answer.querySelector('a').href,/www\.ofcom\.org\.uk/);
+assert(taskDoc.getElementById('pr-existing-line-label').hidden);
+holderSelect('goal','stay');holderSelect('line','other');
+assert.match(answer.textContent,/No checked rule/);
+taskFilter('market','United States');assert(holder.hidden);assert.equal(taskList().length,0);
+taskFilter('job','buy');assert(holder.hidden);assert(!taskDoc.getElementById('pr-task-advanced').hidden);
+
 // S5: reviewed primary continuity reports and Lebara's explicit UK-activation
 // policy must be visible without promoting remote candidates to winners.
 taskReset();
