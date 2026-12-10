@@ -1,6 +1,22 @@
 # Current Execution Queue
 
-Last updated: 2026-11-16
+Last updated: 2026-12-11
+
+## 2026-12-11 CURRENT — CloudNium website staging / A1 closed / A2 config-as-code
+
+**Website host:** CloudNium NY-1 only. Debian 12, Nginx active/enabled, static site deployed from GitHub main `a07d145`. IP staging `http://23.94.147.90/` is HTTP 200 and noindex. Production apex/www and DNS remain on Vercel. Nginx proxies general APIs to the stable canonical hostname and redirects TikTok publisher/API paths to the canonical domain to preserve host-only OAuth cookies.
+
+**A1 COMPLETE:** PR #514 merged as `a07d1455883d463c9e836fb8820183891ea8b4db`; production deployment `dpl_C38WnpWJQzifX9NyzpAqr8MVYGoK` READY. Apex TikTok status 200/configured; auth 302/canonical callback; health/status/Relay Risk endpoints return their expected current shapes. No TikTok login, upload or publish action was performed.
+
+**A2 DECISION:** no application database is needed on CloudNium for the current static site. Vercel serverless APIs own the public API surface; status data is empty and Relay Risk has no measured signals/votes. No unique business data exists on CloudNium. GitHub main is the off-host source of truth; version-controlled Nginx and deploy files are being added on branch `infra/cloudnium-reproducible-staging-20261211`. No backup timer or second website VPS is required. Revisit only if a real stateful product requirement appears.
+
+### Ordered next tasks
+1. **Complete CloudNium config-as-code PR:** review/merge the current branch after applicable checks; install the repository-owned deploy script wrapper and verify the deployed SHA and staging smoke checks.
+2. **PR #513 remains approval-gated:** AI-first redesign is still Open/Draft; do not merge or promote to production without the user's explicit approval.
+3. **Growth:** use settled first-party GSC/analytics data to improve existing high-intent pages and revenue; no thin-page expansion or unsupported product claims.
+
+**Do not do:** no TOTAME changes; no production DNS cutover; no database creation/migration; no new paid services; no Muse/tunnel restoration. Older Muse/Cloudflare Tunnel queue entries below are historical and superseded by this checkpoint.
+
 
 `PROJECT_CONTEXT.md` and `docs/MASTER_PLAN.md` remain canonical for current facts/phase. GitHub `main` + verified production wins on conflict. This file is the short atomic queue.
 
