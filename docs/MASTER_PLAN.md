@@ -6,14 +6,14 @@ Last updated: 2026-12-11
 
 The north-star remains a low-cost utility site earning sustainable AdSense revenue from organic traffic. CloudNium NY-1 is now the dedicated website staging/mirror VPS; Vercel remains the production domain origin. The staging IP is noindex and DNS is unchanged.
 
-- **A1 TikTok API route: DONE.** PR #514 merged as `a07d1455883d463c9e836fb8820183891ea8b4db`; exact-main Vercel production deployment `dpl_C38WnpWJQzifX9NyzpAqr8MVYGoK` READY. Production TikTok status returns 200/configured and OAuth initiation returns 302 to the canonical callback. No account connection or video publishing was performed.
-- **A2 database/backup: NO NEW DATABASE.** The current site is a static frontend with Vercel serverless APIs. CloudNium stores no unique business data; GitHub is the source of truth. Version-controlled Nginx/deploy configuration is being added under `infra/cloudnium/`; rebuild from GitHub is the recovery path. Do not create a DB or paid backup service without a real persistent-data requirement.
-- **CloudNium deploy:** main `a07d145` built and copied to the staging webroot; Nginx is active; API routes use the stable production hostname; TikTok flow is redirected to the canonical domain to preserve host-only OAuth cookies.
+- **A1 TikTok API route: DONE.** PR #514 merged as `a07d1455883d463c9e836fb8820183891ea8b4db`; latest production main `4c7b7dd1e387a095c4fa383490845f138b981a34` is deployed as Vercel deployment `dpl_CpDx8RD8fTVSsA9BWYCkV1BMoVTe` READY; A1 route repair remains live. Production TikTok status returns 200/configured and OAuth initiation returns 302 to the canonical callback. No account connection or video publishing was performed.
+- **A2 database/backup: NO NEW DATABASE.** The current site is a static frontend with Vercel serverless APIs. CloudNium stores no unique business data; GitHub is the source of truth. PR #515 merged as `0069c9fe6d5f7860b9ea888416fff11752b1fea4`; Nginx/deploy config is version-controlled under `infra/cloudnium/`, and the repository-owned deploy wrapper is installed and executed on CloudNium. Rebuild from GitHub is the recovery path. Do not create a DB or paid backup service without a real persistent-data requirement.
+- **CloudNium deploy:** main `4c7b7dd` built and copied to the staging webroot; Nginx is active; API routes use the stable production hostname; TikTok flow is redirected to the canonical domain to preserve host-only OAuth cookies.
 - **Product release hold:** PR #513 remains Open/Draft. It promotes the five GSC-validated AI tools and retains Phone Radar as supporting utility. It is not in production; explicit approval is still required before merging/deploying it.
 
 ### Next eligible work
-1. Finish the CloudNium configuration-as-code PR from branch `infra/cloudnium-reproducible-staging-20261211`, then install the repository-owned deploy wrapper and verify a reproducible redeploy.
-2. Keep PR #513 on hold until the user explicitly approves its production merge.
+1. PR #513 remains Open/Draft; wait for the user's explicit approval before merging/deploying the AI-first homepage hierarchy. The CloudNium staging host and deploy process are already live and verified.
+2. Continue evidence-led traffic, conversion and revenue work from first-party Search Console/analytics data; do not add thin pages or expand Phone Radar without evidence.
 3. Continue evidence-led traffic and revenue work from first-party Search Console/analytics data; do not add thin pages or expand Phone Radar without evidence.
 
 The 2026-11-09 Muse infrastructure section below is historical and superseded by this checkpoint. Its tunnel, Muse runtime and database-recovery gates are not the current website deployment path.
