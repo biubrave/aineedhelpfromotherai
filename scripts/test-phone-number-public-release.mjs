@@ -16,6 +16,12 @@ const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
 const url = '/tools/phone-number-survival-guide/';
 const canonical = `https://aineedhelpfromotherai.com${url}`;
 
+const homeShortcuts = new JSDOM(home).window.document.querySelectorAll('.phone-first-job-grid a');
+assert.deepEqual(Array.from(homeShortcuts, link => link.getAttribute('href')), [
+  url + '#decision/cheap-keep', url + '#decision/chatgpt',
+  url + '#decision/long-window', url + '#decision/fresh'
+], 'homepage shortcuts must lead directly to four distinct decision views');
+
 assert(fs.existsSync(publicDir), 'public Phone Radar directory must exist');
 assert(!fs.existsSync(oldDist), 'hidden source slug must not ship in dist');
 assert.match(page, new RegExp(`<link rel="canonical" href="${canonical.replaceAll('/', '\\/')}">`));
@@ -139,8 +145,8 @@ const waitFor = async (fn, message, timeout = 3000) => {
   }
   throw new Error(`Timed out: ${message}`);
 };
-const dom = new JSDOM(page, {
-  url: canonical,
+const createPhoneDOM = (pageUrl = canonical) => new JSDOM(page, {
+  url: pageUrl,
   runScripts: 'dangerously',
   pretendToBeVisual: true,
   beforeParse(window) {
@@ -156,6 +162,7 @@ const dom = new JSDOM(page, {
     };
   }
 });
+const dom = createPhoneDOM();
 const expectedLongTermCount = canonicalRoutes.filter(r => r.family === 'long-term').length;
 await waitFor(() => dom.window.document.querySelector('#route-count')?.textContent.includes(`${expectedLongTermCount} reviewed routes`), 'canonical long-term market overview');
 await waitFor(() => dom.window.document.querySelector('#route-list')?.textContent.includes('Top decision shortcuts'), 'top decision shortcuts render');
@@ -168,6 +175,30 @@ for (const button of leaderButtons) {
   assert.equal(route.numberClass, 'real-mobile', 'Top route must be a real mobile number');
   assert.equal(route.evidenceState, 'admitted', 'Top route must be admitted');
   assert.notEqual(route.surfaceState, 'backstage-only', 'Top route must not promote backstage-only evidence');
+}
+
+const shortcutScript = fs.readFileSync(path.join(publicDir, 'phone-decision-shortcuts.js'), 'utf8');
+for (const [kind, heading] of [
+  ['cheap-keep', 'Lowest known yearly keep cost'],
+  ['chatgpt', 'Routes with OpenAI / Codex reports'],
+  ['long-window', 'Longest documented keep-alive windows'],
+  ['fresh', 'Most recently checked candidate routes']
+]) {
+  const shortcutDom = createPhoneDOM(canonical + '#decision/' + kind);
+  try {
+    const { window } = shortcutDom;
+    window.eval(shortcutScript);
+    const results = window.document.querySelector('#pr-decision-results');
+    await waitFor(() => results.textContent.includes(heading), 'deep link selects ' + kind);
+    assert(results.querySelector('[data-decision-route]'), kind + ' opens real route evidence');
+    assert.equal(window.document.activeElement.id, 'pr-decisions-title');
+    assert.equal(window.document.querySelector('[data-decision][aria-pressed="true"]').dataset.decision, kind);
+    window.document.querySelector('.pr-decisions-clear').click();
+    assert.equal(window.location.hash, '', 'clearing a shortcut removes its incoming hash');
+    assert.equal(results.hidden, true, 'clearing hides the shortcut results');
+  } finally {
+    shortcutDom.window.close();
+  }
 }
 
 // Task-first finder: fail-closed S4 task validation against canonical data.
