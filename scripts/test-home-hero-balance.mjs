@@ -11,7 +11,8 @@ const claude=readFileSync('frontend/dist/tools/claude-code-limit-reset/index.htm
 const d=new JSDOM(home).window.document;
 const tools=new JSDOM(directory).window.document;
 assert.equal(d.querySelectorAll('h1').length,1);
-assert.match(d.querySelector('h1').textContent,/AI usage and credit tools/i);
+assert.match(d.querySelector('h1').textContent,/Make your AI\s*credits last/i);
+assert.equal(d.querySelector('.home-cta')?.getAttribute('href'),'/tools/cursor-usage-reset/');
 assert(d.querySelector('.usage-workspace .home-search'));
 assert.equal(d.querySelectorAll('.usage-tool-list .usage-tool-row').length,5);
 assert(d.querySelector('.home-search').compareDocumentPosition(d.querySelector('.usage-tool-list')) & 4);
