@@ -29,11 +29,12 @@ check('built TikTok tool route exists and has a creator-facing title', () => {
   includesAll(html, ['TikTok', 'Publisher'], 'Built route');
 });
 
-check('tools directory retains the TikTok card after final build transforms', () => {
+check('tools directory retains TikTok as a supporting utility after final build transforms', () => {
   const html = page('tools/index.html');
-  assert.match(html, /<a\b[^>]*href="\/tiktok-publish\/"[^>]*class="tool-card"|<a\b[^>]*class="tool-card"[^>]*href="\/tiktok-publish\/"/i,
-    'Tools directory must include a real TikTok tool card linking to /tiktok-publish/');
-  includesAll(html, ['TikTok Video Publisher', 'MP4 or MOV'], 'TikTok directory card');
+  assert.match(html, /<div class="supporting-grid">[\s\S]*?<a href="\/tiktok-publish\/">[\s\S]*?TikTok Video Publisher[\s\S]*?MP4 or MOV[\s\S]*?<\/a>[\s\S]*?<\/div>/i,
+    'Tools directory must retain the TikTok publisher under supporting utilities, not the primary AI tool list');
+  assert.doesNotMatch(html, /<a\b[^>]*class="tool-card"[^>]*href="\/tiktok-publish\/"|<a\b[^>]*href="\/tiktok-publish\/"[^>]*class="tool-card"/i,
+    'TikTok must not displace the primary AI usage tools');
 });
 
 check('homepage tool-search index includes the TikTok route and searchable terms', () => {

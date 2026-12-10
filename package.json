@@ -2,17 +2,20 @@
   "name": "aineedhelpfromotherai",
   "version": "1.0.0",
   "private": true,
-  "description": "Low-cost utility site for AI usage resets, phone-number access continuity, and relay exit-risk checks.",
+  "description": "AI usage reset calculators and credit-planning tools, with supporting phone-number continuity and relay-risk utilities.",
   "keywords": [
-    "ai-usage-limits",
-    "usage-reset",
-    "phone-number-lifecycle",
-    "account-access",
-    "relay-risk",
+    "ai-usage-reset",
+    "ai-credit-planning",
+    "quota-reset-calculator",
     "cursor",
     "claude-code",
+    "github-copilot",
+    "manus",
+    "replit",
+    "bolt",
     "browser-tools",
-    "utilities"
+    "phone-number-lifecycle",
+    "relay-risk"
   ],
   "homepage": "https://aineedhelpfromotherai.com",
   "repository": {

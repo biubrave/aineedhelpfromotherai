@@ -11,8 +11,8 @@ const TODAY = new Date().toISOString().slice(0,10);
 
 const AI_STYLE = `
 <style>
-.reset-panel{display:grid;gap:1rem}.countdown-box{padding:1.1rem;border:1px solid var(--border,#d9d9df);border-radius:16px;background:rgba(127,127,127,.05)}
-.countdown-label{font-size:.85rem;opacity:.72;text-transform:uppercase;letter-spacing:.06em}.countdown-big{font-size:clamp(2rem,7vw,4.2rem);font-weight:800;line-height:1.05;margin:.25rem 0}.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}.metric{padding:.85rem;border:1px solid var(--border,#d9d9df);border-radius:14px}.metric strong{display:block;font-size:1.05rem;margin-top:.2rem}.quick-row{display:flex;flex-wrap:wrap;gap:.6rem}.quick-row button{width:auto}.source-note{font-size:.92rem;opacity:.8}.source-note a{text-decoration:underline}.reset-note{padding:.9rem 1rem;border-left:4px solid currentColor;background:rgba(127,127,127,.06);border-radius:10px}.progress{height:10px;border-radius:999px;background:rgba(127,127,127,.16);overflow:hidden}.progress>span{display:block;height:100%;background:currentColor;width:0}.muted-small{font-size:.88rem;opacity:.72}.status-good{font-weight:700}.status-warn{font-weight:700}
+.reset-panel{display:grid;gap:1rem}.countdown-box{padding:.75rem;border:1px solid var(--border,#d9d9df);border-radius:10px;background:rgba(127,127,127,.05)}
+.countdown-label{font-size:.85rem;opacity:.72;text-transform:uppercase;letter-spacing:.06em}.countdown-big{font-size:clamp(1.375rem,4vw,1.875rem);font-weight:800;line-height:1.05;margin:.25rem 0}.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}.metric{padding:.65rem;border:1px solid var(--border,#d9d9df);border-radius:8px}.metric strong{display:block;font-size:.9375rem;margin-top:.2rem}.quick-row{display:flex;flex-wrap:wrap;gap:.6rem}.quick-row button{width:auto}.source-note{font-size:.92rem;opacity:.8}.source-note a{text-decoration:underline}.reset-note{padding:.9rem 1rem;border-left:4px solid currentColor;background:rgba(127,127,127,.06);border-radius:10px}.progress{height:10px;border-radius:999px;background:rgba(127,127,127,.16);overflow:hidden}.progress>span{display:block;height:100%;background:currentColor;width:0}.muted-small{font-size:.88rem;opacity:.72}.status-good{font-weight:700}.status-warn{font-weight:700}
 </style>`;
 
 const SHARED_CLIENT = `
@@ -31,7 +31,7 @@ function downloadIcs(title,start,description){
   const end=new Date(start.getTime()+15*60*1000);
   const stamp=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   const safe=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
-  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Everyday Tools//Reset Tracker//EN','BEGIN:VEVENT','UID:'+Date.now()+'@aineedhelpfromotherai.com','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'DTEND:'+stamp(end),'SUMMARY:'+safe(title),'DESCRIPTION:'+safe(description||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AI Need Help//Reset Tracker//EN','BEGIN:VEVENT','UID:'+Date.now()+'@aineedhelpfromotherai.com','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'DTEND:'+stamp(end),'SUMMARY:'+safe(title),'DESCRIPTION:'+safe(description||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const url=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
   const a=document.createElement('a');a.href=url;a.download=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
@@ -51,7 +51,7 @@ const tools = [
 <section class="calculator-card calculator-wide reset-panel">
   <div class="countdown-box"><div class="countdown-label">Next Manus daily refresh</div><div class="countdown-big" id="manusCountdown">—</div><div id="manusExact" class="result-details"></div></div>
   <div class="metric-grid"><div class="metric"><span>Reset rule</span><strong>00:00 UTC daily</strong></div><div class="metric"><span>Your local reset time</span><strong id="manusLocal">—</strong></div><div class="metric"><span>Daily grant</span><strong>300 credits</strong></div><div class="metric"><span>Free monthly cap</span><strong>1,500 credits</strong></div></div>
-  <div class="input-row"><label>Daily credits left<input id="manusLeft" type="number" min="0" max="300" step="1" value="300"></label><label>Planned use before reset<input id="manusPlan" type="number" min="0" step="1" value="0"></label></div>
+  <div class="input-row"><label>Daily credits left<input id="manusLeft" type="number" min="0" max="300" step="1" placeholder="300"></label><label>Planned use before reset<input id="manusPlan" type="number" min="0" step="1" value="0"></label></div>
   <div class="quick-row"><button type="button" id="manusCalc">Update plan</button><button type="button" id="manusCalendar">Add reset to calendar</button></div>
   <div class="result" id="manusOut" aria-live="polite">300 credits available before the next reset.</div><div class="result-details" id="manusDetails"></div>
 </section>`,
@@ -190,9 +190,10 @@ $('burnCalc').addEventListener('click',calcBurn);if($('burnReset').value)calcBur
 ];
 
 function escapeJson(v){return JSON.stringify(v).replace(/</g,'\\u003c')}
-function nav(){return `<header class="site-header"><div class="shell nav"><a class="brand" href="/">Everyday Tools</a><nav aria-label="Primary"><a href="/tools/">Tools</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav></div></header>`}
-function footer(){return `<footer class="site-footer"><div class="shell footer-grid"><div><strong>Everyday Tools</strong><p>Fast, free browser tools with no sign-up.</p></div><nav aria-label="Footer"><a href="/tools/">All tools</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></footer>`}
-function relatedCards(current){return tools.filter(t=>t.slug!==current.slug).slice(0,3).map(t=>`<a class="related-card" href="/tools/${t.slug}/"><strong>${t.title}</strong><span>${t.description}</span></a>`).join('')}
+function nav(){return `<header class="site-header"><div class="shell nav"><a class="brand" href="/">AI Need Help</a><nav aria-label="Primary"><a href="/">AI usage</a><a href="/tools/">All tools</a><a href="/about/">About</a></nav></div></header>`}
+function footer(){return `<footer class="site-footer"><div class="shell footer-grid"><div><strong>AI Need Help</strong><p>Fast, free browser tools with no sign-up.</p></div><nav aria-label="Footer"><a href="/tools/">All tools</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></footer>`}
+const PRIMARY_AI_SLUGS = new Set(['cursor-usage-reset','manus-credits-reset','bolt-tokens-reset','claude-code-limit-reset','ai-credit-burn-rate-calculator']);
+function relatedCards(current){return tools.filter(t=>t.slug!==current.slug && PRIMARY_AI_SLUGS.has(t.slug)).slice(0,3).map(t=>`<a class="related-card" href="/tools/${t.slug}/"><strong>${t.title}</strong><span>${t.description}</span></a>`).join('')}
 function faqHtml(t){return t.faqs.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}
 function sourceHtml(t){if(!t.sourceUrl)return `<p class="source-note">${t.policy}</p>`;return `<p class="source-note">${t.policy} <a href="${t.sourceUrl}" target="_blank" rel="noopener noreferrer">Source: ${t.sourceLabel} ↗</a></p>`}
 function page(t){

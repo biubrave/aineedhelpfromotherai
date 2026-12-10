@@ -15,16 +15,10 @@ const dataPath = join(root, 'tools', 'phone-number-lifecycle-mvp', 'global-direc
 const checkedAt = existsSync(dataPath) ? JSON.parse(readFileSync(dataPath, 'utf8')).checkedAt : null;
 
 const skipFiles = new Set(['404.html']);
-// Reset-family tools stay reachable by direct URL but are deliberately kept out
-// of the sitemap (decision: removed from primary surfaces for site focus).
+// Re-admit the five reset tools with demonstrated GSC clicks. Other legacy tools remain direct-URL only.
 const excludeUrls = new Set([
-  '/tools/claude-code-limit-reset/',
-  '/tools/cursor-usage-reset/',
-  '/tools/bolt-tokens-reset/',
   '/tools/github-copilot-credits-reset/',
-  '/tools/manus-credits-reset/',
   '/tools/replit-usage-reset/',
-  '/tools/ai-credit-burn-rate-calculator/',
 ]);
 const urls = [];
 
@@ -50,7 +44,8 @@ walk(dist);
 
 function priority(url) {
   if (url === '/') return '1.0';
-  if (url === GUIDE) return '0.9';
+  if (url === GUIDE) return '0.7';
+  if (["/tools/cursor-usage-reset/","/tools/manus-credits-reset/","/tools/bolt-tokens-reset/","/tools/claude-code-limit-reset/","/tools/ai-credit-burn-rate-calculator/"].includes(url)) return '0.9';
   if (url === '/tools/') return '0.8';
   if (url.startsWith(GUIDE)) {
     if (['directory/', 'guides/', 'keep-alive/', 'market/'].some((s) => url === `${GUIDE}${s}`)) return '0.8';
