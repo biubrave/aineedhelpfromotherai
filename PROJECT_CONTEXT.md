@@ -1,6 +1,21 @@
 # aineedhelpfromotherai.com — Durable Project Context
 
-Last updated: 2026-11-16
+Last updated: 2026-12-11
+
+## 2026-12-11 current checkpoint — CloudNium website staging / A1 route repaired
+
+**Website VPS:** CloudNium NY-1 is the sole VPS for this website project. It runs Debian 12, Nginx and a static build from GitHub `main`. The staging IP is `http://23.94.147.90/`; it returns HTTP 200 for the homepage, tools directory and Phone Radar hub. Nginx is active/enabled, and the staging host sends `X-Robots-Tag: noindex, nofollow`. Production domain/DNS remain on Vercel and were not changed.
+
+**A1 TikTok API route — COMPLETE:** PR #514 merged as `a07d1455883d463c9e836fb8820183891ea8b4db`; exact-main Vercel production deployment `dpl_C38WnpWJQzifX9NyzpAqr8MVYGoK` is READY. The stale deployment-specific rewrite was replaced with the verified stable TikTok preview alias. Live apex checks: `/api/tiktok/status` HTTP 200 (`configured:true, connected:false`), `/api/tiktok/auth` HTTP 302 to TikTok with the canonical production callback, `/api/health` HTTP 200, `/api/status` HTTP 200 and Relay Risk GET HTTP 200 with its explicit unavailable shape. No TikTok OAuth was completed, no video was uploaded/published, and no credentials or environment values were changed.
+
+**CloudNium deployment:** the staging source checkout and static build are now synced to main `a07d145`. The staging Nginx API upstream uses the stable canonical production hostname rather than an immutable Vercel deployment URL. TikTok page/API requests on the IP staging origin redirect to the canonical domain so host-only `__Host` OAuth cookies remain valid. Staging checks pass for homepage, tools, Phone Radar, `/healthz`, API health/status and TikTok status. No production secrets are stored on CloudNium.
+
+**A2 persistence/backup decision:** the current website frontend and data are static build artifacts from GitHub; public APIs are Vercel serverless. CloudNium has no application database or unique business records. `/api/status` reports zero business rows; Relay Risk reports unavailable because there are no measured signals or votes. Do not create a database merely to use the VPS. GitHub is the off-host source of truth; the CloudNium Nginx config and reproducible deploy script are being versioned under `infra/cloudnium/` on branch `infra/cloudnium-reproducible-staging-20261211`. Rebuild from GitHub is the recovery path; no database backup timer is required while there is no stateful application data. Any future database requires a separate data ownership, backup, restore and rollback plan before activation.
+
+**Product release boundary:** PR #513 (AI-first homepage/tool hierarchy) remains Open/Draft and is not merged. Its preview/CI/Eval work is complete, but production merge/deployment remains a separate explicit approval gate. TOTAME remains frozen. No production DNS, payment, AdSense settings, database, or paid service changes were made.
+
+This 2026-12-11 checkpoint supersedes the older Muse/Cloudflare Tunnel website-infrastructure plan below. Do not execute its historical tunnel, Muse database, or runtime migration steps unless a new user-approved plan explicitly reopens them.
+
 
 This file is the compact current-facts source for the project. Historical execution detail belongs in task-specific docs, PRs, Git history and the Google Docs journal. If anything here conflicts with GitHub `main` plus verified production, GitHub `main` and verified production win.
 
