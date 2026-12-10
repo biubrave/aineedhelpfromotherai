@@ -59,6 +59,16 @@ for (const marker of ['Indicative low-cost retention options', 'Not viable for r
 const comparisonIndexPath = join(guideDir, 'directory', 'comparison-index.json');
 if (!existsSync(comparisonIndexPath)) throw new Error('Deferred comparison index missing');
 const comparisonIndex = JSON.parse(readFileSync(comparisonIndexPath, 'utf8'));
+// Ranked rows keep their interactive comparison; only routes with a published guide get that direct link.
+const rankedBody = directory.match(/<tbody>([\s\S]*?)<\/tbody>/)?.[1] || '';
+const rankedRows = [...rankedBody.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)];
+if (!rankedRows.length) throw new Error('Directory ranking is missing from the initial HTML');
+for (const [, row] of rankedRows) {
+  const id = row.match(/href="\/tools\/phone-number-survival-guide\/\?route=([^"]+)"/)?.[1];
+  const route = comparisonIndex.routes.find(r => r.id === id);
+  const guideHref = row.match(/href="(\/tools\/phone-number-survival-guide\/route\/[^"]+)"/)?.[1] || null;
+  if (!route || guideHref !== (route.detailHref || null)) throw new Error(`Directory comparison/guide link mismatch: ${id || 'unknown route'}`);
+}
 const expectedComparisonCount = data.routes.filter((r) => ['comparison-visible','detail-eligible','indexable'].includes(routeState(r))).length;
 if (comparisonIndex.routes?.length !== expectedComparisonCount) throw new Error(`Comparison index count mismatch: ${comparisonIndex.routes?.length} vs ${expectedComparisonCount}`);
 for (const r of comparisonIndex.routes || []) {
