@@ -73,6 +73,17 @@ check('built terms and about pages describe ordinary lawful creator use without 
     'Public copy must not invent user counts, enterprise use or TikTok approval');
 });
 
+check('production TikTok API route targets the stable, verified TikTok preview alias', () => {
+  const config = JSON.parse(readFileSync(join(repoRoot, 'vercel.json'), 'utf8'));
+  const route = (config.routes || []).find((item) => item.src === '/api/tiktok/(.*)');
+  assert.ok(route, 'Vercel config must keep the TikTok API route');
+  assert.equal(
+    route.dest,
+    'https://aineedhelpfromotherai-tiktok-preview.vercel.app/api/tiktok/$1',
+    'TikTok production API must use the stable verified preview alias, not an expired deployment alias',
+  );
+});
+
 for (const result of results) {
   console.log(`${result.ok ? 'PASS' : 'FAIL'} ${result.name}${result.error ? ` — ${result.error}` : ''}`);
 }

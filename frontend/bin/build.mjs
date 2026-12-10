@@ -2,6 +2,7 @@ import { cpSync, mkdirSync, existsSync, rmSync, readFileSync, writeFileSync, rea
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import { execSync } from 'child_process';
+import { addDateMode } from './cursor-date-window.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
@@ -10,7 +11,7 @@ const homePath = join(root, 'index.html');
 const curatedHome = readFileSync(homePath, 'utf8');
 const GA4_ID = 'G-FYKKNXRE58';
 const GA4_TAG = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA4_ID}');</script>`;
-const BEHAVIOR_TAG = `<script id="site-behavior-analytics">(()=>{const send=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,params)}catch{}};const placement=el=>el.closest('.continuity-actions')?'home_hero_action':el.closest('.continuity-map')?'home_job_map':el.closest('.provider-stage')?'home_provider':el.closest('.tool-search-results')?'site_search':el.closest('.related-grid')?'related_tool':el.closest('.tools-grid')?'tool_listing':el.closest('.utility-row')?'home_utility':el.closest('.relay-wrap')?'home_relay':el.closest('footer')?'footer':'internal';document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(link){const sourcePath=location.pathname;try{const raw=link.getAttribute('href')||'';if(link.closest('.continuity-hero')){const job=raw.includes('#ai-reset-tools')?'reset':raw.includes('/phone-number-survival-guide/')?'access':raw.includes('/relay-exit-risk-checker/')?'reliability':'';if(job)send('home_job_select',{job,source_path:sourcePath,placement:placement(link)})}const url=new URL(link.href,location.href);if(url.origin===location.origin&&url.pathname.startsWith('/tools/'))send('tool_open',{tool_path:url.pathname,source_path:sourcePath,placement:placement(link)})}catch{}}const button=event.target.closest('main button');if(button)send('tool_action',{source_path:location.pathname,action_id:(button.id||button.textContent||'button').trim().slice(0,80)})})})();</script>`;
+const BEHAVIOR_TAG = `<script id="site-behavior-analytics">(()=>{const send=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,params)}catch{}};const placement=el=>el.closest('.continuity-actions')?'home_hero_action':el.closest('.continuity-map')?'home_job_map':el.closest('.provider-stage')?'home_provider':el.closest('.tool-search-results')?'site_search':el.closest('.related-grid')?'related_tool':el.closest('.tools-grid')?'tool_listing':el.closest('.utility-row')?'home_utility':el.closest('.relay-wrap')?'home_relay':el.closest('footer')?'footer':'internal';document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(link){const sourcePath=location.pathname;try{const raw=link.getAttribute('href')||'';if(link.closest('.continuity-hero, .phone-first-job-grid')){const job=raw.includes('#ai-reset-tools')?'reset':raw.includes('/phone-number-survival-guide/')?'access':raw.includes('/relay-exit-risk-checker/')?'reliability':'';if(job){const shortcut=['cheap-keep','chatgpt','long-window','fresh'].find(kind=>sourcePath==='/'&&link.closest('.phone-first-job-grid')&&raw==='/tools/phone-number-survival-guide/#decision/'+kind);send('home_job_select',{job,source_path:sourcePath,placement:shortcut?'home_decision':placement(link),...(shortcut?{shortcut}:{})})}}const url=new URL(link.href,location.href);if(url.origin===location.origin&&url.pathname.startsWith('/tools/'))send('tool_open',{tool_path:url.pathname,source_path:sourcePath,placement:placement(link)})}catch{}}const button=event.target.closest('main button');if(button)send('tool_action',{source_path:location.pathname,action_id:(button.id||button.textContent||'button').trim().slice(0,80)})})})();</script>`;
 
 const sourceSnapshot = new Map();
 const snapshotSkip = new Set(['dist','node_modules']);
@@ -38,6 +39,8 @@ mkdirSync(dist,{recursive:true});
 for (const script of ['generate-site-pages.mjs','generate-tools.mjs','generate-sitemap.mjs','generate-ai-reset-tools.mjs','fix-ai-reset-output.mjs','generate-ai-reset-tools-round2.mjs','enhance-ai-credit-burn.mjs','enhance-bolt-reset.mjs','enhance-manus-reset.mjs','enhance-replit-reset.mjs','enhance-cursor-breakthrough.mjs','refine-home-ux.mjs','register-relay-risk-checker.mjs','register-claude-reset.mjs','register-phone-survival-guide.mjs','apply-theme.mjs','fix-cross-site-visual-tokens.mjs','normalize-freshness-metadata.mjs']) {
   execSync(`node bin/${script}`,{cwd:root,stdio:'inherit'});
 }
+const cursorPage = join(root, 'tools/cursor-usage-reset/index.html');
+writeFileSync(cursorPage, addDateMode(readFileSync(cursorPage, 'utf8')));
 execSync('node bin/check-utility-regressions.mjs',{cwd:root,stdio:'inherit'});
 // The homepage is intentionally hand-curated. Generators may update shared pages and
 // indexes during the build, but they must not replace the checked-in homepage identity.

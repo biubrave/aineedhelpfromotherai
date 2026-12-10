@@ -47,6 +47,10 @@ home=home.replace('<small>AI usage · credits · continuity</small>','<small>AI 
 home=replaceRegex(home,/<nav aria-label="Primary">[\s\S]*?<\/nav>/,'<nav aria-label="Primary"><a href="#ai-reset-tools">AI usage tools</a><a href="/tools/">All tools</a><a href="#other-tools">Other utilities</a></nav>','homepage navigation');
 home=replaceRegex(home,/<div class="usage-tool-list"[^>]*>[\s\S]*?<\/div>/,listMarkup,'homepage AI tool list');
 home=replaceRegex(home,/const tools=\[[\s\S]*?\];const input=document\.getElementById\('tool-search'\);/,'const tools='+JSON.stringify(searchTools)+";const input=document.getElementById('tool-search');",'homepage search index');
+// Keep the established shortcut URLs under supporting tools, not in the AI hero.
+const phoneShortcutEntries=[['cheap-keep','Lowest keep cost'],['chatgpt','ChatGPT evidence'],['long-window','Longest keep window'],['fresh','Recently checked']];
+const phoneShortcutLinks=phoneShortcutEntries.map(([key,label])=>'<a href="/tools/phone-number-survival-guide/#decision/'+key+'"><strong>'+label+'</strong></a>').join('');
+home=replaceRegex(home,/(<section class="other-tools shell"[\s\S]*?<div class="utility-row")/,(part)=>part.replace('<div class="utility-row"','<details><summary>Phone Radar shortcuts</summary><div class="phone-first-job-grid">'+phoneShortcutLinks+'</div></details><div class="utility-row"'),'supporting Phone Radar shortcuts');
 home=addStylesheet(home,'homepage');
 must(home.includes('id="ai-reset-tools"')&&home.includes('id="other-tools"'),'AI-first page sections missing');
 must(!/class="phone-hero"|class="scene-hero"|class="relay-wrap"/.test(home),'legacy oversized secondary hero remains');

@@ -22,10 +22,16 @@ const top10 = canonicalRouteSummaries()
     || String(a.id).localeCompare(String(b.id)))
   .slice(0, 10);
 const avoidRoutes = visibleRoutes.filter((r) => r.avoidRoute);
+// These are individual route guides, not general claims about the carrier.
+const guideLabels: Record<string, string> = {
+  'voxi-uk-esim-payg-retention': 'VOXI: eSIM and PAYG retention',
+  'giffgaff-uk-direct-esim-payg': 'giffgaff: eSIM vs physical SIM signup',
+  'lebara-uk-direct-esim-china': 'Lebara: direct eSIM report from mainland China',
+};
 
 const canonical = `${PHONE_BASE}directory/`;
 const title = `SIM retention route directory — costs and evidence in ${markets.length} markets – Phone Radar`;
-const desc = `Compare ${visibleRoutes.length} reviewed SIM routes by market, published retention costs, eligibility and evidence status. Cheap keep-alive does not verify activation abroad or SMS OTP success.`;
+const desc = `Compare ${visibleRoutes.length} SIM routes by market and modeled keep-alive cost. See which have detailed guides, which are research-only, and where activation or SMS abroad is unverified.`;
 ---
 <PhoneLayout title={title} desc={desc} canonical={canonical}>
 <style is:global>
@@ -53,7 +59,7 @@ tr.hidden,section.hidden{display:none}
 <section class="lb"><h2>Indicative low-cost retention options</h2><p>Sorted only by the latest normalized annual keep-cost model in reference CNY, not by purchase suitability, overseas activation or OTP success. Research-only routes and conditional recharge paths are not automatic recommendations.</p>
 <table><thead><tr><th>#</th><th>Route</th><th>Modeled keep/yr</th><th>≈CNY</th><th>Interval</th><th>Evidence</th></tr></thead>
 <tbody>{top10.map((r: any, i: number) => (
-<tr><td class="rank">#{i + 1}</td><td><a href={`${GUIDE_BASE}?route=${encodeURIComponent(r.id)}`}><strong>{r.displayName || r.id}</strong></a><small class="mkt">{r.marketName || ''}</small></td><td class="cost">{r.metrics.keepCurrency} {r.metrics.keepYearCostOriginal}</td><td class="cny">≈¥{r.metrics.keepYearCostCny}</td><td>{r.metrics.keepIntervalDays}d</td><td>{r.surfaceState === 'backstage-only' ? 'Research-only' : 'Reviewed route'}</td></tr>
+<tr><td class="rank">#{i + 1}</td><td><a href={`${GUIDE_BASE}?route=${encodeURIComponent(r.id)}`}><strong>{r.displayName || r.id}</strong></a><small class="mkt">{r.marketName || ''}</small></td><td class="cost">{r.metrics.keepCurrency} {r.metrics.keepYearCostOriginal}</td><td class="cny">≈¥{r.metrics.keepYearCostCny}</td><td>{r.metrics.keepIntervalDays}d</td><td>{r.surfaceState === 'backstage-only' ? 'Research-only' : 'Reviewed route'}{routeDetailHref(r) && <small class="mkt"><a href={routeDetailHref(r)}>{guideLabels[r.id] || `${r.displayName || r.id}: route guide`}</a></small>}</td></tr>
 ))}</tbody></table>
 <p>Source dates and account eligibility matter. An annual activity cost is not necessarily the cash needed to acquire or top up a SIM. <a href={`${GUIDE_BASE}guides/cheapest-sim-receiving-sms-abroad/`}>Read the cost vs SMS evidence guide</a>.</p></section>
 
