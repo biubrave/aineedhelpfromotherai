@@ -35,7 +35,9 @@ assert.match(css,/\.usage-workspace-head h1\{font-size:clamp\(1\.5rem,2\.6vw,2re
 assert.match(css,/\.usage-directory/);
 assert.equal(tools.querySelectorAll('h1').length,1);
 assert.match(tools.querySelector('h1').textContent,/AI usage and credit tools/i);
-assert.equal(tools.querySelectorAll('.usage-tool-list .usage-tool-row').length,5);
+assert.equal(tools.querySelectorAll('.usage-tool-list .usage-tool-row').length,6);
+assert.equal(tools.querySelectorAll('.usage-tool-list a[href="/tools/codex-limit-next-step/"]').length,1);
+assert(!d.querySelector('a[href="/tools/codex-limit-next-step/"]'),'Codex trial is listed in the directory, not the homepage');
 assert(tools.querySelector('.supporting-tools a[href="/tools/phone-number-survival-guide/"]'));
 assert(!tools.querySelector('.usage-tool-list a[href="/tools/phone-number-survival-guide/"]'));
 assert(sitemap.includes('https://aineedhelpfromotherai.com/tools/phone-number-survival-guide/'),'Phone Radar canonical URL must remain in sitemap');

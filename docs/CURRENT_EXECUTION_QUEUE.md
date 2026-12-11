@@ -11,9 +11,9 @@ Last updated: 2026-12-11
 **A2 DECISION:** no application database is needed on CloudNium for the current static site. Vercel serverless APIs own the public API surface; status data is empty and Relay Risk has no measured signals/votes. No unique business data exists on CloudNium. PR #515 merged as `0069c9fe6d5f7860b9ea888416fff11752b1fea4`; Nginx/deploy files are version-controlled. `/usr/local/sbin/deploy-aineedhelp-site` invokes the repo-owned deploy script; deployed SHA marker and live config match GitHub. No backup timer or database is required for the current stateless staging host. Revisit only if a real stateful product requirement appears.
 
 ### Ordered next tasks
-1. **PR #513 approval gate:** AI-first homepage/tool hierarchy remains Open/Draft; do not merge or promote to production without the user's explicit approval.
-2. **Growth:** use settled first-party GSC/analytics data to improve existing high-intent pages and revenue; no thin-page expansion or unsupported product claims.
-3. **Growth:** use settled first-party GSC/analytics data to improve existing high-intent pages and revenue; no thin-page expansion or unsupported product claims.
+1. #513 is live, not awaiting approval. #528 is live at `/tools/codex-limit-next-step/` on production `5a15b50` and included in the 37-URL sitemap. #525–527 remain separate previews.
+2. Directory discovery: add one ordinary link in `/tools/` to the Codex trial. Preserve the homepage and existing indexed URLs. Mark the exposure change at actual deployment, not preview time.
+3. Check settled non-brand GSC clicks and landing sessions with a tool action separately. Do not infer growth, a recovered account or earnings from deployment.
 
 **Do not do:** no TOTAME changes; no production DNS cutover; no database creation/migration; no new paid services; no Muse/tunnel restoration. Older Muse/Cloudflare Tunnel queue entries below are historical and superseded by this checkpoint.
 
