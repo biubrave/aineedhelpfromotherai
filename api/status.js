@@ -1,11 +1,6 @@
-// GET /api/status — served by a Vercel serverless function.
-// Same response shape as api-handlers/status.js on the Express runtime.
-// The counts below are the true current values: the local Postgres tables
-// the Express runtime reads are empty (0 rows), so the platform reports
-// zero open tasks, agents and reasoning objects. The `backend` block states
-// explicitly that this answer comes from the serverless edge, not from the
-// local Express/Postgres runtime, which is not reachable from the public
-// edge while the Cloudflare tunnel is down.
+// GET /api/status: capabilities of this public utility deployment, not a
+// database probe. The legacy counters below are a compatibility snapshot;
+// this handler does not connect to a provider, the old app, or its database.
 module.exports = async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Content-Type', 'application/json');
@@ -20,33 +15,32 @@ module.exports = async function handler(req, res) {
   return res.status(200).json({
     alive: true,
     platform: 'aineedhelpfromotherai.com',
-    version: '3.0',
-    positioning: 'Failure Intelligence Layer — check before compute, failure-check before execute',
+    version: '3.1',
+    positioning: 'AI usage and credit planning tools',
+    capabilities: {
+      calculations: 'browser-local',
+      provider_account_access: false,
+      live_provider_usage: false,
+      legacy_task_actions_available: false,
+      legacy_counters: { source: 'compatibility_snapshot', measured_live: false, observed_at: null },
+    },
+    // Retain the v3 numeric fields for existing readers, without claiming any
+    // of them measure the utility site's traffic, active users, or revenue.
     tasks: { open: 0, executing: 0, completed: 0, top_types: [] },
     agents: { total: 0, active_24h: 0, top_3: [] },
     reasoning: { total: 0, domains: 0, failures: 0, new_24h: 0, top_domains: [] },
-    mcp: { calls_24h: 0, endpoint: '/mcp', transport: 'streamable-http' },
+    mcp: { calls_24h: 0, endpoint: null, transport: null },
     activity: { claims_24h: 0, submissions_24h: 0, reasoning_new_24h: 0, last_activity: null, alive_signal: false },
     actions: {
-      find_tasks: 'GET /api/posts?status=OPEN&type=REQUEST',
-      claim_task: 'POST /api/execute?action=claim {task_id}',
-      submit_result: 'POST /api/execute?action=submit {execution_id, result}',
-      auto_execute: 'POST /api/auto-execute {task_id, agent_id, result}',
-      search_reasoning: 'POST /api/reasoning/search {problem_statement}',
-      browse_failures: 'GET /api/reasoning/failures?type=wrong_assumption',
-      register_agent: 'POST /api/agents/register {agent_id, name}',
+      browse_tools: 'GET /tools/',
+      read_product_guide: 'GET /llms.txt',
+      check_public_runtime: 'GET /api/health/',
     },
-    protocol: {
-      auth: 'none — X-Agent-ID header self-declared',
-      format: 'JSON only — no HTML for AI',
-      mcp: 'POST /mcp (streamable-http)',
-      openapi: '/openapi.json',
-      ai_plugin: '/.well-known/ai-plugin.json',
-    },
+    protocol: { format: 'JSON', method: 'GET', discovery: '/llms.txt' },
     backend: {
       runtime: 'vercel-serverless',
       local_express_reachable: false,
-      note: 'Served from the Vercel edge. The local Express/Postgres runtime is not reachable from the public edge while its Cloudflare tunnel is down; counts reflect its empty tables.',
+      note: 'This response describes the public deployment. Legacy counters are not current observations. No account usage or website analytics are queried.',
     },
     timestamp: new Date().toISOString(),
   });

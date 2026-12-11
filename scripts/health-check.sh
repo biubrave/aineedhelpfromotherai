@@ -10,9 +10,9 @@ if [[ $# -gt 1 || ( $# -eq 1 && "$1" != '--alert' ) ]]; then
 fi
 
 SITE_URL="${SITE_URL:-https://aineedhelpfromotherai.com/}"
-# Liveness: proves the public Vercel rewrite reaches the Express process.
+# Public serverless function liveness; this does not probe a database.
 API_URL="${API_URL:-https://aineedhelpfromotherai.com/api/health}"
-# Readiness: proves the database-backed application status is operational.
+# Readiness: the public utility API is returning its current discovery contract.
 STATUS_URL="${STATUS_URL:-https://aineedhelpfromotherai.com/api/status}"
 HEALTH_LOG="${HEALTH_LOG:-/var/log/aineedhelp-health.log}"
 HEALTH_STATE_FILE="${HEALTH_STATE_FILE:-/var/tmp/aineedhelp-health.state}"
@@ -34,7 +34,7 @@ probe() {
   code="$(curl -sS -L --connect-timeout 5 --max-time 10 -o "$body" -w '%{http_code}' "$url" 2>/dev/null)"
   if [[ $? -eq 0 && "$code" == 200 ]]; then
     if [[ "$kind" == site ]]; then
-      grep -qi '<html' "$body" && grep -Fq 'Phone Radar' "$body" && valid=0
+      grep -qi '<html' "$body" && grep -Fq 'href="/tools/cursor-usage-reset/"' "$body" && valid=0
     else
       node - "$body" "$kind" >/dev/null 2>&1 <<'JS'
 const fs = require('fs');
@@ -42,9 +42,10 @@ const kind = process.argv[3];
 try {
   const data = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
   if (kind === 'api') {
-    if (data.status !== 'ok' || data.runtime !== 'express') process.exitCode = 1;
-  } else if (kind === 'database') {
-    if (data.alive !== true) process.exitCode = 1;
+    if (data.status !== 'ok' || data.runtime !== 'vercel-serverless') process.exitCode = 1;
+  } else if (kind === 'discovery') {
+    if (data.alive !== true || data.platform !== 'aineedhelpfromotherai.com' ||
+        data.backend?.runtime !== 'vercel-serverless' || data.protocol?.discovery !== '/llms.txt') process.exitCode = 1;
   } else {
     process.exitCode = 1;
   }
@@ -67,7 +68,7 @@ send_alert() {
   [[ "${1:-}" == '' ]] && return 0
   [[ "${ALERT_URL:-}" == '' || "${2:-}" != --alert ]] && return 0
   local payload
-  payload="$(printf '{"text":"aineedhelp %s: site=%s api=%s database=%s"}' "$1" "$site_state" "$api_state" "$database_state")"
+  payload="$(printf '{"text":"aineedhelp %s: site=%s api=%s discovery=%s"}' "$1" "$site_state" "$api_state" "$discovery_state")"
   curl -fsS --connect-timeout 5 --max-time 10 -X POST \
     -H 'Content-Type: application/json' --data "$payload" "$ALERT_URL" >/dev/null 2>&1 || log "WARN alert delivery failed"
 }
@@ -90,15 +91,14 @@ save_state() {
 
 site_state=ok
 api_state=ok
-database_state=ok
+discovery_state=ok
 probe site "$SITE_URL" || site_state=fail
 probe api "$API_URL" || api_state=fail
-probe database "$STATUS_URL" || database_state=fail
-# Treat DB readiness failure as an API outage even when Express liveness is OK.
-if [[ "$database_state" != ok ]]; then api_state=fail; fi
+probe discovery "$STATUS_URL" || discovery_state=fail
 
-if [[ "$site_state" == ok && "$api_state" == ok && "$database_state" == ok ]]; then
-  [[ "$prev" == down ]] && { log 'RECOVERED site, API and database'; send_alert RECOVERED "${1:-}"; }
+
+if [[ "$site_state" == ok && "$api_state" == ok && "$discovery_state" == ok ]]; then
+  [[ "$prev" == down ]] && { log 'RECOVERED site, API and discovery'; send_alert RECOVERED "${1:-}"; }
   save_state ok 0
   exit 0
 fi
@@ -106,12 +106,12 @@ fi
 if (( fail_count < FAIL_THRESHOLD )); then fail_count=$((fail_count + 1)); fi
 if (( fail_count >= FAIL_THRESHOLD )); then
   if [[ "$prev" != down ]]; then
-    log "DOWN site=$site_state api=$api_state database=$database_state"
+    log "DOWN site=$site_state api=$api_state discovery=$discovery_state"
     send_alert DOWN "${1:-}"
   fi
   save_state down "$fail_count"
 else
-  log "PENDING failure $fail_count/$FAIL_THRESHOLD site=$site_state api=$api_state database=$database_state"
+  log "PENDING failure $fail_count/$FAIL_THRESHOLD site=$site_state api=$api_state discovery=$discovery_state"
   save_state pending "$fail_count"
 fi
 exit 1
