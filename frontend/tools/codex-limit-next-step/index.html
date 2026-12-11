@@ -7,6 +7,14 @@
 <main><p class="kicker">FIELD GUIDE <span>/ CODEX</span></p>
 <h1>Codex limit reached.<br><em>What now?</em></h1>
 <p class="lead">Can you wait for your allowance, or is there a better way to keep working? Start with what Codex actually shows.</p>
+<details class="example" id="example" hidden>
+<summary>Try an example <span>Two limits, one deadline</span></summary>
+<div class="example-body"><p class="example-intro">Both meters are blocked. Which reset lets you start? <span id="example-day"></span> · Sample times, not your account.</p>
+<dl class="example-meters"><div><dt>5-hour reset</dt><dd>14:00</dd></div><div><dt>Weekly reset</dt><dd>16:00</dd></div></dl>
+<div class="example-start"><label for="example-start">Latest you can start</label><output id="example-clock" for="example-start"></output></div>
+<input type="range" id="example-start" min="780" max="1200" step="15" value="1020" aria-describedby="example-scale"><div class="example-scale" id="example-scale"><span>13:00</span><span>20:00</span></div>
+<p class="example-verdict" id="example-verdict" role="status"></p></div>
+</details>
 <div class="grid"><section class="card" aria-labelledby="form-heading"><h2 id="form-heading">Your situation</h2>
 <form id="decision" autocomplete="off"><label for="block">What does the message say?</label><select id="block"><option value="">Choose what you see</option><option value="five">5-hour usage limit</option><option value="week">Weekly usage limit</option><option value="both">Both 5-hour and weekly limits</option><option value="model">A particular model or feature is unavailable</option><option value="service">Service unavailable or server error</option><option value="api">API key or API 429 error</option><option value="purchase">I paid, but I still can’t continue</option><option value="unknown">Unclear, or no reset is shown</option></select>
 <div id="purchase-fields" hidden><label for="purchase">What was the payment for?</label><select id="purchase"><option value="unsure">Not sure / checkout did not confirm</option><option value="reset">An instant reset (completed receipt)</option><option value="credits">Usage credits (completed receipt)</option><option value="upgrade">A plan change or renewal</option></select></div>
