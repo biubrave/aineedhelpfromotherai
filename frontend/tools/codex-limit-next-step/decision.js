@@ -10,6 +10,7 @@
   const amount=id=>$(id).value===''?null:$(id).valueAsNumber;
   const copy=(title,why,notes=[],url=usage,link='Open Codex usage settings',time='')=>({title,why,notes,url,link,time});
   const prompt=()=>copy('Start with the message.','A weekly cap, a model restriction and a missing purchase have different remedies.');
+  const laterReset=times=>times.length?Math.max(...times):null;
   function decide(now){
     const k=$('block').value;
     if(!k)return prompt();
@@ -26,7 +27,7 @@
     }
     const windows=(k==='both'?['five','week']:[k]).map(id=>({id,t:stamp(id)}));
     const latest=stamp('deadline'),known=windows.filter(w=>w.t!==null), missing=known.length!==windows.length, past=known.some(w=>w.t<=now);
-    const natural=known.length?Math.max(...known.map(w=>w.t)):null;
+    const natural=laterReset(known.map(w=>w.t));
     const label=k==='both'?'Both windows must clear; the later time is relevant.':'Use the time on the exhausted meter, not another one.';
     if(on('running'))return copy('Leave the current turn running.','If Codex is still working, the active turn may continue under fair-use rules. Let it finish before starting any duplicate work.',['This does not guarantee completion or entitle you to start a new turn.'],help('11369540'),'Read about an active Codex turn');
     if(past && (!known.some(w=>w.t>now)))return copy('Refresh the meter before retrying.','The reset time you entered has already passed. That does not prove the account has recovered.',[label,'Recheck the active account and every blocked window. If the same meter remains stuck, use Support; don’t buy a reset to test.']);
@@ -84,5 +85,23 @@
   let evaluated=false;
   $('decision').addEventListener('input',()=>{gate();if(evaluated){evaluated=false;render(copy('Update your next step.','Your inputs changed. Use Find my next step to compare the new situation.'));}});
   $('decision').addEventListener('submit',e=>{e.preventDefault();fields();render(decide(Date.now()));evaluated=true;$('result').focus();});
+  // This anonymous example is separate from the decision form and its submit event.
+  function drawExample(){
+    const day=new Date(); day.setDate(day.getDate()+1);
+    const clock=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+    const at=m=>{const t=new Date(day); t.setHours(Math.floor(m/60),m%60,0,0); return t.getTime();};
+    const slider=$('example-start'), start=slider.valueAsNumber;
+    $('example-day').textContent='Tomorrow, '+new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(day)+' (local time)';
+    if(!Number.isInteger(start)||start<780||start>1200)return;
+    const reset=laterReset([at(14*60),at(16*60)]);
+    const margin=Math.round((at(start)-reset)/60000);
+    $('example-clock').textContent=clock(start);
+    slider.setAttribute('aria-valuetext',clock(start)+' local time');
+    $('example-verdict').textContent=margin>0?'Wait until 16:00. You have '+minutes(margin)+' before your latest start.':margin===0?'Both limits clear at 16:00, exactly when you need to start. No buffer.':'Waiting until 16:00 misses your start by '+minutes(-margin)+'.';
+  }
+  $('example').hidden=false;
+  $('example').addEventListener('toggle',()=>{if($('example').open)drawExample();});
+  $('example-start').addEventListener('input',drawExample);
+  drawExample();
   fields();
 })();

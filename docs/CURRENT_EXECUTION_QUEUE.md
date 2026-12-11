@@ -12,8 +12,8 @@ Last updated: 2026-12-11
 
 ### Ordered next tasks
 1. #513 is live, not awaiting approval. #528 is live at `/tools/codex-limit-next-step/` on production `5a15b50` and included in the 37-URL sitemap. #525–527 remain separate previews.
-2. Directory discovery: add one ordinary link in `/tools/` to the Codex trial. Preserve the homepage and existing indexed URLs. Mark the exposure change at actual deployment, not preview time.
-3. Check settled non-brand GSC clicks and landing sessions with a tool action separately. Do not infer growth, a recovered account or earnings from deployment.
+2. Directory discovery is live: #529 (`4263a7ab`) links `/tools/` to the existing Codex trial. #530 is a homepage preview only, not production approval. Do not add a second directory entry.
+3. Next evidence: check settled non-brand GSC clicks and real landing sessions with a tool action separately; example interactions are not real task attempts. Do not infer growth, a recovered account or earnings from deployment.
 
 **Do not do:** no TOTAME changes; no production DNS cutover; no database creation/migration; no new paid services; no Muse/tunnel restoration. Older Muse/Cloudflare Tunnel queue entries below are historical and superseded by this checkpoint.
 
