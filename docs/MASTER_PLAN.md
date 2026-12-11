@@ -9,12 +9,12 @@ The north-star remains a low-cost utility site earning sustainable AdSense reven
 - **A1 TikTok API route: DONE.** PR #514 merged as `a07d1455883d463c9e836fb8820183891ea8b4db`; latest production main `4c7b7dd1e387a095c4fa383490845f138b981a34` is deployed as Vercel deployment `dpl_CpDx8RD8fTVSsA9BWYCkV1BMoVTe` READY; A1 route repair remains live. Production TikTok status returns 200/configured and OAuth initiation returns 302 to the canonical callback. No account connection or video publishing was performed.
 - **A2 database/backup: NO NEW DATABASE.** The current site is a static frontend with Vercel serverless APIs. CloudNium stores no unique business data; GitHub is the source of truth. PR #515 merged as `0069c9fe6d5f7860b9ea888416fff11752b1fea4`; Nginx/deploy config is version-controlled under `infra/cloudnium/`, and the repository-owned deploy wrapper is installed and executed on CloudNium. Rebuild from GitHub is the recovery path. Do not create a DB or paid backup service without a real persistent-data requirement.
 - **CloudNium deploy:** main `4c7b7dd` built and copied to the staging webroot; Nginx is active; API routes use the stable production hostname; TikTok flow is redirected to the canonical domain to preserve host-only OAuth cookies.
-- **Product release hold:** PR #513 remains Open/Draft. It promotes the five GSC-validated AI tools and retains Phone Radar as supporting utility. It is not in production; explicit approval is still required before merging/deploying it.
+- **Product release:** The AI-first homepage was approved and shipped in [#513](https://github.com/biubrave/aineedhelpfromotherai/pull/513). The subsequent [Codex decision tool #528](https://github.com/biubrave/aineedhelpfromotherai/pull/528) shipped on production `5a15b50`. The page answers whether a user can wait for a shown reset or should check an existing option/charge. Release is verified; new-page search demand and revenue are not. The later design previews are not approved for production. Keep TOTAME protected; no DNS or paid-service changes.
 
 ### Next eligible work
-1. PR #513 remains Open/Draft; wait for the user's explicit approval before merging/deploying the AI-first homepage hierarchy. The CloudNium staging host and deploy process are already live and verified.
-2. Continue evidence-led traffic, conversion and revenue work from first-party Search Console/analytics data; do not add thin pages or expand Phone Radar without evidence.
-3. Continue evidence-led traffic and revenue work from first-party Search Console/analytics data; do not add thin pages or expand Phone Radar without evidence.
+1. Improve discovery of the existing Codex trial in the tools directory without changing the homepage or adding URLs.
+2. Measure non-brand Google clicks and landing sessions that use the tool. Report missing data as unavailable; do not count a button press as a successful recovery or revenue.
+3. Revisit the brand launch with real practice-site evidence; do not publish a copy to the new domain.
 
 The 2026-11-09 Muse infrastructure section below is historical and superseded by this checkpoint. Its tunnel, Muse runtime and database-recovery gates are not the current website deployment path.
 
