@@ -38,6 +38,7 @@ const listMarkup=renderToolList(aiTools);
 const codexTool={mark:'CX',name:'Codex limit reached',tag:'What to do next',desc:'See if you can wait for a reset, use existing credits or check a charge.',slug:'codex-limit-next-step'};
 const directoryTools=[...aiTools,codexTool];
 const searchTools=[["Cursor reset and usage","/tools/cursor-usage-reset/","cursor usage reset limit credits quota budget"],["Manus reset and usage","/tools/manus-credits-reset/","manus usage reset limit credits quota budget"],["Bolt reset and usage","/tools/bolt-tokens-reset/","bolt usage reset limit credits quota budget"],["Claude Code reset and usage","/tools/claude-code-limit-reset/","claude code usage reset limit credits quota budget"],["AI credit burn rate reset and usage","/tools/ai-credit-burn-rate-calculator/","ai credit burn rate usage reset limit credits quota budget"],["Phone Radar — phone number survival guide","/tools/phone-number-survival-guide/","phone number sim esim keep alive sms verification travel otp recovery"],["AI relay exit risk checker","/tools/relay-exit-risk-checker/","ai relay risk exit shutdown provider reliability prepaid"],["TikTok Video Publisher","/tiktok-publish/","tiktok creator publish video mp4 mov upload post caption account"],["Percentage Calculator","/tools/percentage-calculator/","percentage percent calculate"],["Discount Calculator","/tools/discount-calculator/","discount sale savings price"],["Age Calculator","/tools/age-calculator/","age birthday chronological date"],["Date Difference Calculator","/tools/date-difference-calculator/","date days weeks difference"],["Image Resizer","/tools/image-resizer/","image resize dimensions jpg png webp"],["Image Compressor","/tools/image-compressor/","image compress reduce file size jpg png webp"]];
+searchTools.unshift([codexTool.name,'/tools/'+codexTool.slug+'/','codex quota limit reset weekly session credits deadline latest start']);
 let home=readFileSync(homePath,'utf8');
 home=replaceRegex(home,/<title>[^<]*<\/title>/,'<title>AI Usage &amp; Credit Tools | AI Need Help</title>','homepage title');
 home=setMeta(home,'name','description','Free AI usage reset calculators and credit planners for Cursor, Manus, Bolt and Claude Code, plus an AI credit burn-rate planner. Phone Radar is a supporting utility.');
@@ -58,6 +59,25 @@ must(home.includes('id="ai-reset-tools"')&&home.includes('id="other-tools"'),'AI
 must(!/class="phone-hero"|class="scene-hero"|class="relay-wrap"/.test(home),'legacy oversized secondary hero remains');
 must((home.match(/class="usage-tool-row"/g)||[]).length===aiTools.length,'homepage AI tool count mismatch');
 must(home.includes('href="/tools/phone-number-survival-guide/"'),'Phone Radar supporting link missing');
+
+const DESIGN=join(root,'home-design');
+const fragment=name=>readFileSync(join(DESIGN,name),'utf8');
+for(const asset of ['reset-desk.css','reset-desk.js'])writeFileSync(join(dist,'media',asset),fragment(asset));
+const glyphs=[
+ '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',
+ '<path d="M2 17V8l5 5 5-9 5 9 5-5v9z"/>',
+ '<path d="m14 2-9 12h6l-1 8 9-13h-6z"/>',
+ '<path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5m-8 1 2 12"/>',
+ '<path d="M3 19h18M5 16v-4m6 4V8m6 8V4"/>'
+];
+const colors=[['#d7e1d5','#284a39'],['#e6dfef','#57416f'],['#f4e4a5','#715322'],['#f1d4bf','#784626'],['#cdddee','#31557d']];
+const blurbs=['Find your next reset window.','Separate the daily refresh from the monthly cap.','Spread remaining tokens over the days left.','Compare session and weekly limits.','Estimate how long your credits will last.'];
+const deskList='<div class="desk-list" data-ai-tool-list aria-label="AI usage and credit tools">'+aiTools.map((t,i)=>'<a class="desk-row" href="/tools/'+t.slug+'/"><span class="desk-markbox" aria-hidden="true" style="--tile:'+colors[i][0]+';--glyph:'+colors[i][1]+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+glyphs[i]+'</svg></span><strong>'+t.name+'</strong><small>'+blurbs[i]+'</small><span class="desk-arrow" aria-hidden="true">↗</span></a>').join('')+'</div>';
+const deskMain=fragment('main.html').replace('<!--PROVIDERS-->',deskList).replace('<!--PHONE-->',phoneShortcutLinks).replace('<!--EVERYDAY-->',searchTools.slice(-6).map(t=>'<a href="'+t[1]+'">'+t[0]+'</a>').join(''));
+home=replaceRegex(home,/<header class="site-header home-header">[\s\S]*?<\/header>/,fragment('header.html'),'header');
+home=replaceRegex(home,/<main>[\s\S]*?<\/main>/,deskMain,'homepage body');
+home=home.replace('</head>','<link rel="stylesheet" href="/media/reset-desk.css"><script src="/media/reset-desk.js" defer></script></head>');
+
 writeFileSync(homePath,home);
 const directoryMain='<main class="shell usage-directory">'+
 '<section class="listing-hero"><p class="eyebrow">AI usage · reset timing · credit planning</p><h1>AI usage and credit tools</h1><p>Find provider-specific reset guidance and calculators for usage windows, included credits and remaining budget. No account connection required.</p></section>'+
