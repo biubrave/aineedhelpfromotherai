@@ -11,33 +11,36 @@ const claude=readFileSync('frontend/dist/tools/claude-code-limit-reset/index.htm
 const d=new JSDOM(home).window.document;
 const tools=new JSDOM(directory).window.document;
 assert.equal(d.querySelectorAll('h1').length,1);
-assert.match(d.querySelector('h1').textContent,/AI usage and credit tools/i);
-assert(d.querySelector('.usage-workspace .home-search'));
-assert.equal(d.querySelectorAll('.usage-tool-list .usage-tool-row').length,5);
-assert(d.querySelector('.home-search').compareDocumentPosition(d.querySelector('.usage-tool-list')) & 4);
+assert.match(d.querySelector('h1').textContent,/When can I\s*start again/i);
+assert.equal(d.querySelector('#desk-time').textContent,'16:00');
+assert.equal(d.querySelectorAll('.desk-fields input[type=time]').length,3);
+assert(d.querySelector('.desk-index .home-search'));
+assert.equal(d.querySelectorAll('.desk-list .desk-row').length,5);
+assert(d.querySelector('.home-search').compareDocumentPosition(d.querySelector('.desk-list')) & 4);
 assert.equal(d.querySelectorAll('.phone-hero,.scene-hero,.relay-wrap').length,0);
 assert(d.querySelector('#other-tools a[href="/tools/phone-number-survival-guide/"]'));
 assert(d.querySelector('#other-tools a[href="/tools/relay-exit-risk-checker/"]'));
-assert(!d.querySelector('.usage-tool-list a[href="/tools/phone-number-survival-guide/"]'));
+assert(!d.querySelector('.desk-list a[href="/tools/phone-number-survival-guide/"]'));
 const primarySlugs=['cursor-usage-reset','manus-credits-reset','bolt-tokens-reset','claude-code-limit-reset','ai-credit-burn-rate-calculator'];
 for(const slug of primarySlugs){
- const href='/tools/'+slug+'/';assert(d.querySelector('.usage-tool-list a[href="'+href+'"]'),href);assert(directory.includes(href));
+ const href='/tools/'+slug+'/';assert(d.querySelector('.desk-list a[href="'+href+'"]'),href);assert(directory.includes(href));
  assert(sitemap.includes('https://aineedhelpfromotherai.com'+href),'primary AI tool missing from sitemap: '+slug);
 }
 for(const slug of ['github-copilot-credits-reset','replit-usage-reset']){
  const href='/tools/'+slug+'/';
- assert(!d.querySelector('.usage-tool-list a[href="'+href+'"]'),'unproven tool must not be in homepage primary list: '+slug);
+ assert(!d.querySelector('.desk-list a[href="'+href+'"]'),'unproven tool must not be in homepage primary list: '+slug);
  assert(!directory.includes(href),'unproven tool must not be in directory: '+slug);
  assert(!sitemap.includes('https://aineedhelpfromotherai.com'+href),'unproven tool must remain out of sitemap: '+slug);
  const page=readFileSync('frontend/dist/tools/'+slug+'/index.html','utf8');assert(page.includes('<h1'),'direct URL page must be preserved: '+slug);
 }
-assert.match(css,/\.usage-workspace-head h1\{font-size:clamp\(1\.5rem,2\.6vw,2rem\)/);
+assert(home.includes('/media/reset-desk.css'));
 assert.match(css,/\.usage-directory/);
 assert.equal(tools.querySelectorAll('h1').length,1);
 assert.match(tools.querySelector('h1').textContent,/AI usage and credit tools/i);
 assert.equal(tools.querySelectorAll('.usage-tool-list .usage-tool-row').length,6);
 assert.equal(tools.querySelectorAll('.usage-tool-list a[href="/tools/codex-limit-next-step/"]').length,1);
-assert(!d.querySelector('a[href="/tools/codex-limit-next-step/"]'),'Codex trial is listed in the directory, not the homepage');
+assert(d.querySelector('.desk-note a[href="/tools/codex-limit-next-step/"]'),'Full Codex planner reachable from the decision');
+assert(home.includes('codex quota limit reset weekly session credits deadline latest start'),'Home search includes Codex');
 assert(tools.querySelector('.supporting-tools a[href="/tools/phone-number-survival-guide/"]'));
 assert(!tools.querySelector('.usage-tool-list a[href="/tools/phone-number-survival-guide/"]'));
 assert(sitemap.includes('https://aineedhelpfromotherai.com/tools/phone-number-survival-guide/'),'Phone Radar canonical URL must remain in sitemap');
