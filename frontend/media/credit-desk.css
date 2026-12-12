@@ -1,0 +1,171 @@
+/* Homepage only. The directory and provider pages retain their own styles. */
+.credit-desk {
+  --bg:#f6f8f7; --panel:#fff; --ink:#112e2d; --muted:#506864;
+  --line:#d9e3e0; --accent:#116555; --soft:#e8f3ee;
+  color:var(--ink); background:var(--bg); font-variant-numeric:tabular-nums;
+}
+html[data-theme="dark"] .credit-desk {
+  --bg:#0d1719; --panel:#152426; --ink:#ecf7f3; --muted:#aec5c0;
+  --line:#314849; --accent:#94f4ca; --soft:#243c3c;
+}
+.credit-desk [hidden] {display:none}
+.credit-desk .shell {width:min(1080px,calc(100% - 56px))}
+.credit-desk .site-header {background:var(--panel)}
+.credit-desk .nav {padding:15px 0; gap:30px}
+.credit-desk .nav .brand {display:flex; align-items:center; gap:10px; margin-right:auto; font-size:1.13rem; font-weight:770; letter-spacing:-.045em}
+.credit-desk .nav nav {gap:26px}
+.credit-desk .nav nav a {font-weight:550}
+.credit-desk .nav nav a:hover, .credit-desk .nav nav a:focus {color:var(--accent)}
+.credit-desk .theme-toggle {padding:8px 12px; font-weight:570; min-height:40px}
+.credit-desk .theme-icon {font-size:1.15rem; font-weight:400}
+.credit-desk :focus-visible {outline:3px solid var(--accent); outline-offset:3px}
+.credit-desk .usage-workspace {max-width:1080px; padding:44px 0 22px}
+#ai-reset-tools, #other-tools {scroll-margin-top:76px}
+
+/* One task, with the forecast directly beside (or immediately after) its inputs. */
+.desk {
+  display:grid; grid-template-columns:48% 52%; overflow:hidden; padding:0; border-radius:24px;
+  box-shadow:0 18px 38px -29px #082d303d,0 2px 6px #082d3005;
+}
+.entry, .projection {min-width:0; padding:clamp(24px,3.2vw,42px)}
+.entry h1 {margin:0; font-size:clamp(1.5rem,2.7vw,2.1rem); line-height:1.17; letter-spacing:-.045em; font-weight:720}
+.entry h1 span {
+  display:block; margin-bottom:10px; font:700 .71rem/1.45 ui-monospace,monospace;
+  text-transform:uppercase; letter-spacing:.095em; color:var(--accent);
+}
+.units, .result-line, .axis, .index-head, .legend, .private {display:flex; align-items:center; justify-content:space-between}
+.units {margin:25px 0 21px}
+.units fieldset {display:flex; background:var(--bg); padding:4px; border:1px solid var(--line); border-radius:11px; margin:0; min-width:0}
+.units label {position:relative; cursor:pointer}
+.units label input {position:absolute; opacity:0; width:1px; height:1px; padding:0}
+.units label span {display:block; padding:8px 17px; border-radius:7px; color:var(--muted); font-size:.875rem; font-weight:600}
+.units input:checked+span {background:var(--ink); color:var(--panel)}
+.units input:focus-visible+span {outline:3px solid var(--accent); outline-offset:3px}
+.credit-desk #clear-budget {
+  min-height:40px; width:auto; background:none; color:var(--accent); font-size:.875rem; font-weight:620;
+  border:0; cursor:pointer; padding:0 4px;
+}
+.units #clear-budget:hover {text-decoration:underline}
+.fields {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:17px}
+.fields label {display:grid; grid-template-rows:1fr auto; gap:6px; min-width:0; font-size:.875rem; font-weight:615}
+.fields label:last-child {grid-column:1/-1}
+.fields small {color:var(--muted); font-size:.8rem; font-weight:440}
+.credit-desk .fields input {
+  min-width:0; padding:11px 14px; border:1px solid var(--line); border-radius:10px;
+  font-size:1.2rem; line-height:1.4; font-weight:560; background:var(--bg); color:var(--ink);
+}
+.credit-desk .fields input::placeholder {color:var(--muted); opacity:.98}
+.credit-desk .fields input:focus {background:var(--panel); border-color:var(--accent); outline:2px solid var(--accent); outline-offset:1px}
+.private {justify-content:flex-start; gap:7px; margin:22px 0 0; font-size:.79rem; line-height:1.4; color:var(--muted)}
+.private svg {flex-shrink:0}
+.projection {
+  display:flex; flex-direction:column; justify-content:space-between; gap:23px;
+  background:radial-gradient(ellipse at 95% 105%,#0a5048,transparent 80%),#102e31;
+  color:#f4fffd; --mint:#98ffcc;
+}
+.result-line {font-size:.95rem; font-weight:590; color:#e2f1f0}
+#mode {
+  color:var(--mint); border:1px solid #96dfc56b; border-radius:6px;
+  padding:5px 9px; font:550 .73rem/1.25 ui-monospace,monospace; letter-spacing:.02em;
+}
+.amount {display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; margin:12px 0; color:#cee4e1; font-weight:480}
+#target {color:var(--mint); font-size:clamp(3rem,5.25vw,4.9rem); letter-spacing:-.065em; line-height:1.1; font-weight:630; overflow-wrap:anywhere}
+#target[data-long] {font-size:clamp(1.65rem,3vw,2.7rem)}
+#advice {margin:0; max-width:32ch; font-size:1rem; line-height:1.55; color:#effaf7; text-wrap:pretty}
+#forecast {color:var(--mint)}
+.legend, .axis {font-size:.8rem; line-height:1.4; color:#c0dbd9}
+.legend {justify-content:flex-start; gap:23px}
+.legend span {display:flex; align-items:center; gap:7px}
+.legend span::before {content:''; width:17px; border-top:3px solid var(--mint)}
+.legend #pace-key::before {border-top:2px dashed #ffcb7a}
+#forecast svg {display:block; width:100%; overflow:visible; height:110px; margin:14px 0 8px}
+.axis {gap:10px; justify-content:space-between}
+
+.index-head {margin:37px 0 16px; gap:16px}
+.index-head h2, .credit-desk #other-tools h2 {font-weight:675; font-size:1.37rem; line-height:1.26; margin:0; letter-spacing:-.035em}
+.index-head .home-search {max-width:305px; position:relative}
+.index-head .home-search input {font-size:1rem; background:var(--panel); border-color:var(--line); color:var(--ink); padding:9px 65px 9px 40px}
+.search-mark, .search-hint {position:absolute; top:50%; transform:translateY(-50%); pointer-events:none; color:var(--muted)}
+.search-mark {left:13px}
+.search-hint {right:11px; font-size:.75rem; background:var(--bg); border:1px solid var(--line); border-radius:5px; padding:1px 5px}
+.index-head .tool-search-results {top:calc(100% + 6px); max-height:42vh; overflow:auto; z-index:6; border:1px solid var(--line); background:var(--panel); border-radius:12px}
+.index-head .tool-search-results a {font-size:.875rem; font-weight:580}
+.index-head .tool-search-results a:hover {background:var(--soft)}
+.shortcuts {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 40px; border-top:1px solid var(--line)}
+.shortcuts .usage-tool-list {display:contents}
+.shortcuts .usage-tool-row, .shortcuts .trial {
+  display:grid; grid-template-columns:38px minmax(0,1fr) 16px; gap:14px; align-items:center; color:var(--ink);
+  background:transparent; padding:17px 4px; border-bottom:1px solid var(--line); text-decoration:none;
+}
+.shortcuts a:hover, .shortcuts a:focus-visible {background:var(--soft)}
+.shortcuts .usage-tool-mark {color:var(--accent); background:var(--soft); border:0; border-radius:10px; width:38px; height:38px; font:.87rem ui-monospace,monospace; font-weight:bold}
+.shortcuts .usage-tool-tag {display:none}
+.shortcuts .usage-tool-open {font-size:1.45rem; color:var(--accent)}
+.shortcuts strong {font-weight:650}
+.shortcuts small {font-size:.86rem}
+.credit-desk .section-top p {margin:6px 0}
+.credit-desk .supporting-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.credit-desk .supporting-grid a {padding:15px}
+.credit-desk .supporting-grid a:hover {border-color:var(--accent)}
+.credit-desk summary {cursor:pointer; color:var(--accent); font-size:.91rem}
+.credit-desk .phone-first-job-grid {margin:10px 0}
+.credit-desk .phone-first-job-grid a {min-height:44px; font-size:.9rem; color:var(--ink)}
+.credit-desk .utility-row {display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:24px; font-size:.875rem}
+.credit-desk .utility-row strong {font-weight:570}
+.credit-desk .utility-row span, .credit-desk .utility-row small {display:none}
+.credit-desk .site-footer {margin-top:18px; background:var(--panel)}
+.credit-desk .footer-grid {font-size:.875rem; gap:18px; align-items:baseline}
+.credit-desk .footer-grid p {max-width:48ch}
+
+@media(max-width:900px) {
+  .credit-desk .shell {width:calc(100% - 36px)}
+  .credit-desk .usage-workspace {padding-top:22px}
+  .shortcuts {column-gap:20px}
+  .entry, .projection {padding:22px}
+  .fields {gap:12px}
+}
+@media(max-width:760px) {
+  .credit-desk .nav {padding:10px 0; gap:12px}
+  .credit-desk .nav nav a:not([href="/tools/"]) {display:none}
+  .credit-desk .nav nav a[href="/tools/"] {display:inline}
+  .credit-desk .nav .brand {font-size:1rem; gap:7px}
+  .credit-desk .shell {width:calc(100% - 28px); max-width:560px}
+  .credit-desk .usage-workspace {padding:16px 0}
+  .desk {grid-template-columns:100%; border-radius:18px}
+  .entry, .projection {padding:20px}
+  .entry h1 {font-size:1.52rem}
+  .entry h1 span {margin-bottom:5px; font-size:.66rem}
+  .units {margin:12px 0}
+  .units label span {padding:7px 12px; font-size:.82rem}
+  .fields label {font-size:.825rem; gap:4px}
+  .fields small {font-size:.725rem}
+  .credit-desk .fields input {padding:8px 10px; font-size:1.08rem}
+  .private {margin:14px 0 0; font-size:.735rem}
+  .projection {gap:15px}
+  .amount {margin:5px 0}
+  #target {font-size:2.85rem}
+  #units, #advice {font-size:.91rem}
+  #advice {max-width:100%; line-height:1.4}
+  .legend, .axis {font-size:.735rem}
+  #forecast svg {height:70px; margin:8px 0 5px}
+  .index-head {margin:21px 0 12px; align-items:stretch; flex-direction:column; gap:12px}
+  .index-head h2 {font-size:1.22rem}
+  .index-head .home-search {max-width:none}
+  .search-hint {display:none}
+  .index-head .home-search input {padding-right:12px}
+  .shortcuts, .credit-desk .supporting-grid {grid-template-columns:1fr}
+  .shortcuts .usage-tool-row, .shortcuts .trial {padding:12px 2px}
+  .shortcuts small {font-size:.8rem}
+  .credit-desk .footer-grid nav {gap:12px}
+}
+@media(max-width:370px) {
+  .entry, .projection {padding:15px}
+  .credit-desk .nav .brand {font-size:.92rem}
+  .credit-desk .nav {gap:7px}
+  .fields {gap:8px}
+  .units label span {padding:7px 10px}
+  .fields label {font-size:.76rem}
+  .fields small {font-size:.68rem}
+  .legend {gap:12px}
+  .private {font-size:.7rem}
+}
