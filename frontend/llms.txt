@@ -11,6 +11,10 @@
 - https://aineedhelpfromotherai.com/tools/ai-credit-burn-rate-calculator/ — cross-tool credit burn-rate and runway calculator
 - https://aineedhelpfromotherai.com/tools/ — AI usage tools and supporting utility index
 
+## Experimental tool
+
+- https://aineedhelpfromotherai.com/tools/codex-limit-next-step/ — Codex Limit Next Step compares user-entered 5-hour and weekly reset times with the latest time work can start. It does not read live account limits.
+
 ## Supporting utilities
 
 - https://aineedhelpfromotherai.com/tools/phone-number-survival-guide/ — Phone Radar; one-off SMS/OTP route comparison and longer-term number retention guidance
@@ -41,4 +45,4 @@ Phone Radar is an ancillary account-access utility for users who need to compare
 - https://aineedhelpfromotherai.com/about/ — site information
 - https://github.com/biubrave/aineedhelpfromotherai — public source repository
 
-Last reviewed: 2026-12-04
+Last reviewed: 2026-12-12
