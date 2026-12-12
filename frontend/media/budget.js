@@ -1,4 +1,4 @@
-// Plan a single pool from the visitor's numbers. No storage, provider API or clock.
+// One pool, calculated locally. No persistent storage or provider API.
 (() => {
   const byId = id => document.getElementById(id);
   const form = byId('budget');
@@ -6,6 +6,9 @@
   const fmt = new Intl.NumberFormat('en-US', {maximumFractionDigits: 2});
   const write = (id, value) => {byId(id).textContent = value;};
   const cents = n => Math.round(n * 100);
+  const copy = byId('copy-plan');
+  const counted = new Set();
+  let plan = null;
 
   function plot(left, count, rate, format) {
     // Plot remaining balance. Spending stops at zero, even if the plan runs short.
@@ -30,6 +33,11 @@
   let showExample = true;
   const isEmpty = () => [balance,days,pace].every(f => !f.value && !f.validity.badInput);
   function recalculate() {
+    plan = null;
+    copy.hidden = true;
+    copy.value = 'Copy plan';
+    write('copy-note', '');
+    byId('mode').classList.remove('sr-only');
     const pct = byId('percent').checked;
     write('left-label', pct ? 'Plan left (%)' : 'Credits left');
     write('pace-label', pct ? '% of full plan per day' : 'Usual credits per day');
@@ -72,7 +80,41 @@
     write('advice', advice);
     byId('forecast').hidden = false;
     plot(left, count, rate, credit);
+    if (example) return;
+    copy.hidden = false;
+    byId('mode').classList.add('sr-only');
+    plan = {
+      // The key is local to this page view, never an event parameter.
+      key: [pct, left, count, rate].join(':'),
+      text: 'Daily budget: ' + byId('target').textContent + ' ' + byId('units').textContent +
+        ' for ' + count + (count === 1 ? ' day.' : ' days.') + (rate === null && left ? '' : ' ' + advice)
+    };
   }
+
+  // Only a successful, deliberate copy counts. Do not measure keystrokes or previews.
+  copy.addEventListener('click', async event => {
+    if (!event.isTrusted || !plan || !form.checkValidity()) return;
+    const selected = plan;
+    try {
+      await navigator.clipboard.writeText(selected.text);
+    } catch {
+      if (plan === selected) {
+        copy.value = 'Copy failed';
+        write('copy-note','Clipboard unavailable. Select the result to copy it manually.');
+      }
+      return;
+    }
+    if (plan === selected) {
+      copy.value = 'Copied';
+      write('copy-note','Plan copied.');
+    }
+    if (location.origin !== 'https://aineedhelpfromotherai.com' || counted.has(selected.key) ||
+        typeof window.gtag !== 'function') return;
+    counted.add(selected.key);
+    try {
+      window.gtag('event','tool_action',{source_path:'/',action_id:'copy_credit_plan'});
+    } catch { /* A measurement failure must not break the calculator. */ }
+  });
 
   // Never reinterpret typed credits as percentages, or vice versa.
   form.addEventListener('input', e => {

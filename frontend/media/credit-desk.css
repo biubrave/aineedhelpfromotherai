@@ -20,7 +20,9 @@ html[data-theme="dark"] .credit-desk {
 .credit-desk .theme-icon {font-size:1.15rem; font-weight:400}
 .credit-desk :focus-visible {outline:3px solid var(--accent); outline-offset:3px}
 .credit-desk .usage-workspace {max-width:1080px; padding:44px 0 22px}
-#ai-reset-tools, #other-tools {scroll-margin-top:76px}
+.jump-tools {display:none}
+#ai-reset-tools, #other-tools, #providers {scroll-margin-top:76px}
+@media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
 
 /* One task, with the forecast directly beside (or immediately after) its inputs. */
 .desk {
@@ -63,6 +65,12 @@ html[data-theme="dark"] .credit-desk {
   background:radial-gradient(ellipse at 95% 105%,#0a5048,transparent 80%),#102e31;
   color:#f4fffd; --mint:#98ffcc;
 }
+.credit-desk #copy-plan {
+  width:auto; min-height:40px; padding:6px 14px; border:0; border-radius:9px;
+  font-size:.85rem; font-weight:650; background:var(--mint); color:#102e31; cursor:pointer;
+}
+#copy-plan:focus-visible {outline:3px solid var(--mint); outline-offset:3px}
+#copy-plan:hover {background:#c8ffe6}
 .result-line {font-size:.95rem; font-weight:590; color:#e2f1f0}
 #mode {
   color:var(--mint); border:1px solid #96dfc56b; border-radius:6px;
@@ -126,8 +134,9 @@ html[data-theme="dark"] .credit-desk {
 }
 @media(max-width:760px) {
   .credit-desk .nav {padding:10px 0; gap:12px}
-  .credit-desk .nav nav a:not([href="/tools/"]) {display:none}
-  .credit-desk .nav nav a[href="/tools/"] {display:inline}
+  .credit-desk .nav nav {display:none}
+  .jump-tools {display:flex; min-height:44px; align-items:center; gap:6px; padding:0 6px; font-weight:620; font-size:.88rem}
+  .jump-tools span {font-size:1rem}
   .credit-desk .nav .brand {font-size:1rem; gap:7px}
   .credit-desk .shell {width:calc(100% - 28px); max-width:560px}
   .credit-desk .usage-workspace {padding:16px 0}
@@ -162,6 +171,7 @@ html[data-theme="dark"] .credit-desk {
   .entry, .projection {padding:15px}
   .credit-desk .nav .brand {font-size:.92rem}
   .credit-desk .nav {gap:7px}
+  .jump-tools {font-size:.79rem; padding:0 2px}
   .fields {gap:8px}
   .units label span {padding:7px 10px}
   .fields label {font-size:.76rem}
