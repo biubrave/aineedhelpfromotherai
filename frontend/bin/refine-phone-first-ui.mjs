@@ -44,6 +44,10 @@ const burnPage=join(dist,burnRoute,'index.html');
 if(existsSync(burnPage)&&readFileSync(burnPage,'utf8').includes('<details id="claude-billing"')){
   searchTools.push(['Claude Code billing: plan or API credits?',burnRoute+'#claude-billing','claude -p agent sdk console api key monthly credits charges max ultra team']);
 }
+// Keep the established Cursor URL when the desktop app is searched by its new name.
+const cursorSearch=searchTools.find(([,url])=>url==='/tools/cursor-usage-reset/');
+cursorSearch[0]='Cursor (Grok Build) reset and usage';
+cursorSearch[2]+=' grok build weekly monthly';
 let home=readFileSync(homePath,'utf8');
 home=replaceRegex(home,/<title>[^<]*<\/title>/,'<title>AI Usage &amp; Credit Tools | AI Need Help</title>','homepage title');
 home=setMeta(home,'name','description','Free AI usage reset calculators and credit planners for Cursor, Manus, Bolt and Claude Code, plus an AI credit burn-rate planner. Phone Radar is a supporting utility.');
