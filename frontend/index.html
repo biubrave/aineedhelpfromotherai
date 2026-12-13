@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Usage &amp; Credit Tools | AI Need Help</title><meta name="description" content="Free AI usage reset calculators and credit planners for Cursor, Manus, Bolt and Claude Code, plus an AI credit burn-rate planner. Phone Radar is a supporting utility."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://aineedhelpfromotherai.com/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/media/phone-first-identity.css"><link rel="stylesheet" href="/media/credit-desk.css"><script defer src="/media/budget.js"></script><meta property="og:type" content="website"><meta property="og:title" content="AI Usage & Credit Tools"><meta property="og:description" content="Provider-specific AI usage reset tools, credit planners and practical browser utilities."><meta property="og:url" content="https://aineedhelpfromotherai.com/">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Usage &amp; Credit Tools | AI Need Help</title><meta name="description" content="Calculate your daily AI credit budget, set aside credits for a big task and see if you’ll run out before reset. Free tools for Cursor, Claude Code, Manus and Bolt."><meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://aineedhelpfromotherai.com/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/media/phone-first-identity.css"><link rel="stylesheet" href="/media/credit-desk.css"><script defer src="/media/budget.js"></script><meta property="og:type" content="website"><meta property="og:title" content="AI Usage & Credit Tools"><meta property="og:description" content="Provider-specific AI usage reset tools, credit planners and practical browser utilities."><meta property="og:url" content="https://aineedhelpfromotherai.com/">
 <meta property="og:image" content="https://aineedhelpfromotherai.com/og-card.svg">
 <meta property="og:site_name" content="AI Need Help">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,13 +24,17 @@
             <label><span>Days left <small>incl. today</small></span>
               <input id="days" type="number" min="1" max="3650" step="1" placeholder="7" inputmode="numeric" required>
             </label>
-            <label><span><span id="pace-label">Usual credits per day</span> <small>optional</small></span>
+            <label><span><span id="pace-label">Usual daily credits</span> <small>optional</small></span>
               <input id="pace" type="number" min="0" max="999999999" step=".01" placeholder="70" inputmode="decimal">
+            </label>
+            <label><span><span id="reserve-label">Save for one task</span> <small>optional</small></span>
+              <input id="reserve" type="number" min="0" max="999999999" step=".01" inputmode="decimal" aria-describedby="reserve-hint">
+              <span class="sr-only" id="reserve-hint">One-time amount from this same balance. Exclude it from daily use. This only changes your estimate.</span>
             </label>
           </div>
           <p class="private"><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="8" width="12" height="10" rx="2"/><path d="M6 8V6a4 4 0 018 0v2m-4 4v2"/></svg>Calculated here. No sign-in or account access.</p>
         </form>
-        <noscript><style>#budget,.projection{display:none}</style>Divide your remaining credits by the number of days left, including today. Enable JavaScript for a live comparison.</noscript>
+        <noscript><style>#budget,.projection{display:none}</style>Subtract any credits you want to save for one task, then divide the rest by the days left, including today. Enable JavaScript for a live comparison.</noscript>
       </div>
       <div class="projection" id="projection">
         <div role="status" aria-live="polite" aria-atomic="true">
