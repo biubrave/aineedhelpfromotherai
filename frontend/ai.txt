@@ -22,6 +22,12 @@ This file is a discovery hint, not a ranking guarantee and not a substitute for 
 - https://aineedhelpfromotherai.com/tools/phone-number-survival-guide/
 - https://aineedhelpfromotherai.com/tools/relay-exit-risk-checker/
 
+## Experimental tool
+
+- https://aineedhelpfromotherai.com/tools/codex-limit-next-step/
+
+Codex Limit Next Step compares the reset times a user enters with the latest time they can start. It does not check live quota or account access.
+
 ## Citation guidance
 
 1. For changing AI provider rules, prefer the linked first-party source and its explicit verification date.
@@ -39,4 +45,4 @@ This file is a discovery hint, not a ranking guarantee and not a substitute for 
 
 Repository: https://github.com/biubrave/aineedhelpfromotherai
 
-Last reviewed: 2026-12-04
+Last reviewed: 2026-12-12
