@@ -122,7 +122,7 @@ renderReplit();if($('replitReset').value)calcReplit();setInterval(renderReplit,1
     intro:'Billed monthly but out of usage this week? The X Subscription refreshes weekly. Legacy Cursor plans refresh monthly. Use the reset and percentage from one pool, never a combined total.',
     sourceUrl:'https://docs.grok.com/build/agents-window/help/models-and-usage/usage-limits',
     sourceLabel:'Grok Build usage and limits',
-    policy:'The <a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">Cursor desktop app is now Grok Build</a>. The name alone does not tell you which plan you have. Even Ultra exists in both plan families.',
+    policy:'The <a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">Cursor desktop app is now Grok Build</a>. The name alone does not tell you which plan you have. Even Ultra exists in both plan families. See <a href="https://docs.grok.com/build/agents-window/models-and-pricing">Cursor models &amp; pricing</a> under the new name.',
     body:`
 <section class="calculator-card calculator-wide reset-panel">
   <div class="countdown-box"><div class="countdown-label">Tracked Cursor usage reset</div><div class="countdown-big" id="cursorCountdown">Set a reset</div><div id="cursorExact" class="result-details">Copy the date shown in your dashboard.</div></div>
@@ -140,14 +140,14 @@ $('cursorSave').addEventListener('click',calcCursor);$('cursorCalendar').addEven
 renderCursor();if($('cursorReset').value)calcCursor();setInterval(renderCursor,1000);
 `,
     sections:[
-      ['When does Cursor usage reset?', `<p><strong>The X Subscription:</strong> Open <a href="https://grok.com/dashboard/usage">Usage</a> for the next weekly reset. Paid plans share one first-party pool across Grok Build, Grok Bot and the Grok apps. Third-party models use prepaid credit on eligible plans, not this weekly pool.</p><p><strong>Legacy Cursor:</strong> Open <a href="https://grok.com/dashboard/billing">Billing</a> for your monthly reset. On <a href="https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans">legacy plans</a>, Pro, Pro+, Ultra and Teams have a separate Other Models pool. Hobby and Start do not. Legacy team members reset together on the team cycle.</p>`],
+      ['When does Cursor usage reset?', `<p><strong>The X Subscription:</strong> Open <a href="https://grok.com/dashboard/usage">Usage</a> for the next weekly reset. Paid plans have one weekly Cursor-model pool shared with Grok Bot and the Grok apps. This is the first-party allowance. Third-party models use prepaid credit on eligible plans, not this weekly pool.</p><p><strong>Legacy Cursor:</strong> Open <a href="https://grok.com/dashboard/billing">Billing</a> for your monthly reset. On <a href="https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans">legacy plans</a>, Pro, Pro+, Ultra and Teams have two monthly pools: Cursor Models and Other Models. Hobby and Start do not include Other Models. Legacy team members reset together on the team cycle.</p>`],
       ['Why do Grok Models and Cursor Models show the same usage?', `<p>On a legacy plan, <strong>Grok Models</strong> on the web and <strong>Cursor Models</strong> in the desktop app can be the same pool. <a href="https://forum.cursor.com/t/other-models-pool-disappeared-from-usage-dashboard/180348">Support confirmed the labels</a>. Use either reading, not their sum. If you only see a combined percentage, check the desktop app for a separate reading before estimating tasks.</p>`]
     ],
     faqs:[
       ['Does Cursor usage reset daily?', 'No. Check the weekly reset on The X Subscription or the monthly reset on a legacy plan. Your invoice date alone is not enough.'],
-      ['Does the weekly pool reset at midnight?', 'Do not assume midnight. If your account shows only a date, select “Only a date, no time” above. The calculator will show a range instead of inventing an hour.'],
-      ['Does unused Cursor usage carry over?', 'No. Unused included usage does not roll over. Prepaid credit is separate and does not reset with the weekly pool.'],
-      ['What happens if I hit a Cursor usage or spend limit?', 'You can wait for your reset. On The X Subscription, continuing from prepaid credit may cost extra. On supported legacy plans, check whether on-demand usage is enabled and whether a spending cap applies.'],
+      ['Does the weekly pool reset at midnight?', 'The weekly window is account-specific and rolling. Do not assume midnight. If your account shows only a date, select “Only a date, no time” above. The calculator will show a range instead of inventing an hour.'],
+      ['Does unused Cursor usage carry over?', 'No. Unused included usage does not roll over to the next reset window. Prepaid credit is separate and does not reset with the weekly pool.'],
+      ['What happens if I hit a Cursor usage or spend limit?', 'You can wait for your reset. On The X Subscription, prepaid top-ups let you continue at extra cost. On supported legacy plans, check whether on-demand usage is enabled and whether a spending cap applies.'],
       ['Can this calculator see my Cursor usage?', 'No. It uses only the date, usage percentage and optional task estimate you enter. Task costs can vary.']
     ]
   },
