@@ -10,8 +10,31 @@ const dist = join(root, 'dist');
 const homePath = join(root, 'index.html');
 const curatedHome = readFileSync(homePath, 'utf8');
 const GA4_ID = 'G-FYKKNXRE58';
-const GA4_TAG = `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA4_ID}');</script>`;
-const BEHAVIOR_TAG = `<script id="site-behavior-analytics">(()=>{const send=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,params)}catch{}};const placement=el=>el.closest('.continuity-actions')?'home_hero_action':el.closest('.continuity-map')?'home_job_map':el.closest('.provider-stage')?'home_provider':el.closest('.tool-search-results')?'site_search':el.closest('.related-grid')?'related_tool':el.closest('.tools-grid')?'tool_listing':el.closest('.utility-row')?'home_utility':el.closest('.relay-wrap')?'home_relay':el.closest('footer')?'footer':'internal';document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(link){const sourcePath=location.pathname;try{const raw=link.getAttribute('href')||'';if(link.closest('.continuity-hero, .phone-first-job-grid')){const job=raw.includes('#ai-reset-tools')?'reset':raw.includes('/phone-number-survival-guide/')?'access':raw.includes('/relay-exit-risk-checker/')?'reliability':'';if(job){const shortcut=['cheap-keep','chatgpt','long-window','fresh'].find(kind=>sourcePath==='/'&&link.closest('.phone-first-job-grid')&&raw==='/tools/phone-number-survival-guide/#decision/'+kind);send('home_job_select',{job,source_path:sourcePath,placement:shortcut?'home_decision':placement(link),...(shortcut?{shortcut}:{})})}}const url=new URL(link.href,location.href);if(url.origin===location.origin&&url.pathname.startsWith('/tools/'))send('tool_open',{tool_path:url.pathname,source_path:sourcePath,placement:placement(link)})}catch{}}const button=event.target.closest('main button');if(button)send('tool_action',{source_path:location.pathname,action_id:(button.id||button.textContent||'button').trim().slice(0,80)})})})();</script>`;
+const PRODUCTION_ORIGIN = 'https://aineedhelpfromotherai.com';
+// The exact same build is served by Vercel previews and the staging mirror.
+// Guard before creating the remote script, not just before logging events.
+const GA4_TAG = `<script id="site-ga4-bootstrap">(()=>{
+  if(location.origin!==${JSON.stringify(PRODUCTION_ORIGIN)})return;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=window.gtag||function(){window.dataLayer.push(arguments)};
+  window.gtag('js',new Date());window.gtag('config','${GA4_ID}');
+  const tag=document.createElement('script');tag.async=true;
+  tag.src='https://www.googletagmanager.com/gtag/js?id=${GA4_ID}';
+  document.head.appendChild(tag);
+})();</script>`;
+const BEHAVIOR_TAG = `<script id="site-behavior-analytics">(()=>{if(location.origin!==${JSON.stringify(PRODUCTION_ORIGIN)})return;const send=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,params)}catch{}};const placement=el=>el.closest('.continuity-actions')?'home_hero_action':el.closest('.continuity-map')?'home_job_map':el.closest('.provider-stage')?'home_provider':el.closest('.tool-search-results')?'site_search':el.closest('.related-grid')?'related_tool':el.closest('.tools-grid')?'tool_listing':el.closest('.utility-row')?'home_utility':el.closest('.relay-wrap')?'home_relay':el.closest('footer')?'footer':'internal';document.addEventListener('click',event=>{const link=event.target.closest('a[href]');if(link){const sourcePath=location.pathname;try{const raw=link.getAttribute('href')||'';if(link.closest('.continuity-hero, .phone-first-job-grid')){const job=raw.includes('#ai-reset-tools')?'reset':raw.includes('/phone-number-survival-guide/')?'access':raw.includes('/relay-exit-risk-checker/')?'reliability':'';if(job){const shortcut=['cheap-keep','chatgpt','long-window','fresh'].find(kind=>sourcePath==='/'&&link.closest('.phone-first-job-grid')&&raw==='/tools/phone-number-survival-guide/#decision/'+kind);send('home_job_select',{job,source_path:sourcePath,placement:shortcut?'home_decision':placement(link),...(shortcut?{shortcut}:{})})}}const url=new URL(link.href,location.href);if(url.origin===location.origin&&url.pathname.startsWith('/tools/'))send('tool_open',{tool_path:url.pathname,source_path:sourcePath,placement:placement(link)})}catch{}}const button=event.target.closest('main button');if(button&&button.type!=='reset'&&button.id!=='cursorClear'&&!button.closest('[data-no-tool-action]'))send('tool_action',{source_path:location.pathname,action_id:(button.id||button.textContent||'button').trim().slice(0,80)})})})();</script>`;
+
+// Keep the publisher URL and the page-level ad opt-in from the source HTML.
+// A static src would be requested by the browser before a later guard ran.
+const AD_SCRIPT = /<script\s+async\s+src="(https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-\d+)"\s+crossorigin="anonymous"\s*>\s*<\/script>/g;
+function guardAds(_tag, src) {
+  return `<script id="site-adsense-bootstrap">(()=>{
+    if(location.origin!==${JSON.stringify(PRODUCTION_ORIGIN)})return;
+    const tag=document.createElement('script');tag.async=true;tag.crossOrigin='anonymous';
+    tag.src=${JSON.stringify(src)};
+    document.head.appendChild(tag);
+  })();</script>`;
+}
 
 const sourceSnapshot = new Map();
 const snapshotSkip = new Set(['dist','node_modules']);
@@ -86,18 +109,21 @@ if(existsSync(relayRiskPath)){
 execSync('node bin/generate-sitemap-from-dist.mjs',{cwd:root,stdio:'inherit'});
 execSync('node bin/check-phone-surface.mjs',{cwd:root,stdio:'inherit'});
 
-function injectGa4(dir){
+function injectMeasurement(dir){
   for(const name of readdirSync(dir)){
     const path=join(dir,name);
-    if(statSync(path).isDirectory()){injectGa4(path);continue}
+    if(statSync(path).isDirectory()){injectMeasurement(path);continue}
     if(!name.endsWith('.html'))continue;
-    const html=readFileSync(path,'utf8');
-    if(html.includes(GA4_ID))continue;
+    const html=readFileSync(path,'utf8').replace(AD_SCRIPT,guardAds);
+    if(html.includes(GA4_ID)||/<script\b[^>]*\bsrc\s*=[^>]*(?:googletagmanager\.com|googlesyndication\.com)/i.test(html)){
+      throw new Error('Unexpected measurement script in '+path);
+    }
     if(!html.includes('</head>'))throw new Error(`Missing </head> in ${path}`);
     writeFileSync(path,html.replace('</head>',`${GA4_TAG}${BEHAVIOR_TAG}</head>`));
   }
 }
-injectGa4(dist);
+injectMeasurement(dist);
+execSync('node bin/check-measurement-boundary.mjs',{cwd:root,stdio:'inherit'});
 
 console.log('Build complete: focused static tool site ready with GA4 tracking.');
 } finally {
