@@ -40,7 +40,21 @@ try{
    assert.equal(m.h1,1,path+' multiple H1');assert(m.font>=22&&m.font<=34,path+' H1 '+m.font);assert(m.width<=w+1,path+' horizontal overflow '+m.width+'/'+w);assert(m.entryTop!==null&&m.entryTop<h*.66,path+' tool entry below fold '+m.entryTop);
    if(path==='/'&&w===375){const found=await evaluate('(()=>{const i=document.getElementById("tool-search");i.value="cursor";i.dispatchEvent(new Event("input",{bubbles:true}));return document.getElementById("tool-search-results").textContent})()');assert.match(found,/Cursor/i,'AI provider search should find Cursor');}
    if(path==='/tools/cursor-usage-reset/'&&w===375){const v=await evaluate('(()=>{const d=document.getElementById("cursorReset"),u=document.getElementById("cursorUsed"),b=document.getElementById("cursorSave");d.value="2030-12-31T12:00";u.value="";b.click();const blank=document.getElementById("cursorOut").textContent;u.value="60";b.click();return {blank,full:document.getElementById("cursorOut").textContent}})()');assert.match(v.blank,/Enter usage/);assert.match(v.full,/40%/);}
-   if(path==='/tools/manus-credits-reset/'&&w===375){const v=await evaluate('(()=>{const l=document.getElementById("manusLeft"),p=document.getElementById("manusPlan"),b=document.getElementById("manusCalc"),m=document.getElementById("manusMonthUsed");l.value="";b.click();const blank=document.getElementById("manusOut").textContent;l.value="100";p.value="30";b.click();m.value="1400";m.dispatchEvent(new Event("input"));return {blank,full:document.getElementById("manusOut").textContent,cap:document.getElementById("manusCapResult").textContent}})()');assert.match(v.blank,/actual daily balance/);assert.match(v.full,/70/);assert.match(v.cap,/100/);}
+   if(path==='/tools/manus-credits-reset/'){
+    const v=await evaluate(`(()=>{
+     const l=document.getElementById('manusLeft'),p=document.getElementById('manusPlan'),m=document.getElementById('manusMonthUsed');
+     const out=document.getElementById('manusOut'),reminder=document.getElementById('manusCalendar');
+     function check(left,plan,used){
+      l.value=left;p.value=plan;m.value=used;m.dispatchEvent(new Event('input'));
+      return {text:out.textContent,cap:document.getElementById('manusCapResult').textContent,clock:document.getElementById('manusLabel').textContent,reminder:reminder.textContent,disabled:reminder.disabled};
+     }
+     return {blank:check('','',''),full:check(100,30,1400),zero:check(0,30,1500),invalid:check(80,100,1501),daily:check(80,100,''),limited:check(80,100,1470)};
+    })()`);
+    assert.match(v.blank.text,/actual daily balance/);assert.match(v.full.text,/70/);assert.match(v.full.cap,/100/);
+    assert.match(v.zero.text,/Short by 30/);assert.equal(v.invalid.disabled,true);
+    assert.match(v.daily.text,/Short by 20/);assert.match(v.daily.reminder,/daily reset/);
+    assert.match(v.limited.clock,/Free monthly cap reset/);assert.match(v.limited.text,/Short by 70/);assert.match(v.limited.reminder,/Free cap reset/);
+   }
    const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
    writeFileSync(join(out,(path==='/'?'home':path==='/tools/'?'directory':path.replace(/^\/tools\/|\/$/g,'').replace(/\//g,'-'))+'-'+w+'.png'),Buffer.from(image.data,'base64'));
   }
