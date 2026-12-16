@@ -27,13 +27,93 @@ faqs:[['When do GitHub Copilot AI Credits reset?','At 00:00 UTC on the first day
 {
 slug:'bolt-tokens-reset',title:'Bolt Tokens Reset Calculator',eyebrow:'AI usage tracker',
 description:'Track Bolt token reset dates for Free and paid plans, calculate a safe daily token budget, and estimate when your remaining tokens will run out.',
-intro:'Bolt uses different reset rules for Free and paid plans. Free monthly tokens reset on the first of the calendar month; paid-plan tokens reset on the subscription renewal date.',
-source:'https://support.bolt.new/account-and-subscription/tokens',sourceLabel:'Bolt Help Center',
-policy:'Bolt currently documents a 1M monthly token allowance and 300K daily usage cap on Free. Free monthly tokens reset on the first of the calendar month. Paid token allowances reset on the subscription renewal date, have no daily token cap, and subscription tokens can roll over for one additional month.',
-body:`<section class="calculator-card calculator-wide quota-panel"><div class="countdown-box"><div class="muted">Tracked next Bolt token reset</div><div class="countdown-big" id="boltCountdown">Set reset</div><div class="result-details" id="boltExact"></div></div><div class="input-row"><label>Plan type<select id="boltPlan"><option value="free">Free</option><option value="paid">Paid subscription</option></select></label><label>Next reset date/time<input id="boltReset" type="datetime-local"></label></div><div class="input-row"><label>Tokens remaining<input id="boltRemaining" type="number" min="0" step="any" placeholder="650000"></label><label>Monthly allocation<input id="boltAllocation" type="number" min="1" step="1" value="1000000"></label><label>Average tokens/day<input id="boltDaily" type="number" min="0" step="any" placeholder="120000"></label></div><button type="button" id="boltCalc">Calculate token pace</button><div class="metric-grid"><div class="metric"><span>Safe daily budget</span><strong id="boltSafe">—</strong></div><div class="metric"><span>Monthly usage used</span><strong id="boltUsed">—</strong></div><div class="metric"><span>Projected balance</span><strong id="boltProjected">—</strong></div><div class="metric"><span>Free daily cap</span><strong id="boltCap">300K/day</strong></div></div><div class="result" id="boltOut" aria-live="polite">Enter your balance and reset date.</div><div class="result-details" id="boltDetails"></div></section>`,
-script:`const BOLTKEY='everyday.bolt-reset.v1';function nextMonthLocal(){const n=new Date();return new Date(n.getFullYear(),n.getMonth()+1,1,0,0,0)}function setDefaults(){if(!$('boltReset').value)$('boltReset').value=localValue(nextMonthLocal())}function renderBolt(){const d=parseLocal($('boltReset').value);if(!d||!Number.isFinite(d.getTime())){$('boltCountdown').textContent='Set reset';$('boltExact').textContent='Use the reset shown in your Bolt account for best accuracy.';return}const ms=d-new Date();$('boltCountdown').textContent=ms>0?fmt(ms):'Check Bolt';$('boltExact').textContent=ms>0?'Tracked reset '+nice(d):'The tracked reset time has passed. Confirm the new date in Bolt.'}function calcBolt(){renderBolt();const d=parseLocal($('boltReset').value),remaining=Math.max(0,Number($('boltRemaining').value)||0),allocation=Math.max(1,Number($('boltAllocation').value)||1),daily=Math.max(0,Number($('boltDaily').value)||0);if(!d||d<=new Date()){$('boltOut').textContent='Choose a future reset date.';return}const days=(d-new Date())/86400000,safe=remaining/Math.max(days,.001),used=Math.min(100,Math.max(0,(allocation-remaining)/allocation*100)),projected=Math.max(0,remaining-daily*days);$('boltSafe').textContent=Math.round(safe).toLocaleString()+'/day';$('boltUsed').textContent=used.toFixed(1)+'%';$('boltProjected').textContent=Math.round(projected).toLocaleString();$('boltCap').textContent=$('boltPlan').value==='free'?'300K/day':'No daily cap';if(daily>safe){const end=new Date(Date.now()+remaining/Math.max(daily,.001)*86400000);$('boltOut').textContent='At your current pace, your tokens run out before reset.';$('boltDetails').textContent='Estimated depletion: '+nice(end)+' · safe pace about '+Math.round(safe).toLocaleString()+' tokens/day.'}else{$('boltOut').textContent='Your entered pace should last until reset.';$('boltDetails').textContent='Projected balance at reset: '+Math.round(projected).toLocaleString()+' tokens.'}localStorage.setItem(BOLTKEY,JSON.stringify({plan:$('boltPlan').value,reset:$('boltReset').value,remaining:$('boltRemaining').value,allocation:$('boltAllocation').value,daily:$('boltDaily').value}))}try{const s=JSON.parse(localStorage.getItem(BOLTKEY)||'{}');if(s.plan)$('boltPlan').value=s.plan;if(s.reset)$('boltReset').value=s.reset;if(s.remaining!=null)$('boltRemaining').value=s.remaining;if(s.allocation)$('boltAllocation').value=s.allocation;if(s.daily!=null)$('boltDaily').value=s.daily}catch{}setDefaults();$('boltPlan').addEventListener('change',()=>{if($('boltPlan').value==='free'){$('boltAllocation').value='1000000';$('boltReset').value=localValue(nextMonthLocal())}renderBolt();calcBolt()});$('boltCalc').addEventListener('click',calcBolt);renderBolt();setInterval(renderBolt,1000);`,
-sections:[['Free vs. paid Bolt token resets',`<p>Bolt documents different reset schedules by plan. Free users receive a fixed monthly allowance that resets on the first of each calendar month. Paid subscribers receive their next token allocation on the subscription renewal date, so the paid reset date is account-specific.</p>`],['The Free plan has two limits',`<p>Bolt currently lists <strong>1 million tokens per month</strong> and a <strong>300,000-token daily usage cap</strong> for Free. Hitting the daily cap can stop work even when the monthly balance still shows tokens remaining. Bolt does not document one universal daily reset clock, so the live account remains the source of truth.</p>`],['Paid rollover changes the planning math',`<p>Paid subscription tokens can roll over for one additional month and remain valid for up to two months, while Free tokens do not roll over. Bolt consumes older rollover buckets first. This calculator focuses on the next allocation reset; check the Bolt subscription page for the age of individual rollover buckets.</p>`]],
-faqs:[['When do Bolt Free tokens reset?','Bolt says Free monthly tokens reset on the first day of each calendar month.'],['When do paid Bolt tokens reset?','Paid subscription token allowances reset on your subscription renewal date.'],['What is the Bolt Free daily limit?','Bolt currently lists a 300,000-token daily usage cap and a 1 million-token monthly allowance for Free.'],['Do paid Bolt tokens roll over?','Current Bolt documentation says paid subscription tokens can roll over for one additional month, remaining valid for up to two months.']]
+intro:'Free tokens reset daily at 00:00 UTC and monthly on the first at 00:00 UTC. Check how many you can use after the next reset. Paid plans follow your renewal time.',
+source:'https://support.bolt.new/account/tokens#free-plan-token-reset',sourceLabel:'Bolt Help Center',
+policy:'Bolt currently documents a 1M monthly token allowance and 300K daily usage cap on Free. Both Free resets use 00:00 UTC, with the monthly reset on the first. A daily refill cannot exceed the remaining monthly allowance. Paid token allowances reset at the account’s renewal date and time, have no daily token cap, and subscription tokens can roll over for one additional month.',
+body:`<section class="calculator-card calculator-wide quota-panel bolt-reset-panel"><div class="countdown-box bolt-countdown"><div id="boltNext" class="muted">Next Bolt refill</div><div class="countdown-big" id="boltCountdown">Set reset</div><div class="result-details" id="boltExact"></div></div><div class="input-row bolt-account-row"><label>Plan type<select id="boltPlan"><option value="free">Free</option><option value="paid">Paid subscription</option></select></label><label>Monthly refill (local time)<input id="boltReset" type="datetime-local"></label></div><div class="input-row bolt-pace-row"><label>Monthly tokens left<input id="boltRemaining" type="number" min="0" step="1" placeholder="650000"></label><label>Monthly allocation<input id="boltAllocation" type="number" min="1" step="1" value="1000000"></label><label>Average tokens/day (optional)<input id="boltDaily" type="number" min="0" step="any" placeholder="120000"></label></div><button class="bolt-calc" type="button" id="boltCalc">Calculate token pace</button><div class="metric-grid bolt-metrics"><div class="metric"><span>Safe daily budget</span><strong id="boltSafe">—</strong></div><div class="metric"><span>Monthly usage</span><strong id="boltUsed">—</strong></div><div class="metric"><span>Projected balance</span><strong id="boltProjected">—</strong></div><div class="metric"><span id="boltCapLabel">Next daily refill</span><strong id="boltCap">Up to 300K</strong></div></div><div class="result bolt-plan-result" id="boltOut" aria-live="polite">Enter the tokens left this month, not just today.</div><div class="result-details bolt-plan-details" id="boltDetails"></div></section>`,
+script:`const BOLTKEY='everyday.bolt-reset.v1',DAY=86400000;
+const freePlan=()=>$('boltPlan').value==='free';
+const nextMonth=now=>new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,1));
+const nextDay=now=>new Date((Math.floor(+now/DAY)+1)*DAY);
+const tokens=n=>n.toLocaleString('en-US');
+const left=$('boltRemaining'),budget=$('boltAllocation'),pace=$('boltDaily'),reset=$('boltReset');
+let observedDay;
+function clearBolt(message){
+  for(const id of ['boltSafe','boltUsed','boltProjected'])$(id).textContent='—';
+  $('boltCap').textContent=freePlan()?'Up to 300K':'No daily cap';
+  $('boltOut').textContent=message;
+  $('boltDetails').textContent='';
+}
+function renderBolt(now=new Date()){
+  const free=freePlan(),day=nextDay(now),month=free?nextMonth(now):parseLocal(reset.value);
+  if(free&&observedDay&&+day!==observedDay){
+    if(nextMonth(new Date(observedDay-1))<=now)left.value='';
+    clearBolt('A reset has passed. Check your balance in Bolt and calculate again.');
+  }
+  observedDay=+day;
+  reset.readOnly=budget.readOnly=free;
+  if(free){reset.value=localValue(month);budget.value='1000000'}
+  const exhausted=free&&left.value!==''&&Number(left.value)===0,both=free&&+day===+month;
+  const target=free&&!exhausted?day:month;
+  $('boltNext').textContent=!free?'Paid refill':both?'Daily and monthly reset':exhausted?'Next monthly refill':'Next daily reset';
+  $('boltCapLabel').textContent=free?'Next daily refill':'Daily limit';
+  const valid=target&&Number.isFinite(+target)&&target>now;
+  $('boltCountdown').textContent=valid?fmt(target-now):'Check Bolt';
+  $('boltExact').textContent=valid?nice(target)+' local'+(free&&target<month?' · Monthly refill: '+nice(month):''):'Enter the next refill time shown in Billing & usage.';
+  if(!free&&!valid&&$('boltSafe').textContent!=='—')clearBolt('Check the next refill in Bolt.');
+}
+function calcBolt(){
+  const now=new Date(),free=freePlan();
+  renderBolt(now);
+  const remaining=Number(left.value),allocation=Number(budget.value),daily=Number(pace.value);
+  const month=free?nextMonth(now):parseLocal(reset.value),day=nextDay(now);
+  if(left.value===''||!Number.isSafeInteger(remaining)||remaining<0||(free&&remaining>1000000))
+    return clearBolt(free?'Enter your remaining monthly tokens (0 to 1,000,000).':'Enter your remaining tokens.');
+  if(!month||!(month>now))return clearBolt('Choose a future reset date.');
+  if(!Number.isSafeInteger(allocation)||allocation<1)return clearBolt('Enter your monthly allocation.');
+  if(pace.validity?.badInput||!Number.isFinite(daily)||daily<0)return clearBolt('Enter a non-negative daily average.');
+  const days=free?Math.ceil((month-now)/DAY):Math.max(1,(month-now)/DAY);
+  const safe=Math.floor(Math.min(free?300000:Infinity,remaining/days));
+  const both=free&&+day===+month,refill=both?300000:Math.min(300000,remaining);
+  $('boltSafe').textContent=tokens(safe)+'/day';
+  $('boltUsed').textContent=remaining>allocation?'Check rollover':((1-remaining/allocation)*100).toFixed(1)+'%';
+  $('boltProjected').textContent=pace.value===''||(free&&daily>300000)?'—':tokens(Math.max(0,Math.floor(remaining-daily*days)));
+  $('boltCap').textContent=free?'Up to '+tokens(refill):'No daily cap';
+  let result=pace.value===''?'Budget up to '+tokens(safe)+' tokens per day.':daily>safe?'This pace exceeds your daily budget.':'Your entered pace fits this budget.';
+  if(!remaining)result=free?'Monthly limit reached. Wait for the first of the month.':'Your balance is empty. Check your renewal in Bolt.';
+  if(free&&remaining&&daily>300000)result='This pace exceeds the 300,000-token daily cap.';
+  $('boltOut').textContent=result;
+  $('boltDetails').textContent=!free?'Estimate before renewal. Check expiring rollover tokens in Bolt.':
+    both?'Both limits reset together at '+nice(month)+' local. The new daily allowance is 300,000.':
+    !remaining?'Daily resets add nothing until '+nice(month)+' local. You can still edit saved files in Code view.':
+    'At most '+tokens(refill)+' tokens at '+nice(day)+' local if you spend no more today. Budget includes today; check today’s remaining cap in Bolt.';
+  try{localStorage.setItem(BOLTKEY,JSON.stringify({plan:$('boltPlan').value,reset:reset.value,remaining:left.value,allocation:budget.value,daily:pace.value,until:+(free?day:month)}))}catch{}
+}
+let restoredBolt=false;
+try{
+  const s=JSON.parse(localStorage.getItem(BOLTKEY)||'{}');
+  if(s.plan==='free'||s.plan==='paid'){
+    $('boltPlan').value=s.plan;
+    if(!freePlan()){reset.value=s.reset||'';budget.value=s.allocation||''}
+    pace.value=s.daily??'';
+    if(s.until>Date.now()&&s.remaining!=null){left.value=s.remaining;restoredBolt=true}
+  }
+}catch{}
+$('boltPlan').addEventListener('change',()=>{
+  reset.value=budget.value=left.value=pace.value='';
+  clearBolt(freePlan()?'Enter the tokens left this month.':'Enter your balance, monthly allocation and next refill time.');
+  renderBolt();
+});
+for(const input of [reset,left,budget,pace])input.addEventListener('input',()=>{
+  clearBolt('Calculate to update your budget.');
+  renderBolt();
+});
+$('boltCalc').addEventListener('click',calcBolt);
+renderBolt();
+if(restoredBolt)calcBolt();
+setInterval(renderBolt,1000);`,
+sections:[['Free vs. paid Bolt token resets',`<p>Bolt documents different reset schedules by plan. Free daily tokens reset at <strong>00:00 UTC</strong>. The Free monthly limit resets on the first at <strong>00:00 UTC</strong> (08:00 in Beijing). For paid plans, enter the time shown in Bolt’s Billing &amp; usage settings.</p>`],['The Free plan has two limits',`<p>Bolt currently lists <strong>1 million tokens per month</strong> and a <strong>300,000-token daily usage cap</strong> for Free. Hitting the daily cap can stop work even when the monthly balance still shows tokens remaining. If you’ve spent 900,000 tokens this month, only 100,000 can refresh tomorrow, assuming you spend no more today. At zero, only a new month restores your balance. When tomorrow is the first, both limits reset together: the daily allowance starts at 300,000. The Free budget divides the monthly balance across UTC days left, including today, and caps each day at 300,000.</p>`],['Ran out of tokens mid-build?',`<p>Open the project and check what was saved before asking the agent to resume. Do not assume the interrupted AI step finished. You can still edit saved files in Code view without using AI tokens, or <a href="https://support.bolt.new/managing-projects/rollback-backup#download-a-local-copy-of-your-project">download a ZIP on desktop</a>. Resume the AI step after your allowance refills.</p>`],['Paid rollover changes the planning math',`<p>Paid subscription tokens can roll over for one additional month and remain valid for up to two months, while Free tokens do not roll over. This calculator focuses on the next allocation reset; check the Bolt subscription page for the age of individual rollover buckets.</p>`]],
+faqs:[['When do Bolt Free tokens reset?','Free daily tokens reset at 00:00 UTC. The monthly limit resets on the first at 00:00 UTC. The daily refill is capped by the remaining monthly balance.'],['When do paid Bolt tokens reset?','Paid subscription tokens reset at the time your billing period renews, not necessarily at midnight.'],['What is the Bolt Free daily limit?','Bolt currently lists a 300,000-token daily usage cap and a 1 million-token monthly allowance for Free.'],['Do paid Bolt tokens roll over?','Current Bolt documentation says paid subscription tokens can roll over for one additional month, remaining valid for up to two months.']]
 }
 ];
 
