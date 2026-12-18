@@ -4,12 +4,16 @@ import { fileURLToPath } from 'url';
 
 // Single-source sitemap: walks the final dist/ and emits every public page.
 // Replaces the per-generator string-append sitemap logic. Phone-surface pages
-// get lastmod from the evidence packet's checkedAt; other pages omit lastmod.
+// get lastmod from the evidence packet's checkedAt. Material page updates
+// may have a verified date; never derive lastmod from the build time.
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const SITE = 'https://aineedhelpfromotherai.com';
 const GUIDE = '/tools/phone-number-survival-guide/';
+const materialUpdateDates = new Map([
+  ['/tools/bolt-tokens-reset/', '2026-12-16'], // #545: reset timing and interrupted-build recovery.
+]);
 
 const dataPath = join(root, 'tools', 'phone-number-lifecycle-mvp', 'global-directory.json');
 const checkedAt = existsSync(dataPath) ? JSON.parse(readFileSync(dataPath, 'utf8')).checkedAt : null;
@@ -58,7 +62,8 @@ function priority(url) {
 urls.sort((a, b) => a.localeCompare(b));
 const entries = urls.map((url) => {
   const isPhone = url.startsWith(GUIDE);
-  const lastmod = isPhone && checkedAt ? `\n    <lastmod>${checkedAt}</lastmod>` : '';
+  const changedAt = isPhone ? checkedAt : materialUpdateDates.get(url);
+  const lastmod = changedAt ? `\n    <lastmod>${changedAt}</lastmod>` : '';
   return `  <url>\n    <loc>${SITE}${url}</loc>${lastmod}\n    <changefreq>${isPhone ? 'weekly' : 'monthly'}</changefreq>\n    <priority>${priority(url)}</priority>\n  </url>`;
 }).join('\n');
 
