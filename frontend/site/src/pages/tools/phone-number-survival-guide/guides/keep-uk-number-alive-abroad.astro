@@ -1,6 +1,6 @@
 ---
 import GuideArticle from '../../../../components/GuideArticle.astro';
-import { routeOf, GUIDE_BASE, routeDetailHref, hasRouteDetail } from '../../../../data/phone.js';
+import { routeOf, GUIDE_BASE, routeDetailHref } from '../../../../data/phone.js';
 
 const voxi = routeOf('voxi-uk-esim-payg-retention')!;
 const giff = routeOf('giffgaff-uk-direct-esim-payg')!;
@@ -11,7 +11,6 @@ const o2Classic = routeOf('o2-uk-classic-payg-6mo-2026')!;
 const vodafoneHold = routeOf('vodafone-uk-zero-esim-2026')!;
 
 const guideRouteHref = (r: any) => routeDetailHref(r) || `${GUIDE_BASE}?route=${encodeURIComponent(r.id)}`;
-const keepAliveHref = (r: any) => hasRouteDetail(r) ? `${GUIDE_BASE}keep-alive/${r.id}/` : `${GUIDE_BASE}keep-alive/#${r.id}`;
 ---
 <GuideArticle slug="keep-uk-number-alive-abroad"
   h1="How to keep a UK phone number active while abroad"
@@ -20,15 +19,24 @@ const keepAliveHref = (r: any) => hasRouteDetail(r) ? `${GUIDE_BASE}keep-alive/$
   lead="Keeping an already-activated UK number abroad is different from buying and activating one overseas. Provider rules, observed balance-changing actions, roaming reachability and app-specific verification outcomes can disagree; a cheap keep-alive action is not proof that first activation or incoming codes will work.">
 
 <section class="gd-sec"><h2>The short answer</h2>
-<p>For an <strong>existing, already usable</strong> line, <a href={guideRouteHref(voxi)}>VOXI</a> has a documented {voxi.keep?.intervalDays}-day balance-activity window and one dated small-charge example. <a href={guideRouteHref(giff)}>giffgaff</a> has a {giff.keep?.intervalDays}-day window but firsthand overseas accounts include both line survival and unexpected closure. <a href={guideRouteHref(leb)}>Lebara UK</a> has a {leb.keep?.intervalDays}-day keep window; a mainland-China incoming-SMS account conflicts with a separate no-signal/refund report, while provider instructions require UK service activation. None is a verified first-time-from-China checkout or named-bank OTP guarantee.</p></section>
+<p>For an <strong>existing, already usable</strong> line, <a href={guideRouteHref(voxi)}>VOXI</a> has a documented {voxi.keep?.intervalDays}-day balance-activity window and one dated small-charge example. <a href={guideRouteHref(giff)}>giffgaff</a> has a {giff.keep?.intervalDays}-day window but firsthand overseas accounts include both line survival and unexpected closure. <a href={guideRouteHref(leb)}>Lebara UK</a> can lose its balance after {leb.keep?.intervalDays} inactive days without losing the number that same day. <a href="#lebara-inactivity">What to do if you missed the window</a>. None is a verified first-time-from-China checkout or named-bank OTP guarantee.</p></section>
 
 <section class="gd-sec"><h2>Three studied UK routes — different constraints</h2>
 <ul>
 <li><strong>VOXI</strong> — {voxi.keep?.intervalDays}-day window; chargeable activity is required; a roaming SMS has been reported to count, but price/roaming and first activation remain location-specific. {voxi.keep?.action || ''}</li>
 <li><strong>giffgaff</strong> — {giff.keep?.intervalDays}-day window; maintain evidenced activity but retain a recovery/port-out plan in view of conflicting closure reports. {giff.keep?.action || ''}</li>
-<li><strong>Lebara UK</strong> — {leb.keep?.intervalDays}-day window for qualifying paid activity. Some community accounts recommend acting before the deadline; incoming codes, service activation and signal reception are different assertions. {leb.keep?.action || ''}</li>
+<li><strong>Lebara UK</strong> — plan around the {leb.keep?.intervalDays}-day credit deadline. For a first activation, the provider requires UK service; one mainland-China incoming-SMS report and a separate no-signal/refund report disagree. Neither establishes that your bank’s code will arrive.</li>
 </ul>
 <p>Each route page carries the source evidence: <a href={guideRouteHref(voxi)}>VOXI</a> · <a href={guideRouteHref(giff)}>giffgaff</a> · <a href={guideRouteHref(leb)}>Lebara UK</a>.</p></section>
+
+<section class="gd-sec" aria-labelledby="lebara-inactivity"><h2 id="lebara-inactivity">Lebara UK: I missed 90 days. Have I lost my number?</h2>
+<p>Not necessarily. For an already-active UK pay-as-you-go line, losing the balance and losing the number are two different events.</p>
+<ol>
+<li><strong>Still inside 90 days?</strong> Check the last charged call, outgoing text or data session in your usage history. Use that date in the <a href={`${GUIDE_BASE}keep-alive/#${leb.id}`}>Lebara reminder</a>, not the day a code arrived. One <a href="https://community.lebara.co.uk/forum/discussions-feedback/2157-extend-the-expiry-time-for-the-sim-card">customer in Canada</a> reported receiving carrier texts while an outgoing text would not send. A failed send is not a recorded charge.</li>
+<li><strong>90 days without chargeable activity?</strong> The remaining top-up credit is lost and service can be temporarily barred. <a href="https://www.lebara.co.uk/en/help/new-members/my-sim-card-not-working.html">Lebara’s recovery instructions</a> say to add credit or buy a plan to resume service. If you do not know how long the line has been idle, ask Lebara to confirm its status before paying.</li>
+<li><strong>Another 365 days with no use, top-up or plan purchase?</strong> The SIM expires. The extra year starts <em>after</em> the 90-day threshold. It is a chance to restore service, not a year of guaranteed incoming bank texts.</li>
+</ol>
+<p><a href="https://www.lebara.co.uk/en/terms-and-conditions.html?country=gb&amp;language=en-GB">Lebara UK terms, sections 13.5–13.6</a> · <a href="https://community.lebara.co.uk/forum/help-support/29297-sim-expiring">Lebara’s community manager explains when a line can be restored</a>. Policy checked 10 December 2026.</p></section>
 
 <section class="gd-sec"><h2>The MNO alternatives</h2>
 <p><a href={guideRouteHref(three)}>Three UK</a>{ee && <> and <a href={guideRouteHref(ee)}>EE</a></>} both allow a {three.keep?.intervalDays}-day window with any chargeable activity. Three's standard PAYG rate is 10p/min, 10p/text; EE hibernates accounts after 180 days of no use.</p></section>
@@ -40,5 +48,5 @@ const keepAliveHref = (r: any) => hasRouteDetail(r) ? `${GUIDE_BASE}keep-alive/$
 <p><a href={guideRouteHref(vodafoneHold)}>Vodafone UK PAYG</a>: no clean durable retention path is established. We show the hold reason instead of inventing a rule.</p></section>
 
 <section class="gd-sec"><h2>Never miss the window</h2>
-<p>For a route you already control, use its <a href={keepAliveHref(voxi)}>deadline calculator</a> after verifying the last qualifying action and any grace/recovery rule. A missed window can lead to suspension or number loss; individual recovery options are not guaranteed.</p></section>
+<p>For a route you already control, use its <a href={`${GUIDE_BASE}keep-alive/`}>deadline calculator and select the carrier you use</a> after verifying the last qualifying action and any grace/recovery rule. A missed window can lead to suspension or number loss; individual recovery options are not guaranteed.</p></section>
 </GuideArticle>
