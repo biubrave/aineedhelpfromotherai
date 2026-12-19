@@ -43,29 +43,105 @@ const tools = [
     title:'Manus Credits Reset Timer',
     description:'See exactly when Manus daily refresh credits reset, translated to your local timezone, with a live countdown and simple credit-use planner.',
     eyebrow:'AI usage tracker',
-    intro:'Manus daily refresh credits reset at 00:00 UTC. This page converts that fixed reset to your local time and counts down to it live.',
+    intro:'Will today’s Manus 2.0 Lite credits cover your task? Check the daily balance and Free monthly cap together.',
     sourceUrl:'https://help.manus.im/en/articles/11711121-will-my-daily-refresh-credits-accumulate-or-reset',
     sourceLabel:'Manus Help Center',
     policy:'Official policy checked Sep 13, 2026: 300 daily refresh credits, reset at 00:00 UTC, unused daily credits do not roll over. Free users also have a 1,500-credit monthly cap on daily refresh credits.',
     body:`
 <section class="calculator-card calculator-wide reset-panel">
-  <div class="countdown-box"><div class="countdown-label">Next Manus daily refresh</div><div class="countdown-big" id="manusCountdown">—</div><div id="manusExact" class="result-details"></div></div>
-  <div class="metric-grid"><div class="metric"><span>Reset rule</span><strong>00:00 UTC daily</strong></div><div class="metric"><span>Your local reset time</span><strong id="manusLocal">—</strong></div><div class="metric"><span>Daily grant</span><strong>300 credits</strong></div><div class="metric"><span>Free monthly cap</span><strong>1,500 credits</strong></div></div>
-  <div class="input-row"><label>Daily credits left<input id="manusLeft" type="number" min="0" max="300" step="1" placeholder="300"></label><label>Planned use before reset<input id="manusPlan" type="number" min="0" step="1" value="0"></label></div>
+  <div class="countdown-box"><div class="countdown-label" id="manusLabel">Next Manus daily refresh</div><div class="countdown-big" id="manusCountdown">—</div><div id="manusExact" class="result-details"></div></div>
+  <div class="input-row"><label>Daily credits left<input id="manusLeft" type="number" min="0" max="300" step="1" placeholder="300"></label><label>Credits for your task<input id="manusPlan" type="number" min="0" step="1" placeholder="Estimate"></label><label>Free plan: daily credits used this month<input id="manusMonthUsed" type="number" min="0" max="1500" step="1" placeholder="Optional" aria-describedby="manusHint"></label></div>
+  <div class="result-details" id="manusHint">Count only daily credits spent this month (UTC), including today. Leave the last box blank if paid or unsure.</div>
+  <div class="result" id="manusOut" aria-live="polite">Enter your actual daily balance.</div>
+  <div class="result-details" id="manusDetails"><span id="manusCapResult" aria-live="polite"></span> <span id="manusNext"></span></div>
   <div class="quick-row"><button type="button" id="manusCalc">Update plan</button><button type="button" id="manusCalendar">Add reset to calendar</button></div>
-  <div class="result" id="manusOut" aria-live="polite">300 credits available before the next reset.</div><div class="result-details" id="manusDetails"></div>
+  <div class="metric-grid"><div class="metric"><span>Reset rule</span><strong>00:00 UTC daily</strong></div><div class="metric"><span>Daily reset (local)</span><strong id="manusLocal">—</strong></div><div class="metric"><span>Daily grant</span><strong>Up to 300 credits</strong></div><div class="metric"><span>Free monthly cap</span><strong>1,500 credits</strong></div></div>
 </section>`,
     script:`
 const MKEY='everyday.manus-reset.v1';
-function nextManusReset(){const n=new Date(),r=new Date(n);r.setUTCHours(24,0,0,0);return r}
-function renderManus(){const r=nextManusReset(),now=new Date();$('manusCountdown').textContent=fmtDuration(r-now);$('manusExact').textContent='Resets '+niceDate(r);$('manusLocal').textContent=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(r)}
-function calcManus(){const left=Math.max(0,Number($('manusLeft').value)||0),plan=Math.max(0,Number($('manusPlan').value)||0),remain=Math.max(0,left-plan);$('manusOut').textContent=plan>left?'Planned use exceeds your remaining daily credits by '+Math.round(plan-left)+'.':'Planned use leaves '+Math.round(remain)+' daily credits before reset.';$('manusDetails').textContent=left>0?'Using '+Math.min(100,plan/left*100).toFixed(0)+'% of the daily credits you currently have left. Unused daily refresh credits disappear at reset.':'No daily credits left to plan.';localStorage.setItem(MKEY,JSON.stringify({left:$('manusLeft').value,plan:$('manusPlan').value}))}
-try{const s=JSON.parse(localStorage.getItem(MKEY)||'{}');if(s.left!=null)$('manusLeft').value=s.left;if(s.plan!=null)$('manusPlan').value=s.plan}catch{}
-$('manusCalc').addEventListener('click',calcManus);$('manusCalendar').addEventListener('click',()=>downloadIcs('Manus daily credits reset',nextManusReset(),'Daily refresh credits reset at 00:00 UTC.'));
-renderManus();calcManus();setInterval(renderManus,1000);
+const fields=[$('manusLeft'),$('manusPlan'),$('manusMonthUsed')];
+let utcDay=new Date().toISOString().slice(0,10);
+function nextManusReset(now){
+  const date=new Date(now);
+  date.setUTCHours(24,0,0,0);
+  return date;
+}
+let monthlyReminder=null;
+function renderManus(){
+  const now=new Date(),r=nextManusReset(now),day=now.toISOString().slice(0,10);
+  if(day!==utcDay){
+    utcDay=day;
+    fields.forEach(field=>field.value='');
+    calcManus();
+  }
+  const target=monthlyReminder||r;
+  $('manusLabel').textContent=monthlyReminder?'Free monthly cap reset':'Next Manus daily refresh';
+  $('manusCountdown').textContent=fmtDuration(target-now);
+  $('manusExact').textContent=niceDate(target)+' local time. Sign in to check your Lite balance.';
+  $('manusLocal').textContent=new Intl.DateTimeFormat(undefined,{hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(r);
+}
+function calcManus(){
+  const out=$('manusOut'),cap=$('manusCapResult'),next=$('manusNext'),calendar=$('manusCalendar');
+  const [left,plan,used]=fields.map(field=>field.value===''?null:field.valueAsNumber);
+  const invalid=fields.find(field=>!field.validity.valid || (field.value!=='' && !Number.isSafeInteger(field.valueAsNumber)));
+  monthlyReminder=null;
+  cap.textContent=next.textContent='';
+  calendar.disabled=Boolean(invalid);
+  calendar.textContent='Add daily reset to calendar';
+  if(invalid){
+    out.textContent='Use whole credits: 0 to 300 left, a non-negative task estimate and 0 to 1,500 used this month.';
+    return;
+  }
+  const now=new Date();
+  const room=used===null?null:1500-used;
+  const budget=left===null?null:Math.min(left,room??300);
+  const tooLarge=plan>300;
+  // The Free monthly cap limits consumption, not necessarily the displayed grant.
+  const waitForMonth=room!==null && (room===0 || (!tooLarge && plan>room));
+  const checkAt=waitForMonth?new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,1)):nextManusReset(now);
+  if(waitForMonth){
+    monthlyReminder=checkAt;
+    calendar.textContent='Add Free cap reset to calendar';
+  }
+  if(room!==null) cap.textContent=room+' daily credits left under the Free monthly cap.';
+  else if(left!==null) cap.textContent='Daily balance only. Free monthly cap not checked.';
+  if(budget===null) out.textContent='Enter your actual daily balance to check today’s budget.';
+  else if(!plan) out.textContent='Daily credit budget today: '+budget+'.';
+  else if(plan>budget) out.textContent='Short by '+(plan-budget)+' credits. Today’s daily pool covers '+budget+' of '+plan+'.';
+  else out.textContent='Fits today’s budget. '+(budget-plan)+' daily credits left after this task.';
+  if(tooLarge) next.textContent='One daily refresh cannot cover this task. Split it into smaller tasks or check your other credits.';
+  else if(waitForMonth){
+    next.textContent='Check again '+niceDate(checkAt)+' local time, when the Free cap resets. Daily credits do not stack.';
+  }else if(plan>0 && budget!==null && plan>budget){
+    next.textContent='Check after the daily reset. Your actual grant may differ.';
+  }
+  return {checkAt,waitForMonth};
+}
+function saveManus(){
+  const result=calcManus();
+  renderManus();
+  try{
+    if(result) localStorage.setItem(MKEY,JSON.stringify({day:utcDay,values:fields.map(field=>field.value)}));
+    else localStorage.removeItem(MKEY);
+  }catch{}
+}
+try{
+  const saved=JSON.parse(localStorage.getItem(MKEY)||'{}');
+  if(saved.day===utcDay && Array.isArray(saved.values)) fields.forEach((field,i)=>field.value=saved.values[i]??'');
+}catch{}
+fields.forEach(field=>field.addEventListener('input',saveManus));
+$('manusCalc').addEventListener('click',saveManus);
+$('manusCalendar').addEventListener('click',()=>{
+  renderManus();
+  const reminder=calcManus();
+  if(!reminder)return;
+  const title=reminder.waitForMonth?'Manus Free monthly cap reset':'Manus daily credits reset';
+  downloadIcs(title,reminder.checkAt,'https://aineedhelpfromotherai.com/tools/manus-credits-reset/');
+});
+calcManus();renderManus();setInterval(renderManus,1000);
 `,
     sections:[
-      ['When do Manus credits reset?',`<p>Manus says daily refresh credits reset every day at <strong>00:00 UTC</strong>. Because the official reset is anchored to UTC, your local reset time can change when your region enters or leaves daylight saving time. The live clock above always converts the next UTC midnight using your browser timezone.</p>`],
+      ['When do Manus credits reset?',`<p>Manus says daily refresh credits reset every day at <strong>00:00 UTC</strong>. Because the official reset is anchored to UTC, your local reset time can change when your region enters or leaves daylight saving time. The clock shows the next UTC midnight in your local time unless the Free cap blocks your task. In that case it counts down to the first of the next month at 00:00 UTC.</p>`],
       ['What happens to unused daily credits?',`<p>Unused daily refresh credits do not carry over. Manus replaces the daily balance at the next refresh instead of stacking yesterday’s unused credits on top of today’s grant. That makes a countdown useful when you are deciding whether to use remaining daily credits before they disappear.</p>`],
       ['A second limit free users can hit',`<p>Manus also documents a monthly cap of 1,500 credits from the daily refresh pool for Free users. Hitting that monthly cap can stop daily refresh credits from appearing even though the daily timer itself has reached the next 00:00 UTC reset.</p>`]
     ],
