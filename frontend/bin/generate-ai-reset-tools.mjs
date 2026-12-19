@@ -116,16 +116,16 @@ renderReplit();if($('replitReset').value)calcReplit();setInterval(renderReplit,1
   },
   {
     slug:'cursor-usage-reset',
-    title:'Cursor Usage Reset Calculator',
-    description:'Track when Cursor monthly included usage resets, save the next billing-cycle reset locally, and calculate a safe remaining usage pace.',
+    title:'Cursor (Grok Build) Usage Reset Calculator',
+    description:'Check whether your Cursor or Grok Build usage resets weekly or monthly. Use one meter to estimate how many similar tasks fit before your next reset.',
     eyebrow:'AI usage tracker',
-    intro:'Cursor says included usage resets monthly with your billing cycle. Copy the reset date from Cursor’s Spending tab and this page keeps the countdown for you.',
-    sourceUrl:'https://prod.cursor.com/help/models-and-usage/usage-limits',
-    sourceLabel:'Cursor Docs',
-    policy:'Official docs checked Sep 13, 2026: included usage resets monthly with the billing cycle, unused included usage does not roll over, and the reset date is shown in the Spending tab.',
+    intro:'Billed monthly but out of usage this week? The X Subscription refreshes weekly. Legacy Cursor plans refresh monthly. Use the reset and percentage from one pool, never a combined total.',
+    sourceUrl:'https://docs.grok.com/build/agents-window/help/models-and-usage/usage-limits',
+    sourceLabel:'Grok Build usage and limits',
+    policy:'The <a href="https://forum.cursor.com/t/cursor-is-now-grok-build/179623">Cursor desktop app is now Grok Build</a>. The name alone does not tell you which plan you have. Even Ultra exists in both plan families. See <a href="https://docs.grok.com/build/agents-window/models-and-pricing">Cursor models &amp; pricing</a> under the new name.',
     body:`
 <section class="calculator-card calculator-wide reset-panel">
-  <div class="countdown-box"><div class="countdown-label">Tracked Cursor billing-cycle reset</div><div class="countdown-big" id="cursorCountdown">Set a reset</div><div id="cursorExact" class="result-details">Copy the date shown in Cursor Spending.</div></div>
+  <div class="countdown-box"><div class="countdown-label">Tracked Cursor usage reset</div><div class="countdown-big" id="cursorCountdown">Set a reset</div><div id="cursorExact" class="result-details">Copy the date shown in your dashboard.</div></div>
   <div class="input-row"><label>Next reset date and time<input id="cursorReset" type="datetime-local"></label><label>Included usage used (%)<input id="cursorUsed" type="number" min="0" max="100" step="1" placeholder="70"></label></div>
   <div class="quick-row"><button type="button" id="cursorSave">Track this reset</button><button type="button" id="cursorCalendar">Add to calendar</button><button type="button" id="cursorClear">Clear saved data</button></div>
   <div class="result" id="cursorOut" aria-live="polite">No reset anchored yet.</div><div class="result-details" id="cursorDetails"></div>
@@ -133,22 +133,22 @@ renderReplit();if($('replitReset').value)calcReplit();setInterval(renderReplit,1
     script:`
 const CKEY='everyday.cursor-reset.v1';
 function saveCursor(){localStorage.setItem(CKEY,JSON.stringify({reset:$('cursorReset').value,used:$('cursorUsed').value}))}
-function renderCursor(){const d=parseLocal($('cursorReset').value);if(!d||!Number.isFinite(d.getTime())){$('cursorCountdown').textContent='Set a reset';$('cursorExact').textContent='Copy the date shown in Cursor Spending.';return}const ms=d-new Date();$('cursorCountdown').textContent=ms>0?fmtDuration(ms):'Check Cursor';$('cursorExact').textContent=ms>0?'Tracked reset '+niceDate(d):'The saved billing-cycle reset has passed. Copy the new date from Cursor Spending.'}
+function renderCursor(){const d=parseLocal($('cursorReset').value);if(!d||!Number.isFinite(d.getTime())){$('cursorCountdown').textContent='Set a reset';$('cursorExact').textContent='Copy the date shown in your dashboard.';return}const ms=d-new Date();$('cursorCountdown').textContent=ms>0?fmtDuration(ms):'Check Cursor';$('cursorExact').textContent=ms>0?'Tracked reset '+niceDate(d):'The saved usage reset has passed. Copy the new date from your dashboard.'}
 function calcCursor(){renderCursor();const d=parseLocal($('cursorReset').value),used=Math.min(100,Math.max(0,Number($('cursorUsed').value)||0));if(!d||d<=new Date()){$('cursorOut').textContent='Set a future reset time first.';$('cursorDetails').textContent='';return}const days=(d-new Date())/86400000,remaining=100-used,budget=remaining/Math.max(days,.01);$('cursorOut').textContent=remaining.toFixed(0)+'% of your entered included usage remains.';$('cursorDetails').textContent='Even-pace budget: about '+budget.toFixed(1)+' percentage points per day for the next '+days.toFixed(1)+' days. Cursor remains the source of truth for your actual usage.';saveCursor()}
 try{const s=JSON.parse(localStorage.getItem(CKEY)||'{}');if(s.reset)$('cursorReset').value=s.reset;if(s.used!=null)$('cursorUsed').value=s.used}catch{}
-$('cursorSave').addEventListener('click',calcCursor);$('cursorCalendar').addEventListener('click',()=>{const d=parseLocal($('cursorReset').value);if(d)downloadIcs('Cursor usage reset',d,'Cursor included usage resets with the billing cycle. Confirm the live date in Cursor Spending.')});$('cursorClear').addEventListener('click',()=>{localStorage.removeItem(CKEY);$('cursorReset').value='';$('cursorUsed').value='';$('cursorOut').textContent='Saved data cleared.';$('cursorDetails').textContent='';renderCursor()});
+$('cursorSave').addEventListener('click',calcCursor);$('cursorCalendar').addEventListener('click',()=>{const d=parseLocal($('cursorReset').value);if(d)downloadIcs('Cursor usage reset',d,'Confirm the reset for this pool in your dashboard.')});$('cursorClear').addEventListener('click',()=>{localStorage.removeItem(CKEY);$('cursorReset').value='';$('cursorUsed').value='';$('cursorOut').textContent='Saved data cleared.';$('cursorDetails').textContent='';renderCursor()});
 renderCursor();if($('cursorReset').value)calcCursor();setInterval(renderCursor,1000);
 `,
     sections:[
-      ['When does Cursor usage reset?',`<p>Cursor’s current documentation says included usage resets <strong>monthly with your billing cycle</strong>. It is not a universal first-of-the-month reset. Your account’s reset date is shown in the Spending tab.</p>`],
-      ['Does unused Cursor usage roll over?',`<p>Cursor says unused included usage does not roll over to the next billing cycle. If you have a meaningful amount left near the reset date, the pace calculation above can help you decide how quickly you can use the remainder without exhausting it too early.</p>`],
-      ['Why enter the exact reset shown in Cursor?',`<p>Billing systems can have account-specific timestamps, plan changes and edge cases. Rather than invent a universal reset hour, this calculator lets Cursor remain the source of truth and turns the date it shows you into a persistent local countdown.</p>`]
+      ['When does Cursor usage reset?', `<p><strong>The X Subscription:</strong> Open <a href="https://grok.com/dashboard/usage">Usage</a> for the next weekly reset. Paid plans have one weekly Cursor-model pool shared with Grok Bot and the Grok apps. This is the first-party allowance. Third-party models use prepaid credit on eligible plans, not this weekly pool.</p><p><strong>Legacy Cursor:</strong> Open <a href="https://grok.com/dashboard/billing">Billing</a> for your monthly reset. On <a href="https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans">legacy plans</a>, Pro, Pro+, Ultra and Teams have two monthly pools: Cursor Models and Other Models. Hobby and Start do not include Other Models. Legacy team members reset together on the team cycle.</p>`],
+      ['Why do Grok Models and Cursor Models show the same usage?', `<p>On a legacy plan, <strong>Grok Models</strong> on the web and <strong>Cursor Models</strong> in the desktop app can be the same pool. <a href="https://forum.cursor.com/t/other-models-pool-disappeared-from-usage-dashboard/180348">Support confirmed the labels</a>. Use either reading, not their sum. If you only see a combined percentage, check the desktop app for a separate reading before estimating tasks.</p>`]
     ],
     faqs:[
-      ['Does Cursor usage reset daily?','Current Cursor documentation says included usage resets monthly with the billing cycle, not daily.'],
-      ['When is my Cursor reset date?','Open Cursor’s Spending tab. Cursor says the reset date for your account is shown there.'],
-      ['Does unused Cursor usage carry over?','No. Cursor says unused included usage does not roll over to the next billing cycle.'],
-      ['Can this calculator see my Cursor usage?','No. It only uses the reset date and optional usage percentage you enter locally.']
+      ['Does Cursor usage reset daily?', 'No. Check the weekly reset on The X Subscription or the monthly reset on a legacy plan. Your invoice date alone is not enough.'],
+      ['Does the weekly pool reset at midnight?', 'The weekly window is account-specific and rolling. Do not assume midnight. If your account shows only a date, select “Only a date, no time” above. The calculator will show a range instead of inventing an hour.'],
+      ['Does unused Cursor usage carry over?', 'No. Unused included usage does not roll over to the next reset window. Prepaid credit is separate and does not reset with the weekly pool.'],
+      ['What happens if I hit a Cursor usage or spend limit?', 'You can wait for your reset. On The X Subscription, prepaid top-ups let you continue at extra cost. On supported legacy plans, check whether on-demand usage is enabled and whether a spending cap applies.'],
+      ['Can this calculator see my Cursor usage?', 'No. It uses only the date, usage percentage and optional task estimate you enter. Task costs can vary.']
     ]
   },
   {
