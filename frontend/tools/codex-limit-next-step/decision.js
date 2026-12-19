@@ -11,16 +11,34 @@
   const copy=(title,why,notes=[],url=usage,link='Open Codex usage settings',time='')=>({title,why,notes,url,link,time});
   const prompt=()=>copy('Start with the message.','A weekly cap, a model restriction and a missing purchase have different remedies.');
   const laterReset=times=>times.length?Math.max(...times):null;
+  const restore='An instant reset restores weekly usage right away, plus the 5-hour window if your plan has one. It moves your allowance forward without adding credits.';
+  const schedule='The next weekly reset is 7 days after your first Work or Codex request following the reset, not necessarily 7 days after payment.';
+  function paidDate(now){
+    const first=stamp('first-request'), shown=stamp('shown-reset');
+    const result=(title,why,time='')=>copy(title,why,[restore,'If a completed reset didn’t apply, refresh Usage on the charged account. Contact Support rather than paying twice.'],help('20001507'),'Check the paid reset rules',time);
+    if(first===null)return result('Don’t count from checkout.',schedule+' Without that request time, use the account meter instead of guessing a date.');
+    if(first>now)return result('Check the first request time.','It’s in the future. Enter a request you already made after the reset, or leave it blank.');
+    const next=first+7*24*60*60*1000;
+    if(next<=now)return result('That first week has passed.','Use the current Usage meter. An older purchase can’t tell us when a later period started.');
+    const estimate='Estimated weekly reset: '+format(next)+'.';
+    if(new Date(first).getTimezoneOffset()!==new Date(next).getTimezoneOffset())
+      return result('Check the clock change in Usage.','Your time zone changes offset during this week. This estimate uses 168 elapsed hours; trust the meter for the local time.',estimate);
+    if(shown===null)return result('Your first request starts the week.',schedule,estimate);
+    const delta=Math.round((shown-next)/60000);
+    if(!delta)return result('The dates match to the minute.',schedule,estimate);
+    return result('The meter shows '+minutes(Math.abs(delta))+(delta<0?' earlier.':' later.'),'Check the time zone and the first request in either Work or Codex, not the receipt. Use the displayed reset to plan. A difference alone doesn’t mean the payment failed.',estimate);
+  }
   function decide(now){
     const k=$('block').value;
     if(!k)return prompt();
+    if(k==='paid')return paidDate(now);
     if(k==='service')return copy('Check service status before changing your plan.','A temporary service error is not evidence of an exhausted allowance. Check for a Codex incident, then retry after service recovers.',['If the failure persists without an incident, contact Support. Don’t pay for a reset to troubleshoot a server error.'],'https://status.openai.com/','Check OpenAI service status');
     if(k==='api')return copy('Check the API error, not your ChatGPT plan.','API-key billing and rate limits are separate from personal Codex usage. Check whether the error names request rate or billing quota.',['For a rate limit, follow the indicated retry time. For billing quota, inspect the API organization and project limits.','Buying ChatGPT credits or a Work reset is not an API fix.'],'https://developers.openai.com/api/docs/guides/error-codes/','Read the API error guide');
     if(k==='model')return copy('Check access to that specific model or feature.','Use a different model or surface only if your current account offers it and it can do this task. A general usage reset does not grant missing access.',['Check the account and workspace. Local Codex access is not proof that Codex Cloud or every model is included.','Do not buy credits or upgrade on the assumption that a specific restriction will disappear.'],help('11369540'),'Check Codex plan and feature access');
     if(k==='unknown')return copy('Identify the meter before spending.','Open Usage on the same account and workspace; compare the warning with each displayed meter. In the CLI, /status can help identify the active account limits.',['If no reset is shown, its time is unknown. Don’t substitute midnight or the start of the week.','If it names an API key, a particular model, or says service unavailable, choose that situation instead.']);
     if(k==='purchase'){
       const p=$('purchase').value, common=['Check the account and workspace that were charged. Do not make another purchase to test.'];
-      if(p==='reset') return copy('Check the completed reset. Don’t buy it twice.','Reopen Usage on the charged account. A completed instant reset should restore the applicable plan windows; it does not add credits. If the meter still has not changed, contact Support.',common.concat('Give Support the purchase time, receipt reference and which meter stayed blocked. Do not submit them here.'),help('20001507'),'Open the official reset troubleshooting steps');
+      if(p==='reset') return copy('Check the completed reset. Don’t buy it twice.',restore+' Reopen Usage on the charged account. If the meter still has not changed, contact Support.',common.concat(schedule,'Give Support the purchase time, receipt reference and which meter stayed blocked. Do not submit them here.'),help('20001507'),'Open the official reset troubleshooting steps');
       if(p==='credits')return copy('Reconcile the credit balance, not the reset clock.','A credit purchase does not restart a usage window. Compare the receipt, current credit balance and usage history for the same account and period.',common.concat('A prior negative balance can absorb part of a purchase. If the paid amount still doesn’t reconcile, contact Support with the receipt reference.'),help('12642688'),'Check how credits and balances work');
       if(p==='upgrade')return copy('Check the entitlement on the active account.','A subscription receipt is not a receipt for an instant reset. Verify your active plan, workspace and the meter that is still blocked.',common.concat('If the active plan or an included feature is missing after refresh, contact Support rather than paying for the plan again.'),help('11369540'),'Check plan access');
       return copy('Check the receipt before retrying checkout.','An unconfirmed payment is not a completed reset or credit purchase. Check billing history and payment status on the original account.',common.concat('If there is a completed or duplicate charge, give its receipt reference to Support; if checkout failed, follow that error instead.'),support,'Open the Help Center');
@@ -62,7 +80,7 @@
     if(choice[2]!==null)notes.push('Your entered checkout total: '+choice[2]+(cap===null?' (in the currency shown).':' against a ceiling of '+cap+' in that same currency.'));
     else notes.push('The price is unknown. Confirm the actual final total before deciding.');
     if(possible.length===2)notes.push('A credit pack and a reset buy different things. A smaller checkout total does not mean more work.');
-    if(choice[0]==='instant')return copy('Review the instant reset shown on your account.','If you need normal plan windows now, the offered reset restores applicable windows immediately. It pulls the weekly allowance forward; it cannot be saved.',notes.concat('The new weekly period starts with the first Work or Codex request after reset. Reset purchases are generally not refundable.'),help('20001507'),'Read reset terms before deciding',time);
+    if(choice[0]==='instant')return copy('Review the instant reset shown on your account.',restore,notes.concat(schedule,'It cannot be saved for later. Reset purchases are generally not refundable.'),help('20001507'),'Read reset terms before deciding',time);
     return copy('Review the displayed usage-credit option.','Eligible credits fund supported work after the limit without restarting the normal weekly clock. A pack price does not tell us how much work it will cover.',notes.concat('Check the balance, final total and whether this task is supported. A purchase may first clear a negative balance.'),help('12642688'),'Read credit terms before deciding',time);
   }
   function render(r){
@@ -72,11 +90,14 @@
   function gate(){ $('codex-next-step').disabled=!$('block').value || [...$('decision').querySelectorAll('input:enabled,select:enabled')].some(el=>!el.validity.valid); }
   function fields(){
     const k=$('block').value;show('timing',quota(k));show('five-field',k==='five'||k==='both');show('week-field',k==='week'||k==='both');show('purchase-fields',k==='purchase');
+    show('five-only',k==='five');show('paid-reset',k==='paid');
     show('costs',on('instant')||on('topup'));show('instant-price-field',on('instant'));show('topup-price-field',on('topup'));show('goal-field',on('instant')&&on('topup'));
     for (const el of $('decision').querySelectorAll('input,select')) el.disabled=!!el.closest('[hidden]');
     gate();
   }
   $('zone').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone||'device time';
+  $('paid-zone').textContent=$('zone').textContent;
+  if(location.hash==='#paid-reset')$('block').value='paid';
   $('block').addEventListener('change',()=>{
     for(const el of $('options').querySelectorAll('input')){if(el.type==='checkbox')el.checked=false;else el.value='';}
     $('options').open=false; $('goal').value='keep';
