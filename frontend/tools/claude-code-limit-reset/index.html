@@ -5,6 +5,51 @@
 .claude-tool-hero{padding:36px 0 22px}.claude-tool-hero h1{font-size:clamp(1.5rem,2.6vw,1.875rem)}.claude-tool-hero p{font-size:1rem;max-width:720px}.claude-reset-panel{margin-top:8px}.claude-reset-panel .input-row{margin-bottom:.15rem}
 @media(max-width:760px){.claude-tool-hero{padding:26px 0 18px}.claude-tool-hero h1{font-size:1.5rem}.claude-reset-panel{padding:18px}.claude-reset-panel .countdown-big{font-size:1.5rem}}
 </style><meta property="og:type" content="website"><meta property="og:title" content="Claude Code Limit Reset Calculator"><meta property="og:description" content="Track Claude Code session and weekly usage resets with two local countdowns using the reset times shown by Claude."><meta property="og:url" content="https://aineedhelpfromotherai.com/tools/claude-code-limit-reset/"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8244441500123371" crossorigin="anonymous"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Claude Code Limit Reset Calculator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Track Claude Code session and weekly usage resets with two local countdowns using the reset times shown by Claude.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://aineedhelpfromotherai.com/tools/claude-code-limit-reset/","dateModified":"2026-09-16"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aineedhelpfromotherai.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://aineedhelpfromotherai.com/tools/"},{"@type":"ListItem","position":3,"name":"Claude Code Limit Reset Calculator","item":"https://aineedhelpfromotherai.com/tools/claude-code-limit-reset/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How often does Claude usage reset?","acceptedAnswer":{"@type":"Answer","text":"Anthropic currently documents a five-hour session-based usage window for supported Claude plans, plus separate weekly limits on paid plans."}},{"@type":"Question","name":"When does my Claude weekly limit reset?","acceptedAnswer":{"@type":"Answer","text":"The weekly reset is assigned to your account. Check Settings > Usage for the next reset time and enter it in the calculator."}},{"@type":"Question","name":"Does a five-hour session reset also reset my weekly limit?","acceptedAnswer":{"@type":"Answer","text":"No. Anthropic documents session and weekly limits as separate usage windows."}},{"@type":"Question","name":"Does /limit-reset reset or avoid the weekly quota?","acceptedAnswer":{"@type":"Answer","text":"Anthropic public documentation checked for this page does not currently document /limit-reset or say that it replenishes weekly quota, so this tool does not assume that it does."}},{"@type":"Question","name":"Does this tool connect to my Claude account?","acceptedAnswer":{"@type":"Answer","text":"No. The timestamps you enter are stored only in your browser."}},{"@type":"Question","name":"Does Claude Code API-key usage use this same reset?","acceptedAnswer":{"@type":"Answer","text":"Not in the same way. Anthropic documents API-key usage as pay-as-you-go, while plan or seat usage can have usage windows and reset times."}}]}</script><script id="theme-init">(()=>{try{const saved=localStorage.getItem('site-theme')||'system';const dark=window.matchMedia('(prefers-color-scheme: dark)').matches;const resolved=saved==='system'?(dark?'dark':'light'):saved;document.documentElement.dataset.theme=resolved;document.documentElement.dataset.themePreference=saved;}catch{}})();</script></head><body><header class="site-header"><div class="shell nav"><a class="brand" href="/">AI Need Help</a><nav aria-label="Primary"><a href="/">AI usage</a><a href="/tools/">All tools</a><a href="/about/">About</a></nav><button class="theme-toggle" type="button" data-theme-toggle aria-label="Theme: Auto" title="Theme: Auto"><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Auto</span></button></div></header><main class="shell tool-page"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/tools/">Tools</a><span>›</span><span>Claude Code Limit Reset Calculator</span></nav><section class="tool-hero claude-tool-hero"><p class="eyebrow">AI usage tracker</p><h1>Claude Code Limit Reset Calculator</h1><p>Track the next Claude Code session reset and weekly reset side by side. Enter the times Claude shows you; this page keeps both countdowns locally without connecting to your account.</p></section>
+<section id="quota-snapshot" class="calculator-card calculator-wide reset-panel" aria-labelledby="quota-heading">
+  <style>
+    #quota-snapshot{overflow-wrap:anywhere}
+    #quota-snapshot h2,#quota-snapshot p{margin:0}
+    #quota-snapshot .quota-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #quota-snapshot label{display:grid;gap:6px;min-width:0;font-weight:600}
+    #quota-snapshot input[type=file]{width:100%;max-width:100%;min-width:0;font:inherit;font-size:.88rem}
+    #quota-snapshot input[type=checkbox]{width:auto}
+    #quota-snapshot .quota-check{display:flex;align-items:flex-start;gap:8px;font-weight:400}
+    #quota-snapshot .quota-results[hidden]{display:none}
+    #quota-snapshot .quota-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #quota-snapshot .quota-window{border:1px solid var(--line,#8886);border-radius:10px;padding:12px;display:grid;gap:6px;min-width:0}
+    #quota-snapshot .quota-window h3{font-size:1rem;margin:0}
+    #quota-snapshot .quota-left{font-size:1.4rem;font-weight:750;line-height:1.2}
+    #quota-snapshot meter{width:100%;height:12px}
+    #quota-snapshot details summary{cursor:pointer;font-weight:650}
+    #quota-snapshot details p{margin:.7rem 0}
+    #quota-snapshot details li{margin:.45rem 0}
+    #quota-snapshot a{text-decoration:underline}
+    @media(max-width:600px){#quota-snapshot{padding:16px;gap:.75rem}#quota-snapshot .quota-inputs,#quota-snapshot .quota-results{grid-template-columns:minmax(0,1fr)}}
+  </style>
+  <h2 id="quota-heading">How much quota did that task use?</h2>
+  <p>Compare two real Claude Code meter snapshots, taken just before and after a task. See remaining session and weekly allowance and the observed change in percentage points.</p>
+  <details>
+    <summary>How to capture a quota-only snapshot</summary>
+    <p>Claude Code exposes these meters to its <a href="https://code.claude.com/docs/en/statusline#available-data" rel="noreferrer">official status line</a> after an API response on supported plans. A missing meter is unknown, not zero.</p>
+    <ol>
+      <li><a href="claude-quota-capture.py" download>Download and inspect the small Python helper</a>. It uses Python 3, reads the status-line JSON from standard input, and writes only the capture time and the two documented quota meters to <code>~/claude-quota-snapshot.json</code> (your home folder). It makes no network calls.</li>
+      <li>Follow Claude Code’s <a href="https://code.claude.com/docs/en/statusline#manually-configure-a-status-line" rel="noreferrer">status line setup</a> to run <code>python3 /absolute/path/claude-quota-capture.py</code> (Windows: use your Python executable and quote the script path). Do not replace a status line you already use; instead integrate the helper into your existing script or use the manual reset tracker below.</li>
+      <li>After a response, copy the snapshot to a separate file for “Before.” Run the comparable task, wait for the updated meter, then select the current snapshot for “After.” The helper overwrites its own snapshot on each invocation, so preserve the first copy.</li>
+    </ol>
+    <p class="muted-small">Do not select Claude settings, transcripts, API keys or full status-line data. This import accepts only the helper's narrow snapshot format. No file data is uploaded or saved by this tool.</p>
+  </details>
+  <div class="quota-inputs">
+    <label for="quota-before">Before (optional)<input type="file" id="quota-before" accept=".json,application/json"></label>
+    <label for="quota-after">Latest / after<input type="file" id="quota-after" accept=".json,application/json"></label>
+  </div>
+  <label class="quota-check"><input id="quota-same-account" type="checkbox"> Both snapshots are from the same account, workspace and plan.</label>
+  <button type="button" id="quota-compare">Analyze snapshots</button>
+  <p id="quota-status" role="status" aria-live="polite">Select the latest snapshot to view its recorded allowance, or both to measure the change.</p>
+  <div id="quota-results" class="quota-results" hidden></div>
+  <p class="muted-small">A snapshot is not a live balance. Other activity and delayed meter updates can affect the change. We do not infer absolute tokens, billing cost, task attribution or guaranteed future requests.</p>
+  <button type="button" id="quota-clear" data-no-tool-action>Clear selected files</button>
+  <script type="module" src="quota-snapshot.mjs"></script>
+</section>
 <section class="calculator-card calculator-wide reset-panel claude-reset-panel">
 <div class="input-row"><label>Next session reset<input id="claudeSessionReset" type="datetime-local"></label><label>Next weekly reset<input id="claudeWeeklyReset" type="datetime-local"></label></div>
 <div class="metric-grid"><div class="countdown-box"><div class="countdown-label">Session reset</div><div class="countdown-big" id="claudeSessionCountdown">Set a reset</div><div id="claudeSessionExact" class="result-details">Enter the next session reset shown by Claude.</div></div><div class="countdown-box"><div class="countdown-label">Weekly reset</div><div class="countdown-big" id="claudeWeeklyCountdown">Set a reset</div><div id="claudeWeeklyExact" class="result-details">Enter the next weekly reset from Settings &gt; Usage.</div></div></div>
