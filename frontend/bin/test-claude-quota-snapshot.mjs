@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {parseSnapshot,analyzeSnapshots} from '../frontend/tools/claude-code-limit-reset/quota-snapshot.mjs';
+import {parseSnapshot,analyzeSnapshots} from '../tools/claude-code-limit-reset/quota-snapshot.mjs';
 const now=2000000000;
 const file=(time,windows)=>JSON.stringify({schema:'claude-quota-v1',captured_at:time,windows});
 const meter=(used_percentage,resets_at=now+1000)=>({used_percentage,resets_at});

@@ -51,4 +51,4 @@ const field = value => ({ value, textContent: '' });
 console.log('Utility regressions passed: U-01/U-02/U-03.');
 
 // Validate the narrow Claude subscription-meter import on every public build.
-await import('../../scripts/test-claude-quota-snapshot.mjs');
+await import('./test-claude-quota-snapshot.mjs');
